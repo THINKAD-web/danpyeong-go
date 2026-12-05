@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
+import PracticeView, { type PracticeQuestion } from "./PracticeView";
 
 type Choice = { id: string; order: number; text: string };
 type TQ = {
@@ -32,7 +33,12 @@ type GradeResult = {
   isCorrect: boolean;
   earnedPoints: number;
 };
-type Submitted = { score: number; maxScore: number; results: GradeResult[] };
+type Submitted = {
+  score: number;
+  maxScore: number;
+  results: GradeResult[];
+  practiceOpen?: boolean; // 평가 마감 후에만 오답 다시 풀기 허용
+};
 
 export default function TestPlayerPage() {
   const { attemptId } = useParams<{ attemptId: string }>();
@@ -45,6 +51,8 @@ export default function TestPlayerPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<Submitted | null>(null);
+  const [practicing, setPracticing] = useState(false);
+  const [shareMsg, setShareMsg] = useState<string | null>(null);
 
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -59,7 +67,13 @@ export default function TestPlayerPage() {
         if (!r.ok) throw new Error(d.error ?? "오류");
         return d;
       })
-      .then(({ attempt }: { attempt: AttemptData }) => {
+      .then(({ attempt, result }: { attempt: AttemptData; result?: Submitted }) => {
+        // 이미 제출한 응시 → 이 주소가 결과 링크. 저장된 결과를 다시 보여준다
+        if (result) {
+          setData(attempt);
+          setSubmitted(result);
+          return;
+        }
         if (attempt.test.shuffle) {
           attempt.test.questions = [...attempt.test.questions].sort(() => Math.random() - 0.5);
         }
@@ -119,6 +133,23 @@ export default function TestPlayerPage() {
     }
   }
 
+  // 결과 링크 공유: 휴대폰은 공유 시트(카톡 등), 안 되면 클립보드 복사
+  async function shareResult(title: string) {
+    const url = `${window.location.origin}/play/${attemptId}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: `단평GO 결과 — ${title}`, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setShareMsg("링크를 복사했어요. 카톡이나 메모에 붙여넣으세요.");
+    } catch (e) {
+      // 사용자가 공유 시트를 닫은 경우는 조용히 무시
+      if (e instanceof DOMException && e.name === "AbortError") return;
+      setShareMsg(url);
+    }
+  }
+
   // ── 로딩·에러 화면 ────────────────────────────────────────
 
   if (loadError) {
@@ -141,6 +172,14 @@ export default function TestPlayerPage() {
   }
 
   // ── 결과 화면 ─────────────────────────────────────────────
+
+  if (submitted && practicing) {
+    const wrong: PracticeQuestion[] = data.test.questions
+      .map((tq, i) => ({ tq, number: i + 1 }))
+      .filter(({ tq }) => !submitted.results.find((r) => r.testQuestionId === tq.id)?.isCorrect)
+      .map(({ tq, number }) => ({ id: tq.id, number, question: tq.question }));
+    return <PracticeView attemptId={attemptId} questions={wrong} onExit={() => setPracticing(false)} />;
+  }
 
   if (submitted) {
     const pct = Math.round((submitted.score / submitted.maxScore) * 100);
@@ -189,9 +228,40 @@ export default function TestPlayerPage() {
           })}
         </div>
 
+        {/* 오답 다시 풀기 — 평가 마감 후에만 */}
+        {correct < questions.length && (
+          <div className="card mt-6 p-5 text-center">
+            <p className="font-bold">틀린 {questions.length - correct}문항, 다시 풀어볼까요?</p>
+            {submitted.practiceOpen ? (
+              <button
+                onClick={() => setPracticing(true)}
+                className="card mt-3 inline-block bg-coral px-6 py-3 font-bold text-white"
+              >
+                오답만 다시 풀기
+              </button>
+            ) : (
+              <p className="mt-2 text-sm text-ink/60">
+                선생님이 평가를 마감하면 이 링크에서 오답을 다시 풀 수 있어요.
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* 결과 링크 — 계정 없이도 나중에 다시 볼 수 있게 */}
+        <div className="mt-4 rounded-xl border-2 border-dashed border-ink/20 p-4 text-center">
+          <p className="text-sm font-bold text-ink/70">이 결과는 링크로 다시 볼 수 있어요</p>
+          <button
+            onClick={() => shareResult(data.test.title)}
+            className="mt-2 text-sm font-bold text-brand underline underline-offset-4"
+          >
+            🔗 결과 링크 보내기 (보호자·나에게)
+          </button>
+          {shareMsg && <p className="mt-1 text-xs text-ink/50">{shareMsg}</p>}
+        </div>
+
         <div className="mt-8 text-center pb-4">
           <Link href="/play" className="card inline-block bg-brand px-8 py-3.5 font-bold text-white">
-            다시 응시하기
+            다른 평가 응시하기
           </Link>
         </div>
       </main>
