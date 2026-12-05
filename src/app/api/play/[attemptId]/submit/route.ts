@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { gradeShortAnswer } from "@/lib/grading";
+import { gradeAnswer } from "@/lib/grading";
 
 const SubmitSchema = z.object({
   answers: z.array(
@@ -29,7 +29,7 @@ export async function POST(
 
     const attempt = await prisma.attempt.findUnique({
       where: { id: attemptId },
-      select: { id: true, status: true },
+      select: { id: true, status: true, testId: true },
     });
 
     if (!attempt) {
@@ -41,7 +41,11 @@ export async function POST(
 
     // 테스트 문항 + 정답 데이터 로드
     const testQuestions = await prisma.testQuestion.findMany({
-      where: { id: { in: parsed.data.answers.map((a) => a.testQuestionId) } },
+      // 이 응시의 평가에 속한 문항만 채점한다 (다른 평가의 문항 ID로 점수를 부풀리지 못하게)
+      where: {
+        testId: attempt.testId,
+        id: { in: parsed.data.answers.map((a) => a.testQuestionId) },
+      },
       select: {
         id: true,
         points: true,
@@ -70,14 +74,7 @@ export async function POST(
       const tq = tqMap.get(ans.testQuestionId);
       if (!tq) continue;
 
-      let isCorrect = false;
-
-      if (tq.question.type === "MULTIPLE_CHOICE" && ans.selectedChoiceId) {
-        const choice = tq.question.choices.find((c) => c.id === ans.selectedChoiceId);
-        isCorrect = choice?.isCorrect ?? false;
-      } else if (tq.question.type === "SHORT_ANSWER" && ans.textAnswer) {
-        isCorrect = gradeShortAnswer(ans.textAnswer, tq.question.answerKeywords);
-      }
+      const isCorrect = gradeAnswer(tq.question, ans);
 
       const earnedPoints = isCorrect ? tq.points : 0;
       score += earnedPoints;
@@ -86,7 +83,7 @@ export async function POST(
 
     // 트랜잭션: Answer upsert + Attempt SUBMITTED 업데이트
     await prisma.$transaction([
-      ...parsed.data.answers.map((ans) => {
+      ...parsed.data.answers.filter((ans) => tqMap.has(ans.testQuestionId)).map((ans) => {
         const result = results.find((r) => r.testQuestionId === ans.testQuestionId);
         return prisma.answer.upsert({
           where: { attemptId_testQuestionId: { attemptId, testQuestionId: ans.testQuestionId } },

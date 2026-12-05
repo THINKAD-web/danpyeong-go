@@ -45,6 +45,25 @@ const FEATURES = [
   },
 ];
 
+// ── A4 단원평가의 현장 비용 ─────────────────────────────────
+const PAINS = [
+  {
+    icon: "🖨️",
+    title: "출력하고, 나눠 주고, 걷고",
+    desc: "문항 편집부터 인쇄·배부·회수까지 전부 선생님 몫이에요.",
+  },
+  {
+    icon: "✍️",
+    title: "한 장씩 손으로 채점",
+    desc: "반 전체 시험지를 넘기며 채점하고, 점수를 다시 옮겨 적어요.",
+  },
+  {
+    icon: "😥",
+    title: "혹시 잘못 채점했을까",
+    desc: "한 문제만 틀리게 채점해도 학부모 문의로 이어져요. 그래서 더 오래 확인하게 되죠.",
+  },
+];
+
 const STEPS = [
   {
     step: "1",
@@ -151,6 +170,27 @@ export default async function Home() {
         </p>
       </section>
 
+      {/* ── 현장 실태: A4 단원평가의 비용 (확장기획서 2.3절) ── */}
+      {/* 통계로 확인된 수치가 아니라 현장 보고 기반이므로 숫자 없이 서술형으로만 쓴다 */}
+      <section className="mx-auto max-w-5xl px-6 pb-16">
+        <h2 className="font-display text-center text-3xl font-bold sm:text-4xl">
+          아직 단원평가, A4로 보고 계신가요?
+        </h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {PAINS.map((p) => (
+            <div key={p.title} className="rounded-2xl border-2 border-dashed border-ink/20 bg-white/70 p-5">
+              <span className="text-3xl">{p.icon}</span>
+              <h3 className="mt-2 font-bold">{p.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-ink/60">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-lg font-bold">
+          단평GO에는 출력·회수·채점이 없어요.{" "}
+          <span className="scribble-underline">선생님은 검수만 하세요.</span>
+        </p>
+      </section>
+
       {/* ── 3단계 흐름 ── */}
       <section className="bg-white/60 py-16">
         <div className="mx-auto max-w-5xl px-6">
@@ -209,7 +249,7 @@ export default async function Home() {
       <SocialProof stats={stats} />
 
       {/* ── 하단 CTA ── */}
-      <section className="border-t-2 border-ink/10 bg-brand py-16 text-center">
+      <section className="border-t-2 border-ink/10 bg-brand px-6 py-16 text-center">
         <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
           지금 바로 첫 단원평가를 만들어보세요
         </h2>

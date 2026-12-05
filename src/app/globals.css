@@ -16,6 +16,9 @@ body {
   background-color: var(--paper, #fdfcf7);
   color: #1a1a2e;
   font-family: var(--font-sans);
+  /* 한글은 어절 단위로 줄바꿈 ("만들어/보세요", "선/생님" 방지). 긴 코드·URL은 넘치지 않게 강제 분리 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
   /* 종이 질감 느낌의 미세한 도트 배경 */
   background-image: radial-gradient(rgba(61, 90, 241, 0.06) 1px, transparent 1px);
   background-size: 22px 22px;
