@@ -7,6 +7,7 @@ import type { GeneratedQuestion } from "@/lib/ai";
 import { validateQuestion } from "@/lib/question-helpers";
 import { QuestionEditor } from "@/components/QuestionEditor";
 import GenerationLoader from "@/components/GenerationLoader";
+import { SUBJECT_NAMES, type SubjectName } from "@/lib/curriculum";
 
 type Unit = { id: string; term: number; order: number; name: string };
 
@@ -28,7 +29,8 @@ const EMPTY_QUESTION: GeneratedQuestion = {
 export default function NewTestPage() {
   const router = useRouter();
 
-  // ── 학년·학기·단원 ──────────────────────────────────────
+  // ── 과목·학년·학기·단원 ─────────────────────────────────
+  const [subject, setSubject] = useState<SubjectName>("수학");
   const [grade, setGrade] = useState(3);
   const [grades, setGrades] = useState<number[]>([3]);
   const [gradesLoading, setGradesLoading] = useState(true);
@@ -62,23 +64,27 @@ export default function NewTestPage() {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  // 학년 목록 조회
+  // 과목 변경 시 학년 목록 조회 — 현재 학년이 없는 과목이면 첫 학년으로
   useEffect(() => {
-    fetch("/api/grades")
+    setGradesLoading(true);
+    fetch(`/api/grades?subject=${encodeURIComponent(subject)}`)
       .then((r) => r.json())
       .then((d: { grades: number[] }) => {
-        if (d.grades?.length > 0) setGrades(d.grades);
+        if (d.grades?.length > 0) {
+          setGrades(d.grades);
+          setGrade((g) => (d.grades.includes(g) ? g : d.grades[0]));
+        }
       })
       .catch(() => {})
       .finally(() => setGradesLoading(false));
-  }, []);
+  }, [subject]);
 
   // 학년·학기 변경 시 단원 재조회
   useEffect(() => {
     setUnitsLoading(true);
     setUnitsError(null);
     setUnitId("");
-    fetch(`/api/units?grade=${grade}&term=${term}`)
+    fetch(`/api/units?subject=${encodeURIComponent(subject)}&grade=${grade}&term=${term}`)
       .then((r) => {
         if (!r.ok) throw new Error("단원 목록 오류");
         return r.json();
@@ -89,7 +95,7 @@ export default function NewTestPage() {
       })
       .catch(() => setUnitsError("단원 목록을 불러오지 못했어요."))
       .finally(() => setUnitsLoading(false));
-  }, [grade, term]);
+  }, [subject, grade, term]);
 
   const currentUnit = units.find((u) => u.id === unitId);
 
@@ -106,7 +112,7 @@ export default function NewTestPage() {
       const res = await fetch("/api/ai/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ unitId, grade, term, count, difficulty, type }),
+        body: JSON.stringify({ unitId, subject, grade, term, count, difficulty, type }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -122,7 +128,7 @@ export default function NewTestPage() {
       }
       const data = await res.json();
       setQuestions(data.questions.map((q: GeneratedQuestion) => ({ ...q, source: "AI" as const })));
-      setSaveTitle(`${grade}학년 ${term}학기 ${currentUnit.name} 단원평가`);
+      setSaveTitle(`${grade}학년 ${term}학기 ${subject} ${currentUnit.name} 단원평가`);
     } catch {
       setError("문항 생성에 실패했어요. 다시 시도해 주세요.");
     } finally {
@@ -143,7 +149,7 @@ export default function NewTestPage() {
   function addManualQuestion(q: GeneratedQuestion) {
     setQuestions((qs) => [...qs, q]);
     setAddingManual(false);
-    if (!saveTitle) setSaveTitle(`${grade}학년 ${term}학기 ${currentUnit?.name ?? ""} 단원평가`);
+    if (!saveTitle) setSaveTitle(`${grade}학년 ${term}학기 ${subject} ${currentUnit?.name ?? ""} 단원평가`);
   }
 
   async function handleSave() {
@@ -179,8 +185,19 @@ export default function NewTestPage() {
 
       {/* 생성 조건 */}
       <div className="card mt-6 space-y-4 p-5 sm:p-6">
-        {/* 학년·학기·단원 */}
+        {/* 과목·학년·학기·단원 */}
         <div className="flex flex-wrap gap-3">
+          <Field label="과목">
+            <select
+              value={subject}
+              onChange={(e) => setSubject(e.target.value as SubjectName)}
+              className="select"
+            >
+              {SUBJECT_NAMES.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </Field>
           <Field label="학년">
             {gradesLoading ? (
               <div className="select flex items-center text-ink/40">불러오는 중…</div>
@@ -212,6 +229,17 @@ export default function NewTestPage() {
             )}
           </Field>
         </div>
+        {subject === "국어" && (
+          <p className="text-xs text-ink/60">
+            교과서 지문은 저작권 때문에 쓰지 않아요. AI가 같은 학습 목표의 지문을 새로 써서 출제합니다.
+          </p>
+        )}
+        {subject === "영어" && (
+          <p className="text-xs text-ink/60">
+            영어 교과서는 출판사마다 단원이 달라서, 단원 옆 대표 표현을 보고 수업한 단원과 맞는 것을 골라 주세요.
+            듣기·그림 문항은 아직 지원하지 않아요.
+          </p>
+        )}
 
         {/* 생성 옵션 */}
         <div className="flex flex-wrap gap-3">
@@ -328,7 +356,7 @@ export default function NewTestPage() {
                             <span className="rounded-full bg-coral/20 px-2 py-0.5 text-coral">직접 작성</span>
                           )}
                         </div>
-                        <p className="font-bold text-sm sm:text-base">{i + 1}. {q.stem}</p>
+                        <p className="whitespace-pre-line font-bold text-sm sm:text-base">{i + 1}. {q.stem}</p>
                         {q.type === "MULTIPLE_CHOICE" ? (
                           <ul className="mt-2 space-y-1">
                             {q.choices.map((c) => (

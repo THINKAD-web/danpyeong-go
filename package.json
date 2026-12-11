@@ -20,6 +20,7 @@
     "verify:short-code": "tsx scripts/verify-short-code.ts",
     "verify:student-id": "tsx scripts/verify-student-id.ts",
     "verify:grading": "tsx scripts/verify-grading.ts",
+    "verify:subjects": "tsx scripts/verify-subjects.ts",
     "audit:mixed-number-grading": "tsx scripts/audit-mixed-number-grading.ts",
     "demo:generate-samples": "tsx scripts/generate-demo-samples.ts"
   },

@@ -1,18 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isSubjectName } from "@/lib/curriculum";
 
-// GET /api/units?grade=3&term=1
-// grade 기본값 3 (하위 호환). term 생략 시 전체 반환.
+// GET /api/units?subject=국어&grade=3&term=1
+// subject 기본값 수학, grade 기본값 3 (하위 호환). term 생략 시 전체 반환.
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const gradeParam = searchParams.get("grade");
   const termParam = searchParams.get("term");
+  const subjectParam = searchParams.get("subject") ?? "수학";
+  if (!isSubjectName(subjectParam)) {
+    return NextResponse.json({ error: "지원하지 않는 과목입니다." }, { status: 400 });
+  }
   const grade = gradeParam ? Number(gradeParam) : 3;
   const term = termParam ? Number(termParam) : undefined;
 
   try {
     const subject = await prisma.subject.findUnique({
-      where: { name_grade: { name: "수학", grade } },
+      where: { name_grade: { name: subjectParam, grade } },
     });
 
     if (!subject) {

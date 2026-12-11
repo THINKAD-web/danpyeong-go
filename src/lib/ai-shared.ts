@@ -4,9 +4,12 @@
 // ============================================================
 
 import { z } from "zod";
+import { SUBJECT_NAMES, type SubjectName } from "./curriculum";
 
 export const GenerateInputSchema = z.object({
   unitId: z.string().min(1),
+  // 과목 — API 라우트는 클라이언트 값 대신 DB 단원의 과목으로 덮어쓴다
+  subject: z.enum(SUBJECT_NAMES).default("수학"),
   grade: z.number().int().min(1).max(6).default(3),
   term: z.number().int().min(1).max(2),
   count: z.number().int().min(1).max(20),
@@ -60,7 +63,13 @@ export type RawQuestion = RawMCQ | RawSA;
 
 // ── 프롬프트 ──────────────────────────────────────────────
 
-export function buildSystemPrompt(grade: number): string {
+export function buildSystemPrompt(grade: number, subject: SubjectName = "수학"): string {
+  if (subject === "국어") return buildKoreanSystemPrompt(grade);
+  if (subject === "영어") return buildEnglishSystemPrompt(grade);
+  return buildMathSystemPrompt(grade);
+}
+
+function buildMathSystemPrompt(grade: number): string {
   return `당신은 대한민국 초등학교 수학 평가 문항 출제 전문가입니다.
 2022 개정 교육과정을 따르며, 초등학교 ${grade}학년 학생의 인지 수준에 맞는
 단원평가 문항을 출제합니다.
@@ -99,7 +108,16 @@ export function buildSystemPrompt(grade: number): string {
 - 반드시 유효한 JSON만 출력한다. 코드펜스(\`\`\`)나 설명 문장을 절대 덧붙이지 않는다.`;
 }
 
-export function buildVerifySystemPrompt(grade: number, unitName: string): string {
+export function buildVerifySystemPrompt(
+  grade: number,
+  unitName: string,
+  subject: SubjectName = "수학"
+): string {
+  if (subject !== "수학") return buildLanguageVerifySystemPrompt(grade, unitName, subject);
+  return buildMathVerifySystemPrompt(grade, unitName);
+}
+
+function buildMathVerifySystemPrompt(grade: number, unitName: string): string {
   return `당신은 초등학교 수학 문항 검수 전문가입니다.
 주어진 JSON 문항 배열을 검토하여 오류를 교정하고 동일 스키마로 반환합니다.
 
@@ -206,6 +224,9 @@ export function assembleMCQ(raw: RawMCQ): GeneratedQuestion {
 }
 
 export function buildUserPrompt(input: GenerateInput, count = input.count): string {
+  if (input.subject === "국어" || input.subject === "영어") {
+    return buildLanguageUserPrompt(input, count);
+  }
   const diffLabel = { EASY: "하", MEDIUM: "중", HARD: "상" }[input.difficulty];
   const isMCQ = input.type === "MULTIPLE_CHOICE";
   // DB에 편집된 제약이 있으면 우선 사용, 없으면 unitName 기반 기본값 사용
@@ -260,7 +281,13 @@ ${isMCQ ? `아래 JSON 스키마로만 응답하세요 (객관식):
 }`}`;
 }
 
-export function buildVerifyPrompt(questions: RawQuestion[], grade: number, unitName: string): string {
+export function buildVerifyPrompt(
+  questions: RawQuestion[],
+  grade: number,
+  unitName: string,
+  subject: SubjectName = "수학"
+): string {
+  if (subject !== "수학") return buildLanguageVerifyPrompt(questions, grade, unitName, subject);
   return `대상: ${grade}학년 ${unitName} 단원 문항
 
 아래 문항들의 correctValue가 stem을 실제로 풀었을 때 나오는 값과 일치하는지 검수하세요.
@@ -285,4 +312,180 @@ export function validateQuestion(q: GeneratedQuestion): string | null {
     return "단답형은 정답 키워드가 1개 이상 필요합니다.";
   }
   return null;
+}
+
+// ── 국어·영어 프롬프트 ────────────────────────────────────
+// 수학과 달리 "계산 검산"이 아니라 "지문 근거로 정답이 하나로 정해지는가"를 지킨다.
+
+function buildKoreanSystemPrompt(grade: number): string {
+  const passageLen = grade <= 4 ? "3~8문장" : "5~12문장";
+  return `당신은 대한민국 초등학교 국어 평가 문항 출제 전문가입니다.
+2022 개정 국어과 교육과정과 국정 국어 교과서의 단원 학습 목표에 맞춰
+초등학교 ${grade}학년 학생의 수준에 맞는 단원평가 문항을 출제합니다.
+
+[출제 원칙]
+- 지정된 단원의 학습 목표를 직접 평가하는 문항만 만든다.
+- 지문이 필요한 문항은 stem 안에 지문을 직접 쓴다. 형식:
+  "다음 글을 읽고 물음에 답하세요.\\n\\n(지문)\\n\\n(질문)"
+  시는 행을 줄바꿈(\\n)으로, 연을 빈 줄로 구분한다. 대화는 "민수: …\\n지아: …" 처럼 줄마다 화자를 쓴다.
+- 지문은 반드시 새로 창작한다. 교과서·동화·동시 등 기존 작품이나 실존 작가의 글을 옮기거나 흉내 내지 않는다.
+- 지문 길이는 ${passageLen} 안팎. 시는 2~3연의 짧은 시.
+- 문항마다 지문은 하나이며, 다른 문항의 지문에 기대지 않는다(각 문항은 독립적으로 풀 수 있어야 한다).
+- 정답은 지문이나 단원 개념에 근거해 하나로 분명하게 정해져야 한다.
+- 오답(매력적 오답)은 그럴듯하지만 지문·개념에 비추어 분명히 틀린 것이어야 한다.
+- 보기 간 길이·형식을 비슷하게 맞춰 정답이 티 나지 않게 한다.
+- 맞춤법·띄어쓰기·표준어는 표준국어대사전 기준으로 정확히 쓴다.
+- 문법 용어는 ${grade}학년 교과서에 나오는 쉬운 말로 쓴다.
+- 한국 초등학생에게 자연스러운 소재(학교, 가족, 친구, 동네, 계절)를 쓴다.
+- 해설은 정답의 근거를 지문의 어느 부분에서 찾는지 ${grade}학년이 이해할 수 있게 쓴다.
+
+[금지]
+- 정답이 사람마다 다를 수 있는 문항 (예: "가장 감동적인 부분은?", "자신의 경험을 쓰시오").
+- 소리 내어 읽기·발표하기·몸짓처럼 지필로 확인할 수 없는 활동을 그대로 묻는 문항.
+- 그림·사진·영상·소리를 보거나 들어야 풀 수 있는 문항.
+- 함정성 표현, 이중 부정, 모호한 문장.
+- distractors 에 correctValue 와 같은 값을 넣거나 distractors 끼리 중복.
+
+[출력 형식]
+- 반드시 유효한 JSON만 출력한다. 코드펜스(\`\`\`)나 설명 문장을 절대 덧붙이지 않는다.
+- JSON 문자열 안의 줄바꿈은 \\n 으로 쓴다.`;
+}
+
+function buildEnglishSystemPrompt(grade: number): string {
+  const level =
+    grade <= 4
+      ? "낱말과 짧은 문장(한 문장 6단어 이내) 중심. 대화는 2~4줄."
+      : "짧은 문장과 2~6줄의 대화나 짧은 글. 한 문장 10단어 이내.";
+  return `당신은 대한민국 초등학교 영어 평가 문항 출제 전문가입니다.
+2022 개정 영어과 교육과정에 맞춰 초등학교 ${grade}학년 학생의 수준에 맞는
+단원평가 문항을 출제합니다. 교과서는 출판사마다 다르므로 단원의 「핵심 표현」과 「어휘 범위」를 기준으로 삼습니다.
+
+[출제 원칙]
+- 문제 지시문은 한국어로, 영어 내용은 ${grade}학년 수준의 쉬운 영어로 쓴다.
+- 수준: ${level}
+- 단원의 핵심 표현과 어휘 범위 안에서만 출제한다. 처음 보는 어려운 낱말을 쓰지 않는다.
+- 그림·소리 없이 글자로만 풀 수 있는 유형을 쓴다:
+  알맞은 낱말 고르기, 빈칸에 알맞은 표현, 질문에 알맞은 대답, 대화의 흐름, 짧은 글의 내용 확인, 철자가 바른 낱말, 영어 표현의 우리말 뜻.
+- 대화는 "A: …\\nB: …" 처럼 줄마다 화자를 쓴다.
+- 영어 철자·문법·대소문자·문장부호를 정확히 쓴다(미국식 철자).
+- 정답은 하나로 분명해야 한다. 오답은 문법이나 상황에 맞지 않음이 분명해야 한다
+  (예: Do you ~? 에 "Yes, I am." 처럼 학생이 자주 헷갈리는 오답은 좋다).
+- 보기 간 길이·형식을 비슷하게 맞춰 정답이 티 나지 않게 한다.
+- 해설은 한국어로, 왜 정답인지 ${grade}학년이 이해할 수 있게 쓴다.
+
+[금지]
+- "잘 듣고", "그림을 보고" 처럼 듣기·그림이 필요한 문항.
+- 정답이 둘 이상 가능한 문항(예: 인사에 대한 대답으로 Hi 와 Hello 가 둘 다 보기에 있는 경우).
+- 단원 범위를 벗어난 문법(예: 3~4학년에 과거형·비교급).
+- distractors 에 correctValue 와 같은 값을 넣거나 distractors 끼리 중복.
+
+[출력 형식]
+- 반드시 유효한 JSON만 출력한다. 코드펜스(\`\`\`)나 설명 문장을 절대 덧붙이지 않는다.
+- JSON 문자열 안의 줄바꿈은 \\n 으로 쓴다.`;
+}
+
+function buildLanguageUserPrompt(input: GenerateInput, count: number): string {
+  const subject = input.subject;
+  const diffLabel = { EASY: "하", MEDIUM: "중", HARD: "상" }[input.difficulty];
+  const diffGuide =
+    subject === "국어"
+      ? "하=낱말·개념 확인, 중=짧은 지문에서 내용 찾기·적용, 상=추론·비교·판단"
+      : "하=낱말·표현 뜻 확인, 중=상황에 맞는 표현 고르기, 상=대화·짧은 글 이해";
+  const isMCQ = input.type === "MULTIPLE_CHOICE";
+  const unitConstraints = input.unitConstraints
+    ? `\n[단원 정보 — 반드시 준수]\n- ${input.unitConstraints}`
+    : "";
+  const saGuide =
+    subject === "국어"
+      ? '- 정답이 낱말 하나나 짧은 말로 정해지는 문항만 만든다.\n- answerKeywords 에 맞게 인정할 표기를 모두 넣는다 (예: ["높임 표현", "높임말"]). 띄어쓰기 차이는 채점에서 무시된다.'
+      : '- 정답이 영어 낱말 하나나 짧은 표현으로 정해지는 문항만 만든다.\n- answerKeywords 에 맞게 인정할 표기를 모두 넣는다 (축약형과 풀어 쓴 형태 모두, 예: ["I\'m", "I am"]). 대소문자·끝 문장부호는 채점에서 무시된다.';
+
+  return `다음 조건으로 초등학교 ${input.grade}학년 ${subject} 단원평가 문항을 만들어 주세요.
+
+- 학년/학기: ${input.grade}학년 ${input.term}학기
+- 단원: ${input.unitName}
+- 문항 수: ${count}개
+- 난이도: ${diffLabel}  (${diffGuide})
+- 유형: ${input.type}
+- 같은 내용을 반복하지 말고 단원 학습 목표를 고르게 다룬다.
+${unitConstraints}
+
+${isMCQ ? `아래 JSON 스키마로만 응답하세요 (객관식):
+
+{
+  "questions": [
+    {
+      "type": "MULTIPLE_CHOICE",
+      "difficulty": "${input.difficulty}",
+      "stem": "지시문 (필요하면 지문 포함)",
+      "correctValue": "정답 보기 텍스트",
+      "distractors": ["오답1", "오답2", "오답3"],
+      "explanation": "정답의 근거"
+    }
+  ]
+}
+
+주의:
+- isCorrect 필드는 출력하지 않는다. 보기 조합·순서는 서버가 처리한다.
+- distractors 3개는 서로 다른 값이어야 하고, correctValue와도 달라야 한다.
+- 보기 텍스트에 ①, 1. 같은 번호를 붙이지 않는다.` :
+`아래 JSON 스키마로만 응답하세요 (단답형):
+
+{
+  "questions": [
+    {
+      "type": "SHORT_ANSWER",
+      "difficulty": "${input.difficulty}",
+      "stem": "지시문 (필요하면 지문 포함)",
+      "answerKeywords": ["정답", "정답의 다른 표기"],
+      "explanation": "정답의 근거"
+    }
+  ]
+}
+
+주의:
+${saGuide}`}`;
+}
+
+function buildLanguageVerifySystemPrompt(grade: number, unitName: string, subject: SubjectName): string {
+  const extra =
+    subject === "국어"
+      ? `   - 지문이 교과서나 유명한 작품을 그대로 옮긴 것으로 보이는 경우
+   - stem·보기에 맞춤법·띄어쓰기 오류가 있는 경우 (고칠 수 있으면 고친다)`
+      : `   - stem·보기의 영어에 철자·문법 오류가 있는 경우 (고칠 수 있으면 고친다)
+   - ${grade}학년 수준을 넘는 어휘·문법이 정답을 고르는 데 필요한 경우`;
+  return `당신은 초등학교 ${subject} 문항 검수 전문가입니다.
+주어진 JSON 문항 배열을 검토하여 오류를 교정하고 동일 스키마로 반환합니다.
+
+[검수 절차 — 각 문항마다 반드시 수행]
+1. stem(지문 포함)을 읽고 기존 correctValue를 보지 않은 채 직접 문제를 푼다.
+2. 직접 고른 답과 correctValue를 비교한다. 다르면 correctValue와 explanation을 교정한다.
+3. 다음 중 하나라도 해당하면 해당 문항을 배열에서 제거한다:
+   - 보기 중 정답이 될 수 있는 것이 둘 이상이거나 하나도 없는 경우
+   - stem과 지문만으로는 정답을 판단할 수 없는 경우
+   - 그림·소리·영상이 있어야 풀 수 있는 경우
+   - ${grade}학년 ${subject} 「${unitName}」 단원 범위를 벗어난 경우
+${extra}
+4. distractors에 correctValue와 동일한 값이 있으면 다른 오답으로 교체한다.
+5. distractors 3개 중 중복이 있으면 중복 오답을 다른 값으로 교체한다.
+6. distractors는 정확히 3개여야 한다.
+
+[출력 형식]
+- 반드시 유효한 JSON만 출력한다. 코드펜스나 설명 문장을 절대 덧붙이지 않는다.
+- 스키마: { "questions": [ ...교정된 문항 배열... ] }`;
+}
+
+function buildLanguageVerifyPrompt(
+  questions: RawQuestion[],
+  grade: number,
+  unitName: string,
+  subject: SubjectName
+): string {
+  return `대상: ${grade}학년 ${subject} 「${unitName}」 단원 문항
+
+아래 문항들을 하나씩 직접 풀어 보고, correctValue가 유일한 정답인지 검수하세요.
+틀린 경우 correctValue와 explanation을 교정하고, 정답이 하나로 정해지지 않는 문항은 배열에서 제거하세요.
+distractors에 correctValue와 같은 값이 있거나 distractors 간 중복이 있으면 다른 값으로 교체하세요.
+
+${JSON.stringify({ questions }, null, 2)}`;
 }

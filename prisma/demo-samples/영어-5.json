@@ -1,0 +1,386 @@
+{
+ "1-1": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Where are you from?\nB: I'm ___ Korea.",
+   "a": "from",
+   "d": [
+    "in",
+    "on",
+    "at"
+   ],
+   "e": "출신 나라를 말할 때는 'I'm from + 나라 이름.'이라고 해요."
+  },
+  {
+   "s": "다음 글을 읽고 물음에 답하세요.\n\nHi, I'm Emma. I'm from Canada. I like hockey.\n\nEmma는 어느 나라에서 왔나요?",
+   "a": "캐나다",
+   "d": [
+    "미국",
+    "호주",
+    "영국"
+   ],
+   "e": "'I'm from Canada.'라고 했으므로 Emma는 캐나다에서 왔어요."
+  },
+  {
+   "s": "상대방이 어느 나라에서 왔는지 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "Where are you from?",
+   "d": [
+    "Where is the bank?",
+    "What are you doing?",
+    "How are you?"
+   ],
+   "e": "'Where are you from?'은 '너는 어디에서 왔니?'라는 뜻이에요."
+  }
+ ],
+ "1-2": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: ___ I take a picture?\nB: Sure.",
+   "a": "Can",
+   "d": [
+    "Do",
+    "Am",
+    "Let's"
+   ],
+   "e": "허락을 구할 때는 'Can I ~?'라고 물어요."
+  },
+  {
+   "s": "박물관에서 'Can I touch it?'이라고 물었을 때, 허락하지 않는 대답은 무엇인가요?",
+   "a": "Sorry, you can't.",
+   "d": [
+    "Sure.",
+    "Of course.",
+    "Yes, you can."
+   ],
+   "e": "'Sorry, you can't.'는 '미안하지만 안 돼요.'라는 뜻으로 허락하지 않을 때 써요."
+  },
+  {
+   "s": "'창문을 열어도 될까요?'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "Can I open the window?",
+   "d": [
+    "Can you open the window?",
+    "Don't open the window.",
+    "Let's close the window."
+   ],
+   "e": "내가 해도 되는지 허락을 구할 때는 'Can I + 동작?'을 써요. 'Can you ~?'는 상대에게 부탁하는 말입니다."
+  }
+ ],
+ "1-3": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: ___ bottle is this?\nB: It's Mina's.",
+   "a": "Whose",
+   "d": [
+    "Who",
+    "What",
+    "Where"
+   ],
+   "e": "물건의 주인을 물을 때는 'Whose + 물건 + is this?'라고 해요."
+  },
+  {
+   "s": "'It's mine.'의 뜻으로 알맞은 것은 무엇인가요?",
+   "a": "그것은 내 것이야.",
+   "d": [
+    "그것은 네 것이야.",
+    "그것은 그의 것이야.",
+    "그것은 어디 있니?"
+   ],
+   "e": "mine은 '나의 것'이라는 뜻이에요. '너의 것'은 yours입니다."
+  },
+  {
+   "s": "다음 대화를 읽고, 우산은 누구의 것인지 고르세요.\n\nA: Whose umbrella is this?\nB: It's not mine. It's Jiho's.",
+   "a": "Jiho",
+   "d": [
+    "A",
+    "B",
+    "Mina"
+   ],
+   "e": "B는 'It's not mine.(내 것이 아니야.)'이라고 한 뒤 'It's Jiho's.(지호의 것이야.)'라고 했어요."
+  }
+ ],
+ "1-4": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What's your favorite subject?\nB: My favorite subject is ___.",
+   "a": "science",
+   "d": [
+    "pizza",
+    "blue",
+    "Monday"
+   ],
+   "e": "favorite subject는 '가장 좋아하는 과목'이므로 과목 이름(science, 과학)으로 대답해요."
+  },
+  {
+   "s": "다음 중 과목 이름이 아닌 것은 무엇인가요?",
+   "a": "soccer",
+   "d": [
+    "math",
+    "music",
+    "English"
+   ],
+   "e": "math(수학), music(음악), English(영어)는 과목이고, soccer(축구)는 운동 경기예요."
+  },
+  {
+   "s": "'P.E.'는 어떤 과목인가요?",
+   "a": "체육",
+   "d": [
+    "미술",
+    "사회",
+    "과학"
+   ],
+   "e": "P.E.(Physical Education)는 체육이에요. 미술은 art, 사회는 social studies, 과학은 science입니다."
+  }
+ ],
+ "1-5": [
+  {
+   "s": "식당에서 직원이 할 말로 알맞은 것은 무엇인가요?",
+   "a": "What would you like?",
+   "d": [
+    "What's your name?",
+    "Where are you from?",
+    "How old are you?"
+   ],
+   "e": "'What would you like?'는 '무엇을 드시겠어요?'라는 뜻으로 주문을 받을 때 써요."
+  },
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What would you like?\nB: I'd ___ fried rice, please.",
+   "a": "like",
+   "d": [
+    "want to",
+    "go",
+    "am"
+   ],
+   "e": "음식을 주문할 때는 'I'd like + 음식, please.'라고 말해요."
+  },
+  {
+   "s": "다음 대화를 읽고 B가 주문한 음식을 고르세요.\n\nA: What would you like?\nB: I'd like a hamburger and orange juice, please.",
+   "a": "햄버거와 오렌지 주스",
+   "d": [
+    "피자와 우유",
+    "햄버거와 콜라",
+    "샌드위치와 오렌지 주스"
+   ],
+   "e": "B는 'a hamburger and orange juice'를 주문했어요."
+  }
+ ],
+ "1-6": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What will you do this summer?\nB: I ___ visit my grandma.",
+   "a": "will",
+   "d": [
+    "did",
+    "am",
+    "was"
+   ],
+   "e": "앞으로 할 일(계획)을 말할 때는 'I will + 동작.'이라고 해요."
+  },
+  {
+   "s": "'이번 겨울에 무엇을 할 거니?'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "What will you do this winter?",
+   "d": [
+    "What did you do last winter?",
+    "What do you do in winter?",
+    "What are you doing now?"
+   ],
+   "e": "앞으로의 계획을 물을 때는 'What will you do ~?'를 써요."
+  },
+  {
+   "s": "다음 글을 읽고 글쓴이의 방학 계획을 고르세요.\n\nThis summer, I will learn to swim. I will also read ten books.",
+   "a": "수영 배우기와 책 열 권 읽기",
+   "d": [
+    "캠핑 가기와 책 열 권 읽기",
+    "수영 배우기와 그림 그리기",
+    "자전거 타기와 요리하기"
+   ],
+   "e": "'learn to swim(수영 배우기)'와 'read ten books(책 열 권 읽기)'를 계획했어요."
+  }
+ ],
+ "2-1": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What did you do last weekend?\nB: I ___ my grandpa.",
+   "a": "visited",
+   "d": [
+    "visit",
+    "visiting",
+    "will visit"
+   ],
+   "e": "지난 일을 말할 때는 동사의 과거형을 써요. visit의 과거형은 visited입니다."
+  },
+  {
+   "s": "'play'의 과거형으로 알맞은 것은 무엇인가요?",
+   "a": "played",
+   "d": [
+    "plaied",
+    "playing",
+    "plays"
+   ],
+   "e": "play처럼 '모음 + y'로 끝나는 동사는 뒤에 -ed만 붙여 played가 돼요."
+  },
+  {
+   "s": "다음 글을 읽고 글쓴이가 지난 주말에 한 일을 고르세요.\n\nLast weekend, I cleaned my room. Then I watched a movie with my family.",
+   "a": "방 청소와 가족과 영화 보기",
+   "d": [
+    "방 청소와 친구와 축구하기",
+    "요리하기와 영화 보기",
+    "할머니 댁 방문하기"
+   ],
+   "e": "'cleaned my room(방을 청소했다)', 'watched a movie with my family(가족과 영화를 봤다)'라고 했어요."
+  }
+ ],
+ "2-2": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What does he look like?\nB: He has short ___ hair.",
+   "a": "curly",
+   "d": [
+    "tall",
+    "happy",
+    "fast"
+   ],
+   "e": "머리 모양을 묘사할 때는 'has + 길이 + 모양 + hair'로 말해요. curly는 '곱슬곱슬한'이라는 뜻입니다."
+  },
+  {
+   "s": "외모를 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "What does she look like?",
+   "d": [
+    "What does she like?",
+    "What is she doing?",
+    "Where is she from?"
+   ],
+   "e": "'What does she look like?'는 '그녀는 어떻게 생겼니?'라는 뜻이에요. 'What does she like?'는 좋아하는 것을 묻는 말입니다."
+  },
+  {
+   "s": "다음 글이 설명하는 사람의 모습으로 알맞은 것은 무엇인가요?\n\nShe is tall. She has long straight hair. She wears glasses.",
+   "a": "키가 크고, 긴 생머리에 안경을 썼다.",
+   "d": [
+    "키가 작고, 짧은 곱슬머리이다.",
+    "키가 크고, 짧은 머리에 모자를 썼다.",
+    "키가 작고, 긴 생머리에 안경을 썼다."
+   ],
+   "e": "tall(키가 큰), long straight hair(긴 생머리), wears glasses(안경을 쓴)를 모두 만족하는 것을 골라요."
+  }
+ ],
+ "2-3": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Is there a sofa in the living room?\nB: Yes, ___ is.",
+   "a": "there",
+   "d": [
+    "it",
+    "they",
+    "this"
+   ],
+   "e": "'Is there ~?'로 물으면 'Yes, there is.' 또는 'No, there isn't.'로 대답해요."
+  },
+  {
+   "s": "'침실에 침대가 하나 있어.'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "There is a bed in the bedroom.",
+   "d": [
+    "There are a bed in the bedroom.",
+    "This is a bed in the bedroom.",
+    "There is a bedroom in the bed."
+   ],
+   "e": "하나가 있을 때는 'There is + a + 물건 + in + 장소.'로 말해요."
+  },
+  {
+   "s": "다음 중 부엌(kitchen)에 있을 법한 물건이 아닌 것은 무엇인가요?",
+   "a": "bathtub",
+   "d": [
+    "refrigerator",
+    "table",
+    "spoon"
+   ],
+   "e": "bathtub(욕조)는 욕실에 있는 물건이에요. refrigerator(냉장고), table(식탁), spoon(숟가락)은 부엌에 있어요."
+  }
+ ],
+ "2-4": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What time do you get up?\nB: I get up ___ 7.",
+   "a": "at",
+   "d": [
+    "in",
+    "on",
+    "to"
+   ],
+   "e": "시각 앞에는 at을 써요. 'I get up at 7.'은 '나는 7시에 일어나.'라는 뜻입니다."
+  },
+  {
+   "s": "'go to bed'의 뜻으로 알맞은 것은 무엇인가요?",
+   "a": "잠자리에 들다",
+   "d": [
+    "일어나다",
+    "학교에 가다",
+    "아침을 먹다"
+   ],
+   "e": "go to bed는 '잠자리에 들다'예요. 일어나다는 get up, 학교에 가다는 go to school입니다."
+  },
+  {
+   "s": "다음 글을 읽고 글쓴이가 학교에 가는 시각을 고르세요.\n\nI get up at seven. I eat breakfast at seven thirty. I go to school at eight twenty.",
+   "a": "8시 20분",
+   "d": [
+    "7시",
+    "7시 30분",
+    "8시 2분"
+   ],
+   "e": "'I go to school at eight twenty.'이므로 8시 20분에 학교에 가요."
+  }
+ ],
+ "2-5": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Where is the restaurant?\nB: It's ___ to the bank.",
+   "a": "next",
+   "d": [
+    "between",
+    "across",
+    "under"
+   ],
+   "e": "'next to'는 '~ 옆에'라는 뜻이에요. between은 'between A and B', across는 'across from'으로 써야 합니다."
+  },
+  {
+   "s": "'The bakery is between the school and the park.'에서 빵집은 어디에 있나요?",
+   "a": "학교와 공원 사이",
+   "d": [
+    "학교 옆",
+    "공원 건너편",
+    "학교 안"
+   ],
+   "e": "between A and B는 'A와 B 사이에'라는 뜻이에요."
+  },
+  {
+   "s": "길에서 우체국이 어디 있는지 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "Where is the post office?",
+   "d": [
+    "What is the post office?",
+    "Whose post office is this?",
+    "Is this your post office?"
+   ],
+   "e": "장소의 위치를 물을 때는 'Where is the + 장소?'라고 해요."
+  }
+ ],
+ "2-6": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What season do you like?\nB: I like ___.",
+   "a": "fall",
+   "d": [
+    "Friday",
+    "sunny",
+    "five"
+   ],
+   "e": "계절을 물었으므로 계절 이름으로 대답해요. fall은 가을이에요."
+  },
+  {
+   "s": "다음 중 계절 이름이 아닌 것은 무엇인가요?",
+   "a": "weather",
+   "d": [
+    "spring",
+    "summer",
+    "winter"
+   ],
+   "e": "spring(봄), summer(여름), winter(겨울)은 계절이고, weather는 '날씨'라는 뜻이에요."
+  },
+  {
+   "s": "다음 글을 읽고 글쓴이가 여름을 좋아하는 까닭을 고르세요.\n\nI like summer. I can swim in the sea.",
+   "a": "바다에서 수영할 수 있어서",
+   "d": [
+    "눈사람을 만들 수 있어서",
+    "꽃을 볼 수 있어서",
+    "단풍을 볼 수 있어서"
+   ],
+   "e": "'I can swim in the sea.'라고 했으므로 바다에서 수영할 수 있어서 여름을 좋아해요."
+  }
+ ]
+}

@@ -4,13 +4,17 @@ import Link from "next/link";
 import { useState } from "react";
 import type { GeneratedQuestion } from "@/lib/ai";
 import { ReportPreview } from "@/components/ProductPreviews";
-import { mathUnitsFor } from "@/lib/curriculum";
+import { SUBJECT_NAMES, gradesFor, unitsFor, type SubjectName } from "@/lib/curriculum";
+
+const DIFFICULTY_LABEL = { EASY: "하", MEDIUM: "중", HARD: "상" } as const;
 
 export default function DemoPage() {
-  const [grade, setGrade] = useState<3 | 4>(3);
+  const [subject, setSubject] = useState<SubjectName>("수학");
+  const [grade, setGrade] = useState(3);
   const [term, setTerm] = useState<1 | 2>(1);
   // 단원 목록은 정적 데이터 — 느린 학교 와이파이에서도 API 대기 없이 즉시 표시
-  const units = mathUnitsFor(grade, term);
+  const grades = gradesFor(subject);
+  const units = unitsFor(subject, grade, term);
   const [unitOrder, setUnitOrder] = useState(1);
   const [difficulty, setDifficulty] = useState<"EASY" | "MEDIUM" | "HARD">("MEDIUM");
   const [type, setType] = useState<"MULTIPLE_CHOICE" | "SHORT_ANSWER">("MULTIPLE_CHOICE");
@@ -22,7 +26,14 @@ export default function DemoPage() {
 
   const currentUnit = units.find((u) => u.order === unitOrder) ?? units[0];
 
-  function changeGrade(next: 3 | 4) {
+  function changeSubject(next: SubjectName) {
+    setSubject(next);
+    const g = gradesFor(next);
+    if (!g.includes(grade)) setGrade(g[0]);
+    setUnitOrder(1);
+  }
+
+  function changeGrade(next: number) {
     setGrade(next);
     setUnitOrder(1);
   }
@@ -44,6 +55,7 @@ export default function DemoPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           order: currentUnit.order,
+          subject,
           grade,
           term,
           count: 3,
@@ -91,16 +103,29 @@ export default function DemoPage() {
       </header>
 
       <section className="card space-y-4 p-5 sm:p-6">
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-3">
+          <label className="block text-sm">
+            <span className="font-bold text-ink/70">과목</span>
+            <select
+              value={subject}
+              onChange={(e) => changeSubject(e.target.value as SubjectName)}
+              className="mt-1 w-full rounded-xl border-2 border-ink px-3 py-2.5 font-bold"
+            >
+              {SUBJECT_NAMES.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </label>
           <label className="block text-sm">
             <span className="font-bold text-ink/70">학년</span>
             <select
               value={grade}
-              onChange={(e) => changeGrade(Number(e.target.value) as 3 | 4)}
+              onChange={(e) => changeGrade(Number(e.target.value))}
               className="mt-1 w-full rounded-xl border-2 border-ink px-3 py-2.5 font-bold"
             >
-              <option value={3}>3학년</option>
-              <option value={4}>4학년</option>
+              {grades.map((g) => (
+                <option key={g} value={g}>{g}학년</option>
+              ))}
             </select>
           </label>
           <label className="block text-sm">
@@ -192,9 +217,9 @@ export default function DemoPage() {
           {questions.map((q, i) => (
             <article key={i} className="card p-5">
               <p className="text-xs font-bold text-ink/40">
-                Q{i + 1} · {q.difficulty} · {q.type === "MULTIPLE_CHOICE" ? "객관식" : "단답형"}
+                Q{i + 1} · 난이도 {DIFFICULTY_LABEL[q.difficulty]} · {q.type === "MULTIPLE_CHOICE" ? "객관식" : "단답형"}
               </p>
-              <p className="mt-2 font-bold leading-relaxed">{q.stem}</p>
+              <p className="mt-2 whitespace-pre-line font-bold leading-relaxed">{q.stem}</p>
               {q.type === "MULTIPLE_CHOICE" && (
                 <ul className="mt-3 space-y-1.5 text-sm text-ink/70">
                   {q.choices.map((c) => (

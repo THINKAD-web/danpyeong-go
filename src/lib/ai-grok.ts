@@ -53,7 +53,7 @@ async function generateAndVerify(
   count: number
 ): Promise<RawQuestion[]> {
   const grade = input.grade ?? 3;
-  const systemPrompt = buildSystemPrompt(grade);
+  const systemPrompt = buildSystemPrompt(grade, input.subject);
 
   // Pass 1: 생성 (JSON 파싱 실패 시 1회 재시도)
   let raw: RawQuestion[] | undefined;
@@ -74,10 +74,10 @@ async function generateAndVerify(
 
   // Pass 2: correctValue 검증·교정·결함 문항 제거 + 범위 이탈 문항 제거 (객관식만)
   if (input.type === "MULTIPLE_CHOICE") {
-    const verifySystemPrompt = buildVerifySystemPrompt(grade, input.unitName);
+    const verifySystemPrompt = buildVerifySystemPrompt(grade, input.unitName, input.subject);
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        raw = await callGrok(client, verifySystemPrompt, buildVerifyPrompt(raw, grade, input.unitName));
+        raw = await callGrok(client, verifySystemPrompt, buildVerifyPrompt(raw, grade, input.unitName, input.subject));
         break;
       } catch {
         if (attempt === 0) await new Promise((r) => setTimeout(r, 1000));

@@ -9,6 +9,7 @@ import {
   logDemoAiUsage,
   markDemoInProgress,
 } from "@/lib/demo-rate-limit";
+import { SUBJECT_NAMES } from "@/lib/curriculum";
 import { pickDemoSamples, toPublicDemoQuestion } from "@/lib/demo-samples";
 
 const DemoGenerateSchema = z
@@ -16,7 +17,8 @@ const DemoGenerateSchema = z
     // unitId(구버전 클라이언트) 또는 order(정적 단원 목록 기준, term 과 함께 매칭)
     unitId: z.string().min(1).optional(),
     order: z.number().int().min(1).max(20).optional(),
-    grade: z.number().int().min(3).max(4),
+    subject: z.enum(SUBJECT_NAMES).default("수학"),
+    grade: z.number().int().min(3).max(6),
     term: z.number().int().min(1).max(2),
   count: z.number().int().min(1).max(20).optional().default(3),
   difficulty: z.enum(["EASY", "MEDIUM", "HARD"]).default("MEDIUM"),
@@ -58,7 +60,7 @@ export async function POST(req: NextRequest) {
           : { order: parsed.data.order }),
         isArchived: false,
         term: parsed.data.term,
-        subject: { name: "수학", grade: parsed.data.grade },
+        subject: { name: parsed.data.subject, grade: parsed.data.grade },
       },
       select: { id: true, name: true },
     });
