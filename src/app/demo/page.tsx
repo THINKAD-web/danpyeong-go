@@ -16,8 +16,6 @@ export default function DemoPage() {
   const grades = gradesFor(subject);
   const units = unitsFor(subject, grade, term);
   const [unitOrder, setUnitOrder] = useState(1);
-  const [difficulty, setDifficulty] = useState<"EASY" | "MEDIUM" | "HARD">("MEDIUM");
-  const [type, setType] = useState<"MULTIPLE_CHOICE" | "SHORT_ANSWER">("MULTIPLE_CHOICE");
 
   const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState<GeneratedQuestion[]>([]);
@@ -59,8 +57,9 @@ export default function DemoPage() {
           grade,
           term,
           count: 3,
-          difficulty,
-          type,
+          // 샘플은 전부 객관식·난이도 중 — 고를 수 없게 고정 (가입 후 생성에서 선택)
+          difficulty: "MEDIUM",
+          type: "MULTIPLE_CHOICE",
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -156,31 +155,9 @@ export default function DemoPage() {
           </select>
         </label>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="block text-sm">
-            <span className="font-bold text-ink/70">난이도</span>
-            <select
-              value={difficulty}
-              onChange={(e) => setDifficulty(e.target.value as typeof difficulty)}
-              className="mt-1 w-full rounded-xl border-2 border-ink px-3 py-2.5 font-bold"
-            >
-              <option value="EASY">하</option>
-              <option value="MEDIUM">중</option>
-              <option value="HARD">상</option>
-            </select>
-          </label>
-          <label className="block text-sm">
-            <span className="font-bold text-ink/70">유형</span>
-            <select
-              value={type}
-              onChange={(e) => setType(e.target.value as typeof type)}
-              className="mt-1 w-full rounded-xl border-2 border-ink px-3 py-2.5 font-bold"
-            >
-              <option value="MULTIPLE_CHOICE">객관식</option>
-              <option value="SHORT_ANSWER">단답형</option>
-            </select>
-          </label>
-        </div>
+        <p className="text-xs text-ink/50">
+          미리보기는 객관식·난이도 중 샘플이에요. 난이도·유형·문항 수는 가입 후 직접 골라 생성할 수 있어요.
+        </p>
 
         <button
           type="button"
