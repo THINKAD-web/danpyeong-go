@@ -122,7 +122,7 @@ export function ResultsClient({ stats }: { stats: TestStats }) {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1">
                     <span className="text-xs font-bold text-coral">Q{q.order} — 정답률 {q.correctRate}%</span>
-                    <p className="mt-0.5 text-sm font-bold leading-snug">{q.stem}</p>
+                    <p className="mt-0.5 whitespace-pre-line text-sm font-bold leading-snug">{q.stem}</p>
                   </div>
                   <span className="shrink-0 text-sm text-ink/50">
                     {q.correctCount}/{q.totalCount}명 정답
@@ -172,7 +172,7 @@ export function ResultsClient({ stats }: { stats: TestStats }) {
               .map((q) => (
                 <div key={q.order} className="card p-4">
                   <p className="text-xs font-bold text-ink/50">Q{q.order}</p>
-                  <p className="mt-0.5 text-sm font-bold">{q.stem}</p>
+                  <p className="mt-0.5 whitespace-pre-line text-sm font-bold">{q.stem}</p>
                   <div className="mt-2 space-y-1">
                     {q.choiceDist.map((cd) => {
                       const pct = q.totalCount > 0 ? Math.round((cd.count / q.totalCount) * 100) : 0;

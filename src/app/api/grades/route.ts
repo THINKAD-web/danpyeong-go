@@ -1,11 +1,16 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isSubjectName } from "@/lib/curriculum";
 
-// GET /api/grades — 사용 가능한 학년 목록 (수학 과목 기준)
-export async function GET() {
+// GET /api/grades?subject=국어 — 과목별 사용 가능한 학년 목록 (subject 기본값 수학)
+export async function GET(req: NextRequest) {
+  const subject = new URL(req.url).searchParams.get("subject") ?? "수학";
+  if (!isSubjectName(subject)) {
+    return NextResponse.json({ error: "지원하지 않는 과목입니다." }, { status: 400 });
+  }
   try {
     const subjects = await prisma.subject.findMany({
-      where: { name: "수학" },
+      where: { name: subject },
       orderBy: { grade: "asc" },
       select: { grade: true },
     });

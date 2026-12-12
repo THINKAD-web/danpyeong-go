@@ -103,7 +103,7 @@ export default function PracticeView({
               className={`card p-5 ${g === true ? "border-green-500" : g === false ? "border-coral" : ""}`}
               style={g !== undefined ? { borderLeftWidth: 4 } : undefined}
             >
-              <p className="font-bold leading-relaxed">
+              <p className="whitespace-pre-line font-bold leading-relaxed">
                 <span className="mr-1 font-display text-xl text-brand">{q.number}.</span>
                 {q.question.stem}
               </p>

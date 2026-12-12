@@ -32,3 +32,13 @@ export function validateQuestion(q: GeneratedQuestion): string | null {
   }
   return null;
 }
+
+/**
+ * 표·리포트처럼 한 줄로 보여 줄 때의 문항 요약.
+ * 국어·영어 문항은 "지시문 \n\n 지문 \n\n 질문" 형태라 앞부분만 자르면 지시문만 보인다 → 마지막 단락(질문)을 쓴다.
+ */
+export function stemSummary(stem: string): string {
+  const blocks = stem.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  const last = blocks.length > 1 ? blocks[blocks.length - 1] : stem.trim();
+  return last.replace(/\s*\n\s*/g, " ");
+}

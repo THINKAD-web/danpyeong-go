@@ -6,6 +6,7 @@ import {
 } from "@/lib/ai";
 import { currentTeacher } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { isSubjectName } from "@/lib/curriculum";
 import {
   checkRateLimit,
   markInProgress,
@@ -54,19 +55,31 @@ export async function POST(req: NextRequest) {
     // 이 값만 사용한다 (클라이언트발 unitName을 신뢰하지 않기 위함)
     const unit = await prisma.unit.findUnique({
       where: { id: parsed.data.unitId },
-      select: { name: true, constraints: true },
+      select: { name: true, constraints: true, subject: { select: { name: true, grade: true } } },
     });
     if (!unit) {
       return NextResponse.json({ error: "단원을 찾을 수 없습니다." }, { status: 404 });
     }
     const unitConstraints = unit.constraints ?? undefined;
+    // 과목·학년도 DB 단원 기준 — 클라이언트가 보낸 값과 단원이 어긋나도 프롬프트가 틀어지지 않게
+    if (!isSubjectName(unit.subject.name)) {
+      return NextResponse.json({ error: "지원하지 않는 과목입니다." }, { status: 400 });
+    }
+    const subject = unit.subject.name;
+    const grade = unit.subject.grade;
 
     // ── 동시 요청 잠금 ────────────────────────────────────────
     markInProgress(authorId);
 
     let questions;
     try {
-      questions = await generateQuestions({ ...parsed.data, unitName: unit.name, unitConstraints });
+      questions = await generateQuestions({
+        ...parsed.data,
+        subject,
+        grade,
+        unitName: unit.name,
+        unitConstraints,
+      });
     } finally {
       // 성공·실패 모두 잠금 해제
       clearInProgress(authorId);

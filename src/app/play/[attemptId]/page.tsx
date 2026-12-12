@@ -216,7 +216,7 @@ export default function TestPlayerPage() {
                   {ok ? "✓" : "✗"}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold leading-snug break-words">
+                  <p className="whitespace-pre-line text-sm font-bold leading-snug break-words">
                     {i + 1}. {tq.question.stem}
                   </p>
                   <p className={`mt-0.5 text-xs font-bold ${ok ? "text-green-700" : "text-coral"}`}>
@@ -317,7 +317,7 @@ export default function TestPlayerPage() {
       {/* ── 문항 카드 ── */}
       <div className="px-4 pt-4">
         <div className="card p-5 sm:p-6">
-          <p className="font-bold text-base sm:text-lg leading-relaxed">
+          <p className="whitespace-pre-line font-bold text-base sm:text-lg leading-relaxed">
             <span className="text-brand font-display text-xl mr-1">{current + 1}.</span>
             {tq.question.stem}
           </p>

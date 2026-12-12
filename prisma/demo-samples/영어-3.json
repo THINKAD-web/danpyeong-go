@@ -1,0 +1,386 @@
+{
+ "1-1": [
+  {
+   "s": "알파벳 대문자 'G'의 소문자는 무엇인가요?",
+   "a": "g",
+   "d": [
+    "q",
+    "j",
+    "y"
+   ],
+   "e": "대문자 G의 소문자는 g예요. q, j, y는 모양이 비슷해 헷갈리기 쉬운 소문자입니다."
+  },
+  {
+   "s": "다음 중 첫소리가 /b/인 낱말은 무엇인가요?",
+   "a": "ball",
+   "d": [
+    "doll",
+    "pen",
+    "cat"
+   ],
+   "e": "ball은 b로 시작하므로 첫소리가 /b/예요. doll은 /d/, pen은 /p/, cat은 /k/로 시작합니다."
+  },
+  {
+   "s": "알파벳 순서에서 빈칸에 들어갈 글자는 무엇인가요?\n\nK, L, ___, N",
+   "a": "M",
+   "d": [
+    "O",
+    "J",
+    "P"
+   ],
+   "e": "알파벳은 K, L, M, N 순서예요."
+  }
+ ],
+ "1-2": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Hi, I'm Mina.\nB: Hi, ___ Jun.",
+   "a": "I'm",
+   "d": [
+    "You're",
+    "He's",
+    "It's"
+   ],
+   "e": "자기 이름을 소개할 때는 'I'm + 이름'이라고 말해요."
+  },
+  {
+   "s": "처음 만난 친구에게 할 말로 알맞은 것은 무엇인가요?",
+   "a": "Nice to meet you.",
+   "d": [
+    "Good night.",
+    "See you later.",
+    "I'm sorry."
+   ],
+   "e": "처음 만난 사람에게는 'Nice to meet you.(만나서 반가워.)'라고 말해요."
+  },
+  {
+   "s": "'Hello.'와 뜻이 비슷한 인사말은 무엇인가요?",
+   "a": "Hi.",
+   "d": [
+    "Bye.",
+    "Thanks.",
+    "Sorry."
+   ],
+   "e": "Hi와 Hello는 모두 만났을 때 하는 인사말이에요. Bye는 헤어질 때 하는 인사입니다."
+  }
+ ],
+ "1-3": [
+  {
+   "s": "선생님께서 'Sit down, please.'라고 말씀하셨어요. 어떻게 해야 하나요?",
+   "a": "자리에 앉는다.",
+   "d": [
+    "자리에서 일어선다.",
+    "문을 연다.",
+    "책을 덮는다."
+   ],
+   "e": "'Sit down, please.'는 '앉으세요.'라는 뜻이에요. 일어서라는 말은 'Stand up, please.'입니다."
+  },
+  {
+   "s": "'문을 열어 주세요.'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "Open the door, please.",
+   "d": [
+    "Close the door, please.",
+    "Stand up, please.",
+    "Open your book, please."
+   ],
+   "e": "'열다'는 open, '문'은 door예요. close는 '닫다'라는 뜻입니다."
+  },
+  {
+   "s": "선생님이 학생들에게 '일어서세요.'라고 말할 때 쓰는 표현은 무엇인가요?",
+   "a": "Stand up, please.",
+   "d": [
+    "Sit down, please.",
+    "Be quiet, please.",
+    "Come here, please."
+   ],
+   "e": "'일어서세요.'는 영어로 'Stand up, please.'라고 해요."
+  }
+ ],
+ "1-4": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What's this?\nB: ___ a pencil.",
+   "a": "It's",
+   "d": [
+    "I'm",
+    "You're",
+    "She's"
+   ],
+   "e": "물건이 무엇인지 물으면 'It's a(n) ~.'로 대답해요."
+  },
+  {
+   "s": "물건의 이름을 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "What's this?",
+   "d": [
+    "How are you?",
+    "Who are you?",
+    "How old are you?"
+   ],
+   "e": "'What's this?'는 '이것은 무엇이니?'라는 뜻으로 물건의 이름을 물을 때 써요."
+  },
+  {
+   "s": "다음 중 학용품이 아닌 것은 무엇인가요?",
+   "a": "banana",
+   "d": [
+    "eraser",
+    "ruler",
+    "pencil"
+   ],
+   "e": "eraser(지우개), ruler(자), pencil(연필)은 학용품이고, banana(바나나)는 과일이에요."
+  }
+ ],
+ "1-5": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Do you like apples?\nB: Yes, ___.",
+   "a": "I do",
+   "d": [
+    "I am",
+    "I can",
+    "it is"
+   ],
+   "e": "'Do you ~?'로 물으면 'Yes, I do.' 또는 'No, I don't.'로 대답해요."
+  },
+  {
+   "s": "'나는 피자를 좋아해.'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "I like pizza.",
+   "d": [
+    "I am pizza.",
+    "I have pizza.",
+    "Do you like pizza?"
+   ],
+   "e": "좋아하는 것을 말할 때는 'I like ~.'라고 해요."
+  },
+  {
+   "s": "다음 대화에서 B는 바나나를 좋아하나요?\n\nA: Do you like bananas?\nB: No, I don't.",
+   "a": "좋아하지 않는다.",
+   "d": [
+    "좋아한다.",
+    "아주 많이 좋아한다.",
+    "먹어 본 적이 없다."
+   ],
+   "e": "'No, I don't.'는 '아니, 좋아하지 않아.'라는 뜻이에요."
+  }
+ ],
+ "1-6": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Do you have a brush?\nB: ___, I don't.",
+   "a": "No",
+   "d": [
+    "Yes",
+    "Okay",
+    "Hello"
+   ],
+   "e": "'I don't'는 가지고 있지 않다는 뜻이므로 'No'와 함께 써요. 가지고 있다면 'Yes, I do.'입니다."
+  },
+  {
+   "s": "친구에게 풀(glue)을 가지고 있는지 물을 때 쓰는 말은 무엇인가요?",
+   "a": "Do you have glue?",
+   "d": [
+    "Do you like glue?",
+    "What's this glue?",
+    "I have glue."
+   ],
+   "e": "가지고 있는지 물을 때는 'Do you have ~?'라고 해요."
+  },
+  {
+   "s": "다음 중 미술 시간에 쓰는 도구가 아닌 것은 무엇인가요?",
+   "a": "milk",
+   "d": [
+    "brush",
+    "crayon",
+    "scissors"
+   ],
+   "e": "brush(붓), crayon(크레파스), scissors(가위)는 미술 도구이고, milk(우유)는 마실 것이에요."
+  }
+ ],
+ "2-1": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: How many dogs?\nB: ___ dogs.",
+   "a": "Three",
+   "d": [
+    "Old",
+    "Red",
+    "Happy"
+   ],
+   "e": "'How many ~?'는 개수를 묻는 말이므로 수(three)로 대답해요."
+  },
+  {
+   "s": "숫자 '7'을 영어로 바르게 쓴 것은 무엇인가요?",
+   "a": "seven",
+   "d": [
+    "six",
+    "eight",
+    "eleven"
+   ],
+   "e": "7은 seven이에요. six는 6, eight은 8, eleven은 11입니다."
+  },
+  {
+   "s": "'고양이가 몇 마리니?'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "How many cats?",
+   "d": [
+    "How old are cats?",
+    "What color is the cat?",
+    "Do you like cats?"
+   ],
+   "e": "수를 물을 때는 'How many + 복수 명사?'를 써요."
+  }
+ ],
+ "2-2": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: How old are you?\nB: I'm ___ years old.",
+   "a": "ten",
+   "d": [
+    "fine",
+    "tall",
+    "happy"
+   ],
+   "e": "나이를 물으면 'I'm + 수 + years old.'로 대답해요."
+  },
+  {
+   "s": "나이를 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "How old are you?",
+   "d": [
+    "How are you?",
+    "How many are you?",
+    "What's your name?"
+   ],
+   "e": "'How old are you?'는 '너는 몇 살이니?'라는 뜻이에요. 'How are you?'는 안부를 묻는 말입니다."
+  },
+  {
+   "s": "숫자 '12'를 영어로 바르게 쓴 것은 무엇인가요?",
+   "a": "twelve",
+   "d": [
+    "twenty",
+    "eleven",
+    "two"
+   ],
+   "e": "12는 twelve예요. twenty는 20, eleven은 11, two는 2입니다."
+  }
+ ],
+ "2-3": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: How are you?\nB: I'm ___.",
+   "a": "happy",
+   "d": [
+    "ten",
+    "red",
+    "pizza"
+   ],
+   "e": "'How are you?'는 기분이나 안부를 묻는 말이므로 기분을 나타내는 말(happy)로 대답해요."
+  },
+  {
+   "s": "'sad'의 뜻으로 알맞은 것은 무엇인가요?",
+   "a": "슬픈",
+   "d": [
+    "기쁜",
+    "화난",
+    "졸린"
+   ],
+   "e": "sad는 '슬픈'이라는 뜻이에요. 기쁜은 happy, 화난은 angry, 졸린은 sleepy입니다."
+  },
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Are you tired?\nB: Yes, ___.",
+   "a": "I am",
+   "d": [
+    "I do",
+    "I can",
+    "you are"
+   ],
+   "e": "'Are you ~?'로 물으면 'Yes, I am.' 또는 'No, I'm not.'으로 대답해요."
+  }
+ ],
+ "2-4": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Can you swim?\nB: Yes, I ___.",
+   "a": "can",
+   "d": [
+    "do",
+    "am",
+    "like"
+   ],
+   "e": "'Can you ~?'로 물으면 'Yes, I can.' 또는 'No, I can't.'로 대답해요."
+  },
+  {
+   "s": "'나는 스케이트를 탈 수 있어.'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "I can skate.",
+   "d": [
+    "I can't skate.",
+    "I like skate.",
+    "Can you skate?"
+   ],
+   "e": "할 수 있는 것을 말할 때는 'I can + 동작'이라고 해요. can't는 '할 수 없다'는 뜻입니다."
+  },
+  {
+   "s": "다음 대화에서 B가 할 수 없는 것은 무엇인가요?\n\nA: Can you jump rope?\nB: No, I can't.",
+   "a": "줄넘기",
+   "d": [
+    "수영",
+    "스케이트",
+    "자전거 타기"
+   ],
+   "e": "jump rope는 줄넘기이고, 'No, I can't.'는 할 수 없다는 뜻이에요."
+  }
+ ],
+ "2-5": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What color is it?\nB: It's ___.",
+   "a": "blue",
+   "d": [
+    "big",
+    "two",
+    "cat"
+   ],
+   "e": "색깔을 물으면 'It's + 색깔.'로 대답해요. blue는 파란색입니다."
+  },
+  {
+   "s": "'yellow'는 어떤 색깔인가요?",
+   "a": "노란색",
+   "d": [
+    "초록색",
+    "빨간색",
+    "보라색"
+   ],
+   "e": "yellow는 노란색이에요. 초록색은 green, 빨간색은 red, 보라색은 purple입니다."
+  },
+  {
+   "s": "색깔을 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "What color is it?",
+   "d": [
+    "What's this?",
+    "How many colors?",
+    "Do you like it?"
+   ],
+   "e": "'What color is it?'은 '그것은 무슨 색이니?'라는 뜻이에요."
+  }
+ ],
+ "2-6": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: How's the weather?\nB: It's ___.",
+   "a": "sunny",
+   "d": [
+    "happy",
+    "ten",
+    "yellow"
+   ],
+   "e": "날씨를 물으면 'It's + 날씨.'로 대답해요. sunny는 '화창한'이라는 뜻입니다."
+  },
+  {
+   "s": "'비가 와요.'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "It's rainy.",
+   "d": [
+    "It's snowy.",
+    "It's windy.",
+    "It's cloudy."
+   ],
+   "e": "rainy는 비 오는, snowy는 눈 오는, windy는 바람 부는, cloudy는 흐린 날씨예요."
+  },
+  {
+   "s": "날씨를 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "How's the weather?",
+   "d": [
+    "How are you?",
+    "What color is it?",
+    "How old are you?"
+   ],
+   "e": "'How's the weather?'는 '날씨가 어때?'라는 뜻이에요."
+  }
+ ]
+}

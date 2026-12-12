@@ -92,9 +92,9 @@ export function QuestionEditor({ initial, isNew = false, onSave, onCancel }: Pro
         <textarea
           value={stem}
           onChange={(e) => setStem(e.target.value)}
-          rows={3}
+          rows={stem.includes("\n") ? 8 : 3}
           placeholder="문제를 입력하세요"
-          className="mt-1 w-full resize-none rounded-xl border-2 border-ink/30 px-3 py-2 text-sm font-semibold focus:border-brand focus:outline-none"
+          className="mt-1 w-full resize-y rounded-xl border-2 border-ink/30 px-3 py-2 text-sm font-semibold focus:border-brand focus:outline-none"
         />
       </label>
 

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "단평GO — 초등 단원평가, AI로 5분 컷!",
   description:
-    "초등 교사가 2022 개정 교육과정에 맞춰 단원평가를 AI로 빠르게 만들고 배포·채점·분석하는 경량 SaaS",
+    "초등 교사가 2022 개정 교육과정에 맞춰 수학·국어·영어 단원평가를 AI로 빠르게 만들고 배포·채점·분석하는 경량 SaaS",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

@@ -1,0 +1,386 @@
+{
+ "1-1": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: How are you?\nB: I'm fine, ___ you.",
+   "a": "thank",
+   "d": [
+    "sorry",
+    "hello",
+    "nice"
+   ],
+   "e": "안부를 물으면 'I'm fine, thank you.(잘 지내, 고마워.)'라고 대답해요."
+  },
+  {
+   "s": "안부를 묻는 말로 알맞은 것은 무엇인가요?",
+   "a": "How are you?",
+   "d": [
+    "How old are you?",
+    "How much is it?",
+    "What time is it?"
+   ],
+   "e": "'How are you?'는 '어떻게 지내?'라고 안부를 묻는 말이에요."
+  },
+  {
+   "s": "'I'm not good.'이라고 말한 친구에게 할 말로 알맞은 것은 무엇인가요?",
+   "a": "That's too bad.",
+   "d": [
+    "That's great!",
+    "Nice to meet you.",
+    "Happy birthday!"
+   ],
+   "e": "기분이 좋지 않은 친구에게는 'That's too bad.(안됐구나.)'라고 말해요."
+  }
+ ],
+ "1-2": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: ___ is my dad.\nB: Nice to meet you.",
+   "a": "This",
+   "d": [
+    "What",
+    "How",
+    "Who"
+   ],
+   "e": "가족이나 친구를 소개할 때는 'This is my ~.(이분은 나의 ~야.)'라고 말해요."
+  },
+  {
+   "s": "'mom'과 짝을 이루는 가족 낱말로 알맞은 것은 무엇인가요?",
+   "a": "dad",
+   "d": [
+    "sister",
+    "grandma",
+    "baby"
+   ],
+   "e": "mom(엄마)과 짝을 이루는 말은 dad(아빠)예요."
+  },
+  {
+   "s": "'이 아이는 내 남동생이야.'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "This is my brother.",
+   "d": [
+    "This is my sister.",
+    "Who is your brother?",
+    "I'm your brother."
+   ],
+   "e": "brother는 남자 형제(형, 오빠, 남동생), sister는 여자 형제예요."
+  }
+ ],
+ "1-3": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Who is she?\nB: ___ my aunt.",
+   "a": "She's",
+   "d": [
+    "He's",
+    "I'm",
+    "It's"
+   ],
+   "e": "'she(그녀)'에 대해 물었으므로 'She's ~.'로 대답해요. 남자일 때는 'He's ~.'를 씁니다."
+  },
+  {
+   "s": "남자인 사람이 누구인지 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "Who is he?",
+   "d": [
+    "Who is she?",
+    "What is it?",
+    "How is he?"
+   ],
+   "e": "남자를 가리킬 때는 he를 써서 'Who is he?'라고 물어요."
+  },
+  {
+   "s": "다음 대화에서 he는 B에게 어떤 사람인가요?\n\nA: Who is he?\nB: He's my uncle.",
+   "a": "삼촌",
+   "d": [
+    "아빠",
+    "할아버지",
+    "형"
+   ],
+   "e": "uncle은 '삼촌'이라는 뜻이에요."
+  }
+ ],
+ "1-4": [
+  {
+   "s": "도서관에서 뛰는 친구에게 할 말로 알맞은 것은 무엇인가요?",
+   "a": "Don't run, please.",
+   "d": [
+    "Let's run.",
+    "Run, please.",
+    "Can you run?"
+   ],
+   "e": "하지 말라고 할 때는 'Don't + 동작, please.'라고 말해요."
+  },
+  {
+   "s": "'Don't touch, please.'의 뜻으로 알맞은 것은 무엇인가요?",
+   "a": "만지지 마세요.",
+   "d": [
+    "만져 보세요.",
+    "앉지 마세요.",
+    "떠들지 마세요."
+   ],
+   "e": "touch는 '만지다'이고, 앞에 Don't가 붙어 '만지지 마세요.'라는 뜻이 돼요."
+  },
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Don't eat here, please.\nB: ___",
+   "a": "Okay, sorry.",
+   "d": [
+    "Yes, I can.",
+    "I'm ten.",
+    "It's sunny."
+   ],
+   "e": "하지 말라는 말을 들으면 'Okay.' 또는 'Sorry.'라고 대답해요."
+  }
+ ],
+ "1-5": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: ___ play soccer.\nB: Sounds good.",
+   "a": "Let's",
+   "d": [
+    "Don't",
+    "I'm",
+    "Can"
+   ],
+   "e": "함께 무언가를 하자고 제안할 때는 'Let's + 동작.'이라고 해요."
+  },
+  {
+   "s": "친구의 제안을 거절하는 말로 알맞은 것은 무엇인가요?",
+   "a": "Sorry, I can't.",
+   "d": [
+    "Sounds good.",
+    "Okay!",
+    "Great idea!"
+   ],
+   "e": "'Sorry, I can't.'는 '미안, 할 수 없어.'라는 뜻으로 제안을 거절할 때 써요."
+  },
+  {
+   "s": "'우리 야구하자.'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "Let's play baseball.",
+   "d": [
+    "Don't play baseball.",
+    "I play baseball.",
+    "Can you play baseball?"
+   ],
+   "e": "'Let's play + 운동 이름.'으로 함께 운동하자고 제안해요."
+  }
+ ],
+ "1-6": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What are you doing?\nB: I'm ___.",
+   "a": "cooking",
+   "d": [
+    "cook",
+    "cooks",
+    "cooked"
+   ],
+   "e": "지금 하고 있는 일을 말할 때는 'I'm + 동작-ing.'로 말해요."
+  },
+  {
+   "s": "'What are you doing?'의 뜻으로 알맞은 것은 무엇인가요?",
+   "a": "너는 무엇을 하고 있니?",
+   "d": [
+    "너는 무엇을 좋아하니?",
+    "너는 몇 살이니?",
+    "너는 어디에 있니?"
+   ],
+   "e": "'What are you doing?'은 지금 하고 있는 일을 묻는 말이에요."
+  },
+  {
+   "s": "'나는 책을 읽고 있어.'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "I'm reading a book.",
+   "d": [
+    "I read a book yesterday.",
+    "I like books.",
+    "Let's read a book."
+   ],
+   "e": "지금 하고 있는 일은 'I'm + 동작-ing.'로 나타내요."
+  }
+ ],
+ "2-1": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What time is it?\nB: It's ___ o'clock.",
+   "a": "seven",
+   "d": [
+    "Monday",
+    "sunny",
+    "happy"
+   ],
+   "e": "시각을 물으면 'It's + 수 + o'clock.'으로 대답해요."
+  },
+  {
+   "s": "'It's three thirty.'는 몇 시인가요?",
+   "a": "3시 30분",
+   "d": [
+    "3시 13분",
+    "13시",
+    "30시 3분"
+   ],
+   "e": "three는 3, thirty는 30이므로 3시 30분이에요."
+  },
+  {
+   "s": "시각을 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "What time is it?",
+   "d": [
+    "What day is it?",
+    "How old are you?",
+    "How much is it?"
+   ],
+   "e": "'What time is it?'은 '몇 시니?'라는 뜻이에요. 'What day is it?'은 요일을 묻는 말입니다."
+  }
+ ],
+ "2-2": [
+  {
+   "s": "물건의 가격을 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "How much is it?",
+   "d": [
+    "How many is it?",
+    "How old is it?",
+    "What time is it?"
+   ],
+   "e": "'How much is it?'은 '그것은 얼마예요?'라는 뜻으로 가격을 물을 때 써요."
+  },
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: How much is this ball?\nB: It's ___ won.",
+   "a": "two thousand",
+   "d": [
+    "two o'clock",
+    "two years old",
+    "second"
+   ],
+   "e": "가격은 'It's + 금액 + won.'으로 말해요. two thousand는 2,000입니다."
+  },
+  {
+   "s": "'one hundred'는 얼마인가요?",
+   "a": "100",
+   "d": [
+    "10",
+    "1,000",
+    "110"
+   ],
+   "e": "hundred는 100이에요. ten은 10, thousand는 1,000입니다."
+  }
+ ],
+ "2-3": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Where is my cap?\nB: It's ___ the desk.",
+   "a": "under",
+   "d": [
+    "what",
+    "how",
+    "who"
+   ],
+   "e": "물건의 위치를 말할 때는 in, on, under 같은 말을 써요. under는 '~ 아래에'라는 뜻입니다."
+  },
+  {
+   "s": "'The cat is on the box.'에서 고양이는 어디에 있나요?",
+   "a": "상자 위",
+   "d": [
+    "상자 안",
+    "상자 아래",
+    "상자 옆"
+   ],
+   "e": "on은 '~ 위에'라는 뜻이에요. 안은 in, 아래는 under, 옆은 by입니다."
+  },
+  {
+   "s": "물건이 어디에 있는지 물을 때 쓰는 표현은 무엇인가요?",
+   "a": "Where is my bag?",
+   "d": [
+    "What is my bag?",
+    "How is my bag?",
+    "Who is my bag?"
+   ],
+   "e": "위치를 물을 때는 'Where is ~?'를 써요."
+  }
+ ],
+ "2-4": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Is this your shoe?\nB: Yes, ___.",
+   "a": "it is",
+   "d": [
+    "I am",
+    "I do",
+    "I can"
+   ],
+   "e": "'Is this ~?'로 물으면 'Yes, it is.' 또는 'No, it isn't.'로 대답해요."
+  },
+  {
+   "s": "친구가 떨어뜨린 것 같은 모자를 주웠을 때 할 말로 알맞은 것은 무엇인가요?",
+   "a": "Is this your cap?",
+   "d": [
+    "Do you like caps?",
+    "What color is it?",
+    "Where is my cap?"
+   ],
+   "e": "물건의 주인인지 확인할 때는 'Is this your ~?'라고 물어요."
+  },
+  {
+   "s": "다음 대화에서 양말은 누구의 것인가요?\n\nA: Is this your sock?\nB: No, it isn't. It's Tom's.",
+   "a": "Tom",
+   "d": [
+    "A",
+    "B",
+    "Mina"
+   ],
+   "e": "'It's Tom's.'는 '그건 톰의 것이야.'라는 뜻이에요."
+  }
+ ],
+ "2-5": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What day is it?\nB: It's ___.",
+   "a": "Friday",
+   "d": [
+    "five",
+    "fine",
+    "spring"
+   ],
+   "e": "요일을 물으면 'It's + 요일.'로 대답해요. Friday는 금요일입니다."
+  },
+  {
+   "s": "월요일을 영어로 바르게 쓴 것은 무엇인가요?",
+   "a": "Monday",
+   "d": [
+    "Sunday",
+    "Tuesday",
+    "Thursday"
+   ],
+   "e": "월요일은 Monday예요. Sunday는 일요일, Tuesday는 화요일, Thursday는 목요일입니다."
+  },
+  {
+   "s": "요일 순서에서 빈칸에 들어갈 낱말은 무엇인가요?\n\nTuesday, ___, Thursday",
+   "a": "Wednesday",
+   "d": [
+    "Monday",
+    "Friday",
+    "Saturday"
+   ],
+   "e": "화요일(Tuesday) 다음은 수요일(Wednesday), 그다음은 목요일(Thursday)이에요."
+  }
+ ],
+ "2-6": [
+  {
+   "s": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What do you do on weekends?\nB: I ___ my bike.",
+   "a": "ride",
+   "d": [
+    "riding",
+    "rides",
+    "to ride"
+   ],
+   "e": "평소에 하는 일을 말할 때는 'I + 동작.'으로 말해요. ride my bike는 '자전거를 타다'예요."
+  },
+  {
+   "s": "'주말마다 무엇을 하니?'를 영어로 바르게 나타낸 것은 무엇인가요?",
+   "a": "What do you do on weekends?",
+   "d": [
+    "What are you doing now?",
+    "What day is it?",
+    "What time is it?"
+   ],
+   "e": "평소 주말에 하는 일을 물을 때는 'What do you do on weekends?'라고 해요."
+  },
+  {
+   "s": "'I play the piano.'의 뜻으로 알맞은 것은 무엇인가요?",
+   "a": "나는 피아노를 쳐.",
+   "d": [
+    "나는 피아노를 좋아해.",
+    "나는 피아노를 샀어.",
+    "나는 피아노가 없어."
+   ],
+   "e": "play the piano는 '피아노를 치다'라는 뜻이에요."
+  }
+ ]
+}

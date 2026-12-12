@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import path from "path";
 import { currentTeacher } from "@/lib/auth";
+import { stemSummary } from "@/lib/question-helpers";
 import { prisma } from "@/lib/prisma";
 import {
   Document,
@@ -187,7 +188,7 @@ function ReportDocument({ stats, date }: { stats: Awaited<ReturnType<typeof comp
 
   const questions = stats.questions.map((q) => ({
     order: q.order,
-    stem: q.stem,
+    stem: stemSummary(q.stem),
     rate: q.correctRate,
     correct: q.correctCount,
     total: q.totalCount,

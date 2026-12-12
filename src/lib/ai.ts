@@ -40,7 +40,8 @@ function readAnthropicKeyFromEnvLocal(): string | undefined {
     .split(/\r?\n/)
     .find((l) => l.startsWith("ANTHROPIC_API_KEY="));
   if (!line) return undefined;
-  const raw = line.slice("ANTHROPIC_API_KEY=".length).trim();
+  // 줄 끝 주석(`KEY=sk-...  # 메모`)은 dotenv 처럼 무시한다 — 안 그러면 한글 주석이 헤더에 들어가 요청이 깨진다
+  const raw = line.slice("ANTHROPIC_API_KEY=".length).replace(/\s+#.*$/, "").trim();
   const key = raw.replace(/^["']+|["']+$/g, "");
   return key || undefined;
 }
@@ -79,7 +80,7 @@ async function generateAndVerify(
   count: number
 ): Promise<RawQuestion[]> {
   const grade = input.grade ?? 3;
-  const systemPrompt = buildSystemPrompt(grade);
+  const systemPrompt = buildSystemPrompt(grade, input.subject);
 
   // Pass 1: 생성 (JSON 파싱 실패 시 1회 재시도)
   let raw: RawQuestion[] | undefined;
@@ -98,12 +99,13 @@ async function generateAndVerify(
     throw new Error(`Pass 1 실패: ${msg}`);
   }
 
-  // Pass 2: correctValue 검증·교정·결함 문항 제거 + 범위 이탈 문항 제거 (객관식만)
-  if (input.type === "MULTIPLE_CHOICE") {
-    const verifySystemPrompt = buildVerifySystemPrompt(grade, input.unitName);
+  // Pass 2: 정답 검증·교정·결함 문항 제거 + 범위 이탈 문항 제거 (수학은 객관식만)
+  // 국어·영어는 단답형도 검수 — 전제 오류·인정 표기 누락을 잡는다
+  if (input.type === "MULTIPLE_CHOICE" || input.subject !== "수학") {
+    const verifySystemPrompt = buildVerifySystemPrompt(grade, input.unitName, input.subject);
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        raw = await callClaude(client, verifySystemPrompt, buildVerifyPrompt(raw, grade, input.unitName));
+        raw = await callClaude(client, verifySystemPrompt, buildVerifyPrompt(raw, grade, input.unitName, input.subject));
         break;
       } catch {
         if (attempt === 0) await new Promise((r) => setTimeout(r, 1000));

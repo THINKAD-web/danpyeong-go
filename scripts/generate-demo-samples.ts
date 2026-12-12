@@ -1,7 +1,7 @@
 /**
  * 데모 샘플 문항 1회성 생성 스크립트
  *
- * 3~4학년 수학 전 단원(최대 24개) × 3문항을 Claude API로 생성해
+ * 과목(기본 수학)의 전 단원 × 3문항을 Claude API로 생성해
  * DemoSampleQuestion에 저장한다.
  *
  * ⚠️ 실행 시 실제 Anthropic API 비용이 발생한다.
@@ -14,11 +14,13 @@
  * 실행:
  *   npx tsx scripts/generate-demo-samples.ts
  *   npx tsx scripts/generate-demo-samples.ts --grade=3   # 학년 필터
+ *   npx tsx scripts/generate-demo-samples.ts --subject=국어  # 과목 (수학|국어|영어, 기본 수학)
  *   npx tsx scripts/generate-demo-samples.ts --dry-run   # API 호출 없이 단원 목록만
  */
 
 import { PrismaClient } from "@prisma/client";
 import { generateQuestions, validateQuestion } from "../src/lib/ai";
+import { gradesFor, isSubjectName, type SubjectName } from "../src/lib/curriculum";
 
 const prisma = new PrismaClient();
 
@@ -28,22 +30,28 @@ const DIFFICULTY = "MEDIUM" as const;
 
 function parseArgs(argv: string[]) {
   let grade: number | undefined;
+  let subject: SubjectName = "수학";
   let dryRun = false;
   for (const a of argv) {
     if (a === "--dry-run") dryRun = true;
     const m = a.match(/^--grade=(\d+)$/);
     if (m) grade = Number(m[1]);
+    const sm = a.match(/^--subject=(.+)$/);
+    if (sm) {
+      if (!isSubjectName(sm[1])) throw new Error(`알 수 없는 과목: ${sm[1]}`);
+      subject = sm[1];
+    }
   }
-  return { grade, dryRun };
+  return { grade, subject, dryRun };
 }
 
 async function main() {
-  const { grade: gradeFilter, dryRun } = parseArgs(process.argv.slice(2));
+  const { grade: gradeFilter, subject, dryRun } = parseArgs(process.argv.slice(2));
 
   const subjects = await prisma.subject.findMany({
     where: {
-      name: "수학",
-      grade: gradeFilter ? gradeFilter : { in: [3, 4] },
+      name: subject,
+      grade: gradeFilter ? gradeFilter : { in: gradesFor(subject) },
     },
     orderBy: { grade: "asc" },
     include: {
@@ -92,6 +100,7 @@ async function main() {
       const questions = await generateQuestions({
         unitId: u.id,
         unitName: u.name,
+        subject,
         grade: u.grade,
         term: u.term,
         count: COUNT_PER_UNIT,
