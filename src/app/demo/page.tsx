@@ -93,10 +93,10 @@ export default function DemoPage() {
       <header className="mb-8">
         <p className="text-sm font-bold text-brand">가입 없이 미리보기</p>
         <h1 className="font-display mt-1 text-3xl font-bold sm:text-4xl">
-          AI 생성 샘플 문항 미리보기
+          샘플 문항 미리보기
         </h1>
         <p className="mt-2 text-sm text-ink/60">
-          단원평가 AI가 <b>미리 만들어 둔 샘플 문항</b> 중 3개를 보여드려요.
+          단원별로 <b>미리 만들어 둔 샘플 문항</b> 중 3개를 보여드려요.
           가입하면 원하는 단원·난이도·문항 수로 <b>직접 새 문항을 생성</b>할 수 있어요.
         </p>
       </header>
@@ -189,7 +189,7 @@ export default function DemoPage() {
       {questions.length > 0 && !loading && (
         <section className="mt-8 space-y-4">
           <h2 className="font-display text-xl font-bold">
-            AI 샘플 문항 ({questions.length}문항)
+            샘플 문항 ({questions.length}문항)
           </h2>
           {questions.map((q, i) => (
             <article key={i} className="card p-5">

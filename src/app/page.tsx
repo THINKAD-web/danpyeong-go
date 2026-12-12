@@ -146,7 +146,7 @@ export default async function Home() {
             href="/demo"
             className="card bg-sun/40 px-8 py-4 text-lg font-bold transition hover:-translate-y-1 active:translate-y-0"
           >
-            ✨ AI 샘플 문항 보기
+            ✨ 샘플 문항 보기
           </Link>
           <Link
             href="/play"
@@ -157,7 +157,7 @@ export default async function Home() {
         </div>
 
         <p className="mt-4 text-sm text-ink/40">
-          가입 전 AI 샘플 문항 미리보기 가능 · 학생은 코드+이름(또는 출석번호)만으로 응시
+          가입 전 샘플 문항 미리보기 가능 · 학생은 코드+이름(또는 출석번호)만으로 응시
         </p>
 
         <div className="mt-8 flex justify-center">
