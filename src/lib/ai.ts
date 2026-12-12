@@ -99,8 +99,9 @@ async function generateAndVerify(
     throw new Error(`Pass 1 실패: ${msg}`);
   }
 
-  // Pass 2: correctValue 검증·교정·결함 문항 제거 + 범위 이탈 문항 제거 (객관식만)
-  if (input.type === "MULTIPLE_CHOICE") {
+  // Pass 2: 정답 검증·교정·결함 문항 제거 + 범위 이탈 문항 제거 (수학은 객관식만)
+  // 국어·영어는 단답형도 검수 — 전제 오류·인정 표기 누락을 잡는다
+  if (input.type === "MULTIPLE_CHOICE" || input.subject !== "수학") {
     const verifySystemPrompt = buildVerifySystemPrompt(grade, input.unitName, input.subject);
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
