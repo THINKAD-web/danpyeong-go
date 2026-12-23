@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import { GeneratePreview, ReportPreview, SharePreview } from "@/components/ProductPreviews";
+import MobileHome from "@/components/MobileHome";
 import { getPublicStats, type PublicStats } from "@/lib/public-stats";
-import { practiceTotal } from "@/lib/practice-bank";
+import { SUBJECT_NAMES } from "@/lib/curriculum";
+import { getPracticeIndex, practiceTotal, SUBJECT_SLUG } from "@/lib/practice-bank";
 
 // 사회적 증거 숫자는 DB 집계 — 1시간 단위로만 다시 계산
 export const revalidate = 3600;
@@ -101,9 +103,25 @@ const STEP_PREVIEWS = [GeneratePreview, SharePreview, ReportPreview];
 export default async function Home() {
   const stats = await getPublicStats();
   const practiceCount = practiceTotal(); // 정적 데이터 — DB 조회 아님
+  const index = getPracticeIndex();
+  const unitNames: Record<string, string> = {};
+  for (const subject of SUBJECT_NAMES)
+    for (const [grade, units] of Object.entries(index[subject]))
+      for (const u of units)
+        unitNames[`${SUBJECT_SLUG[subject]}/${grade}/${u.term}-${u.order}`] = `${subject} ${grade}학년 · ${u.name}`;
   return (
-    <div className="min-h-screen">
+    <div className="md:min-h-screen">
+      {/* 폰에서는 앱 홈, 태블릿·PC 에서는 아래 소개 페이지 */}
+      <MobileHome
+        total={practiceCount}
+        unitNames={unitNames}
+        steps={STEPS.map((s, i) => {
+          const Preview = STEP_PREVIEWS[i];
+          return { title: `${s.step}. ${s.title}`, desc: s.desc, preview: <Preview /> };
+        })}
+      />
 
+      <div className="hidden md:block">
       {/* ── 네비게이션 ── */}
       <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
         <div className="font-display text-2xl font-bold text-brandink">
@@ -340,11 +358,13 @@ export default async function Home() {
         </div>
       </section>
 
+      </div>
+
       {/* ── 사회적 증거 ── */}
       <SocialProof stats={stats} />
 
       {/* ── 하단 CTA ── */}
-      <section className="border-t-2 border-ink/10 bg-brand px-6 py-16 text-center">
+      <section className="hidden border-t-2 border-ink/10 bg-brand px-6 py-16 text-center md:block">
         <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
           지금 바로 첫 단원평가를 만들어보세요
         </h2>

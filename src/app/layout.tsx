@@ -3,6 +3,7 @@ import { Gaegu, Noto_Sans_KR } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { koKR } from "@clerk/localizations";
 import { PwaRegister } from "@/components/PwaRegister";
+import { MobileAppBar, MobileTabBar } from "@/components/MobileShell";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -43,7 +44,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#3d5af1",
+  // 상태 표시줄이 상단 앱 바와 이어져 보이도록 앱 바탕색(tailwind app)으로 맞춘다
+  themeColor: "#f6f5ef",
 };
 
 // Clerk 한국어 + 빠진 문구·앱 이름(Clerk 설정의 영문 이름 대신 단평GO)
@@ -70,7 +72,9 @@ export default function RootLayout({
           signUpFallbackRedirectUrl="/teacher"
           appearance={{ variables: { colorPrimary: "#3d5af1", borderRadius: "0.75rem" } }}
         >
+          <MobileAppBar />
           {children}
+          <MobileTabBar />
         </ClerkProvider>
         <PwaRegister />
       </body>

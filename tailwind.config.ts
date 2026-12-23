@@ -8,6 +8,7 @@ export default {
       colors: {
         ink: "#1a1a2e",
         paper: "#fdfcf7",
+        app: "#f6f5ef", // 폰 앱 화면 바탕 — 흰 목록이 떠 보이도록 종이색보다 한 톤 진하게
         brand: "#3d5af1",
         brandink: "#22227a",
         coral: "#ff6b6b",

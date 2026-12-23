@@ -74,3 +74,53 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .result-pop { animation: none; }
 }
+
+/* ── 폰 폭 앱 화면 (md 미만) ─────────────────────────────── */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (max-width: 767.98px) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* 버튼을 빠르게 두 번 눌러도 화면이 확대되지 않게 */
+  a, button { touch-action: manipulation; }
+
+  body {
+    background-color: #f6f5ef;
+    background-image: none;
+  }
+
+  /* 옆으로 떨어지는 그림자 대신 아래로만 — 누르면 실제로 눌리는 버튼처럼 */
+  .card {
+    border-radius: 18px;
+    box-shadow: 0 3px 0 #1a1a2e;
+  }
+  a.card:active, button.card:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #1a1a2e;
+  }
+
+  .app-press { transition: transform 0.12s ease-out; }
+  .app-press:active { transform: scale(0.96); }
+
+  main { animation: app-enter 0.2s ease-out; }
+  .app-sheet { animation: app-sheet 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+
+/* 홈 화면에 추가해 연 앱에서는 당겨서 새로고침·고무줄 스크롤을 끈다 */
+@media (display-mode: standalone) {
+  html, body { overscroll-behavior-y: none; }
+}
+
+/* 고정 바가 함께 밀리지 않도록 투명도만 바꾼다 */
+@keyframes app-enter { from { opacity: 0; } }
+@keyframes app-sheet { from { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  main, .app-sheet { animation: none !important; }
+}
+
+/* 공개 문제 과목·학년 고르기 — 상단 앱 바(3.5rem + 노치) 바로 아래에 붙인다 */
+.app-picker { top: calc(3.5rem + env(safe-area-inset-top)); }

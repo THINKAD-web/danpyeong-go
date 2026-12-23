@@ -282,9 +282,9 @@ export default function TestPlayerPage() {
     <main className="mx-auto max-w-xl play-scroll" style={{ paddingBottom: "calc(6rem + env(safe-area-inset-bottom))" }}>
 
       {/* ── 상단 고정 헤더 ── */}
-      <div className="sticky top-0 z-10 bg-paper/95 backdrop-blur-sm border-b border-ink/10 px-4 pt-2 pb-2 safe-top">
+      <div className="sticky top-0 z-10 bg-app md:bg-paper/95 md:backdrop-blur-sm border-b border-ink/10 px-4 pb-2 safe-top">
         {/* 시험 제목 + 타이머 */}
-        <div className="flex items-center justify-between gap-2 min-h-0">
+        <div className="flex items-center justify-between gap-2 min-h-0 pt-2">
           <div className="min-w-0">
             <p className="font-bold text-sm text-ink/70 truncate">{data.test.title}</p>
             <p className="text-xs text-ink/40">{data.studentName}</p>
@@ -366,7 +366,10 @@ export default function TestPlayerPage() {
         </div>
 
         {/* ── 이전/다음·제출 버튼 ── */}
-        <div className="mt-4 flex gap-3">
+        {/* 폰에서는 화면 아래에 고정 — 긴 문항에서도 엄지로 바로 누를 수 있게 */}
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-ink/10 bg-app safe-bottom md:static md:border-0 md:bg-transparent md:pb-0">
+        {submitError && <p className="px-4 pt-3 text-sm font-bold text-coral md:hidden">{submitError}</p>}
+        <div className="flex gap-3 px-4 pb-4 pt-3 md:mt-4 md:p-0">
           <button
             onClick={() => setCurrent((c) => Math.max(0, c - 1))}
             disabled={current === 0}
@@ -394,7 +397,9 @@ export default function TestPlayerPage() {
           )}
         </div>
 
-        {submitError && <p className="mt-3 text-sm font-bold text-coral">{submitError}</p>}
+        </div>
+
+        {submitError && <p className="mt-3 hidden md:block text-sm font-bold text-coral">{submitError}</p>}
 
         {/* ── 문항 점프 네비 ── */}
         <div className="mt-4 flex flex-wrap gap-2">

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { AppIcon } from "@/components/AppIcons";
 import { LEVEL_LABEL, type Level, type PracticeItem } from "@/lib/practice-types";
 import { savePracticeRecord } from "../../../practice-records";
 
@@ -101,6 +102,7 @@ export default function PracticePlayer({
 
   const card = cards[idx];
   const answered = card ? picked[card.item.id] : undefined;
+  const isRight = !!card && answered === card.item.answer;
   const correctCount = cards.filter((c) => picked[c.item.id] === c.item.answer).length;
   const score = cards.length ? Math.round((correctCount / cards.length) * 100) : 0;
   const wrongCount = cards.length - correctCount;
@@ -115,9 +117,32 @@ export default function PracticePlayer({
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-2xl px-4 py-8 sm:px-6 safe-bottom">
+    <main className="mx-auto min-h-[100dvh] max-w-2xl px-4 pb-32 sm:px-6 md:min-h-screen md:pb-0 md:pt-8">
       <div ref={topRef} className="scroll-mt-4" />
-      <nav className="mb-6 flex items-center justify-between gap-3">
+      {/* 폰: 풀이 중에는 닫기와 진행률만 남긴다 */}
+      <div className="sticky top-0 z-20 -mx-4 bg-app px-4 safe-top sm:-mx-6 sm:px-6 md:hidden">
+        <div className="flex h-14 items-center gap-2">
+          <Link href={backHref} aria-label="단원 목록으로" className="app-press -ml-3 flex h-11 w-11 shrink-0 items-center justify-center">
+            <AppIcon name={phase === "solve" ? "close" : "back"} />
+          </Link>
+          {phase === "solve" ? (
+            <>
+              <div className="h-3 flex-1 overflow-hidden rounded-full bg-ink/10" aria-hidden>
+                <div
+                  className="h-full rounded-full bg-brand transition-all duration-300"
+                  style={{ width: `${((idx + (answered ? 1 : 0)) / cards.length) * 100}%` }}
+                />
+              </div>
+              <span className="ml-1 shrink-0 text-sm font-bold tabular-nums text-ink/70">
+                {idx + 1} / {cards.length}
+              </span>
+            </>
+          ) : (
+            <p className="truncate text-lg font-bold">{phase === "result" ? "결과" : title}</p>
+          )}
+        </div>
+      </div>
+      <nav className="mb-6 hidden md:flex items-center justify-between gap-3">
         <Link href={backHref} className="text-sm font-bold text-ink/60 hover:text-brand">
           ← 단원 목록
         </Link>
@@ -126,9 +151,9 @@ export default function PracticePlayer({
         </Link>
       </nav>
 
-      <header>
+      <header className={phase === "setup" ? "pt-2 md:pt-0" : "hidden md:block"}>
         <p className="text-sm font-bold text-brand">{label}</p>
-        <h1 className="font-display mt-1 text-2xl font-bold sm:text-3xl">{title}</h1>
+        <h1 className="max-md:sr-only font-display mt-1 text-2xl font-bold sm:text-3xl">{title}</h1>
       </header>
 
       {phase === "setup" && (
@@ -179,10 +204,24 @@ export default function PracticePlayer({
             type="button"
             onClick={start}
             disabled={pool.length === 0}
-            className="card w-full min-h-[52px] bg-brand px-5 py-3.5 text-base font-bold text-white transition hover:-translate-y-0.5 disabled:opacity-50"
+            className="card hidden w-full min-h-[52px] bg-brand px-5 py-3.5 text-base font-bold text-white transition hover:-translate-y-0.5 disabled:opacity-50 md:block"
           >
             문제 풀기 시작
           </button>
+          <div className="fixed inset-x-0 bottom-0 z-30 bg-app md:hidden">
+            <div className="safe-bottom">
+              <div className="px-4 pb-5 pt-2">
+                <button
+                  type="button"
+                  onClick={start}
+                  disabled={pool.length === 0}
+                  className="card min-h-[56px] w-full bg-brand text-lg font-bold text-white disabled:opacity-50"
+                >
+                  {Math.min(size, pool.length)}문항 풀기 시작
+                </button>
+              </div>
+            </div>
+          </div>
           <p className="text-xs text-ink/50">
             답을 고르면 바로 정답과 해설을 보여 줘요. 점수와 기록은 이 기기에만 남고, 선생님께 전송되지 않아요.
           </p>
@@ -190,12 +229,12 @@ export default function PracticePlayer({
       )}
 
       {phase === "solve" && card && (
-        <section className="mt-6" data-qcount={cards.length}>
-          <div className="flex items-center justify-between text-sm font-bold text-ink/60">
-            <span>
+        <section className={`mt-1 md:mt-6 ${answered ? "pb-40 md:pb-0" : ""}`} data-qcount={cards.length}>
+          <div className="flex min-h-[24px] items-center md:min-h-0 justify-between text-sm font-bold text-ink/60">
+            <span className="hidden md:inline">
               {idx + 1} / {cards.length}
             </span>
-            <span className="flex items-center gap-2">
+            <span className="flex w-full flex-row-reverse items-center justify-between gap-2 md:w-auto md:flex-row">
               {streak >= 2 && (
                 <span className="rounded-full bg-sun/50 px-2 py-0.5 text-xs text-ink" aria-live="polite">
                   🔥 {streak}연속 정답
@@ -204,19 +243,19 @@ export default function PracticePlayer({
               맞힌 문제 {correctCount}개
             </span>
           </div>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-ink/10" aria-hidden>
+          <div className="mt-2 hidden h-2 md:block overflow-hidden rounded-full bg-ink/10" aria-hidden>
             <div className="h-full bg-brand transition-all" style={{ width: `${((idx + (answered ? 1 : 0)) / cards.length) * 100}%` }} />
           </div>
 
-          <article className="card mt-4 p-5 sm:p-6">
+          <article className="mt-2 md:card md:mt-4 md:p-6">
             <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-bold ${LEVEL_TONE[card.item.level]}`}>
               {LEVEL_LABEL[card.item.level]}
             </span>
-            <p className="mt-2 whitespace-pre-line font-bold leading-relaxed">
-              <span className="mr-1 font-display text-xl text-brand">{idx + 1}.</span>
+            <p className="mt-2 whitespace-pre-line text-xl font-bold leading-relaxed md:text-base md:leading-relaxed">
+              <span className="mr-1 hidden font-display text-xl text-brand md:inline">{idx + 1}.</span>
               {card.item.stem}
             </p>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-6 space-y-3 md:mt-4 md:space-y-2">
               {card.choices.map((c, i) => {
                 const isAnswer = c === card.item.answer;
                 const isPicked = answered === c;
@@ -239,7 +278,7 @@ export default function PracticePlayer({
                         setStreak(nextStreak);
                         setBestStreak((b) => Math.max(b, nextStreak));
                       }}
-                      className={`w-full min-h-[48px] rounded-xl border-2 px-4 py-2.5 text-left text-sm font-bold transition ${tone}`}
+                      className={`w-full min-h-[60px] rounded-2xl border-2 px-4 py-2.5 text-left text-base font-bold transition active:scale-[0.98] md:min-h-[48px] md:rounded-xl md:text-sm ${tone}`}
                     >
                       <span className="mr-2">{CHOICE_MARK[i]}</span>
                       {c}
@@ -253,7 +292,7 @@ export default function PracticePlayer({
             {answered && (
               <div
                 data-explanation
-                className={`mt-4 rounded-xl px-4 py-3 text-sm ${answered === card.item.answer ? "bg-mint/30" : "bg-coral/10"}`}
+                className={`mt-4 hidden rounded-xl px-4 py-3 text-sm md:block ${answered === card.item.answer ? "bg-mint/30" : "bg-coral/10"}`}
               >
                 <p className="font-bold">
                   {answered === card.item.answer
@@ -269,16 +308,41 @@ export default function PracticePlayer({
             <button
               type="button"
               onClick={next}
-              className="card mt-4 w-full min-h-[52px] bg-brand font-bold text-white transition hover:-translate-y-0.5"
+              className="card mt-4 hidden w-full min-h-[52px] bg-brand font-bold text-white transition hover:-translate-y-0.5 md:block"
             >
               {idx + 1 < cards.length ? "다음 문제 →" : "결과 보기"}
             </button>
+          )}
+
+          {/* 폰: 채점 결과와 해설이 아래에서 올라온다 */}
+          {answered && (
+            <div
+              key={card.item.id}
+              className={`app-sheet fixed inset-x-0 bottom-0 z-30 rounded-t-3xl shadow-[0_-6px_24px_rgba(26,26,46,0.14)] md:hidden ${
+                isRight ? "bg-[#d9f7e3]" : "bg-[#ffe3e0]"
+              }`}
+            >
+              <div className="safe-bottom">
+                <div className="px-4 pb-5 pt-5">
+                  <div className="max-h-[34dvh] overflow-y-auto" aria-live="polite">
+                    <p className={`text-lg font-bold ${isRight ? "text-green-800" : "text-[#b3261e]"}`}>
+                      {isRight ? `${CHEERS[idx % CHEERS.length]}${streak >= 3 ? ` ${streak}문제 연속이에요!` : ""}` : "아쉬워요"}
+                    </p>
+                    {!isRight && <p className="mt-0.5 font-bold">정답: {card.item.answer}</p>}
+                    <p className="mt-1 whitespace-pre-line leading-relaxed text-ink/80">{card.item.explanation}</p>
+                  </div>
+                  <button type="button" onClick={next} className="card mt-4 min-h-[56px] w-full bg-brand text-lg font-bold text-white">
+                    {idx + 1 < cards.length ? "다음 문제" : "결과 보기"}
+                  </button>
+                </div>
+              </div>
+            </div>
           )}
         </section>
       )}
 
       {phase === "result" && (
-        <section className="mt-6">
+        <section className="mt-2 md:mt-6">
           {(() => {
             const tier = resultTier(score);
             return (

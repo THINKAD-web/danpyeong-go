@@ -1,12 +1,20 @@
 {
   "name": "단평GO",
   "short_name": "단평GO",
-  "description": "초등 단원평가 AI 응시 앱",
-  "start_url": "/play",
+  "description": "초등 단원평가 응시와 공개 문제 풀기",
+  "id": "/play",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "ko",
   "display": "standalone",
-  "background_color": "#fdfcf7",
-  "theme_color": "#3d5af1",
-  "orientation": "portrait-primary",
+  "background_color": "#f6f5ef",
+  "theme_color": "#f6f5ef",
+  "orientation": "any",
+  "categories": ["education"],
+  "shortcuts": [
+    { "name": "코드로 응시", "url": "/play", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "문제 풀기", "url": "/practice", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",

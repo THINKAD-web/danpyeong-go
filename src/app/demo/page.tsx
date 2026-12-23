@@ -77,8 +77,8 @@ export default function DemoPage() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-3xl px-4 py-10 sm:px-6">
-      <nav className="mb-8 flex items-center justify-between">
+    <main className="mx-auto max-w-3xl px-4 py-6 md:min-h-screen md:py-10 sm:px-6">
+      <nav className="mb-8 hidden md:flex items-center justify-between">
         <Link href="/" className="font-display text-2xl font-bold text-brandink">
           단평<span className="text-coral">GO</span>
         </Link>
