@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import { useEffect, useState } from "react";
+import { AppIcon } from "@/components/AppIcons";
 import { SUBJECT_NAMES, type SubjectName } from "@/lib/curriculum";
 import type { UnitSummary } from "@/lib/practice-types";
 import { readPracticeRecords, type PracticeRecord } from "./practice-records";
@@ -29,7 +30,16 @@ export default function PracticeHome({
   const [records, setRecords] = useState<Record<string, PracticeRecord>>({});
 
   // 이 기기에서 푼 기록(최고 점수) — 서버에 저장하지 않는다
-  useEffect(() => setRecords(readPracticeRecords()), []);
+  useEffect(() => {
+    setRecords(readPracticeRecords());
+    // 앱 홈에서 과목을 눌러 들어온 경우(/practice?s=english) 그 과목을 먼저 보여 준다
+    const slug = new URLSearchParams(window.location.search).get("s");
+    const found = SUBJECT_NAMES.find((s) => slugs[s] === slug);
+    if (found) {
+      setSubject(found);
+      setGrade(Math.min(...Object.keys(index[found]).map(Number)));
+    }
+  }, [index, slugs]);
 
   function changeSubject(next: SubjectName) {
     setSubject(next);
@@ -41,8 +51,8 @@ export default function PracticeHome({
 
   return (
     <>
-    <main className="mx-auto min-h-screen max-w-3xl px-4 py-10 sm:px-6 safe-bottom">
-      <nav className="mb-8 flex items-center justify-between">
+    <main className="mx-auto max-w-3xl px-4 pb-5 sm:px-6 md:min-h-screen md:pb-0 md:pt-10">
+      <nav className="mb-8 hidden md:flex items-center justify-between">
         <Link href="/" className="font-display text-2xl font-bold text-brandink">
           단평<span className="text-coral">GO</span>
         </Link>
@@ -51,7 +61,7 @@ export default function PracticeHome({
         </Link>
       </nav>
 
-      <header className="mb-6">
+      <header className="mb-6 hidden md:block">
         <p className="text-sm font-bold text-brand">가입·코드 없이 바로</p>
         <h1 className="font-display mt-1 text-3xl font-bold sm:text-4xl">공개 문제 풀어보기</h1>
         <p className="mt-2 text-sm text-ink/60">
@@ -71,7 +81,43 @@ export default function PracticeHome({
         </Link>
       </header>
 
-      <section className="card space-y-5 p-5 sm:p-6">
+      {/* 폰: 과목은 한 줄 탭, 학년은 칩 — 스크롤해도 앱 바 아래에 붙어 있다 */}
+      <h1 className="sr-only md:hidden">공개 문제 풀어보기</h1>
+      <section aria-label="과목과 학년 고르기" className="app-picker sticky z-20 -mx-4 bg-app px-4 pb-3 pt-3 md:hidden">
+        <div className="grid grid-cols-3 rounded-2xl bg-ink/[0.07] p-1">
+          {SUBJECT_NAMES.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => changeSubject(s)}
+              aria-pressed={subject === s}
+              className={`min-h-[44px] rounded-xl font-bold ${subject === s ? "bg-white text-brand shadow-sm" : "text-ink/60"}`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+        <div className="mt-3 flex gap-2">
+          {Object.keys(index[subject])
+            .map(Number)
+            .sort((a, b) => a - b)
+            .map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => setGrade(g)}
+                aria-pressed={grade === g}
+                className={`app-press min-h-[44px] flex-1 rounded-full text-sm font-bold ${
+                  grade === g ? "bg-ink text-white" : "bg-white text-ink/70"
+                }`}
+              >
+                {g}학년
+              </button>
+            ))}
+        </div>
+      </section>
+
+      <section className="card hidden space-y-5 p-5 sm:p-6 md:block">
         <div>
           <p className="text-sm font-bold text-ink/70">과목</p>
           <div className="mt-2 grid grid-cols-3 gap-2 sm:gap-3">
@@ -131,11 +177,38 @@ export default function PracticeHome({
         const list = units.filter((u) => u.term === term);
         if (list.length === 0) return null;
         return (
-          <section key={term} className="mt-8">
-            <h2 className="font-display text-xl font-bold">
+          <section key={term} className="mt-5 md:mt-8">
+            <h2 className="text-lg font-bold md:font-display md:text-xl">
+              <span className="md:hidden">{term}학기</span>
+              <span className="hidden md:inline">
               {subject} {grade}학년 {term}학기
+              </span>
             </h2>
-            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-2 divide-y divide-ink/10 overflow-hidden rounded-2xl bg-white shadow-[0_2px_12px_rgba(26,26,46,0.08)] md:hidden">
+              {list.map((u) => {
+                const key = `${slugs[subject]}/${grade}/${u.term}-${u.order}`;
+                const rec = records[key];
+                return (
+                  <li key={key}>
+                    <Link href={`/practice/${key}`} className="flex min-h-[68px] items-center gap-3 px-4 py-3 active:bg-brand/5">
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-bold ${
+                          rec ? "bg-mint/20 text-green-800" : "bg-brand/10 text-brand"
+                        }`}
+                      >
+                        {rec ? "✓" : u.order}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-bold leading-snug">{u.name}</span>
+                        <span className="block text-xs text-ink/60">{rec ? `최고 ${rec.best}점 · ${rec.tries}번 풀었어요` : `${u.total}문항`}</span>
+                      </span>
+                      <AppIcon name="next" className="h-4 w-4 shrink-0 text-ink/40" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <ul className="mt-3 hidden gap-3 sm:grid-cols-2 md:grid">
               {list.map((u) => {
                 const key = `${slugs[subject]}/${grade}/${u.term}-${u.order}`;
                 const rec = records[key];
@@ -170,7 +243,7 @@ export default function PracticeHome({
         );
       })}
 
-      <section className="card mt-10 grid items-center gap-5 overflow-hidden border-2 border-brand/30 bg-brand/5 p-6 text-center sm:grid-cols-[180px_1fr] sm:text-left">
+      <section className="card mt-10 hidden md:grid items-center gap-5 overflow-hidden border-2 border-brand/30 bg-brand/5 p-6 text-center sm:grid-cols-[180px_1fr] sm:text-left">
         <Image
           src="/images/scenes/teacher-calm.jpg"
           alt="교실 책상에서 노트북으로 여유 있게 일하는 선생님"
@@ -195,7 +268,9 @@ export default function PracticeHome({
         </div>
       </section>
     </main>
-    <SiteFooter />
+    <div className="hidden md:block">
+      <SiteFooter />
+    </div>
     </>
   );
 }

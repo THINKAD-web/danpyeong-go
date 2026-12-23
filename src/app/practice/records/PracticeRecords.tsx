@@ -113,8 +113,8 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
 
   return (
     <>
-    <main className="mx-auto min-h-screen max-w-3xl px-4 py-10 sm:px-6 safe-bottom">
-      <nav className="mb-8 flex items-center justify-between">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 md:min-h-screen md:pb-0 md:pt-10">
+      <nav className="mb-8 hidden md:flex items-center justify-between">
         <Link href="/" className="font-display text-2xl font-bold text-brandink">
           단평<span className="text-coral">GO</span>
         </Link>
@@ -124,7 +124,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
       </nav>
 
       <header className="mb-6">
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">📒 내 공부 기록</h1>
+        <h1 className="font-display hidden text-3xl font-bold sm:text-4xl md:block">📒 내 공부 기록</h1>
         <p className="mt-2 text-sm text-ink/60">
           이 기기에서 푼 공개 문제 기록이에요. 가입 없이 이 브라우저에만 저장되고, 이름 같은 개인정보는 남지 않아요.
           다른 기기에서는 보이지 않아요.
@@ -307,7 +307,9 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
         </>
       )}
     </main>
-    <SiteFooter />
+    <div className="hidden md:block">
+      <SiteFooter />
+    </div>
     </>
   );
 }

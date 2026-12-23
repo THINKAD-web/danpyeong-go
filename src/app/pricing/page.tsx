@@ -29,8 +29,8 @@ const ROWS: [string, string, string, string][] = [
 export default function PricingPage() {
   return (
     <div className="min-h-screen">
-      <main className="mx-auto max-w-5xl px-6 py-12">
-        <nav className="mb-10 flex items-center justify-between">
+      <main className="mx-auto max-w-5xl px-4 py-6 md:px-6 md:py-12">
+        <nav className="mb-10 hidden md:flex items-center justify-between">
           <Link href="/" className="font-display text-2xl font-bold text-brandink">
             단평<span className="text-coral">GO</span>
           </Link>

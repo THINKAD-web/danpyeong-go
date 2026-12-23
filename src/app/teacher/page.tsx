@@ -105,8 +105,8 @@ export default async function TeacherDashboard() {
   const firstPublished = tests.find((t) => t.status === "PUBLISHED");
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
-      <nav className="mb-10 flex items-center justify-between">
+    <main className="mx-auto max-w-5xl px-4 py-5 sm:px-6 md:py-12">
+      <nav className="mb-6 flex md:mb-10 items-center justify-between">
         <Link href="/" className="font-display text-2xl font-bold text-brandink">
           단평<span className="text-coral">GO</span>
         </Link>
@@ -139,7 +139,7 @@ export default async function TeacherDashboard() {
 
       {/* 통계 카드 — 테스트가 있을 때만 */}
       {tests.length > 0 && (
-        <div className="mt-8 grid gap-4 sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 md:mt-8">
           <Stat label="전체 평가" value={`${tests.length}개`} />
           <Stat label="진행 중" value={`${published}개`} />
           <Stat label="총 응시" value={`${totalAttempts}회`} />

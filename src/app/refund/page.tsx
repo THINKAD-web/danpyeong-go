@@ -15,8 +15,8 @@ const won = (n: number) => `${n.toLocaleString()}원`;
 export default function RefundPolicyPage() {
   return (
     <div className="min-h-screen">
-      <main className="mx-auto max-w-3xl px-6 py-16">
-        <nav className="mb-10 flex items-center justify-between">
+      <main className="mx-auto max-w-3xl px-4 py-6 md:px-6 md:py-16">
+        <nav className="mb-10 hidden md:flex items-center justify-between">
           <Link href="/" className="font-display text-2xl font-bold text-brandink">
             단평<span className="text-coral">GO</span>
           </Link>

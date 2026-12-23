@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <>
-    <main className="mx-auto max-w-3xl px-6 py-16">
+    <main className="mx-auto max-w-3xl px-4 py-6 md:px-6 md:py-16">
       {/* 헤더 */}
-      <nav className="mb-10 flex items-center justify-between">
+      <nav className="mb-10 hidden md:flex items-center justify-between">
         <Link href="/" className="font-display text-2xl font-bold text-brandink">
           단평<span className="text-coral">GO</span>
         </Link>

@@ -45,10 +45,9 @@ export default function PlayEntryPage() {
   }
 
   return (
-    // min-h-[100dvh]: dynamic viewport — iOS Safari 주소창 포함 계산 방지
-    // pb-safe: 홈 인디케이터 영역 침범 방지
-    <main className="flex min-h-[100dvh] flex-col items-center justify-center px-4 pb-8 safe-bottom">
-      <Link href="/" className="font-display mb-8 text-3xl font-bold text-brandink">
+    // 폰에서는 상단 앱 바·하단 탭 사이에 놓이므로 위에서부터 채운다 (safe-area 는 탭이 처리)
+    <main className="flex flex-col items-center px-4 pb-8 pt-5 md:min-h-[100dvh] md:justify-center md:py-0">
+      <Link href="/" className="font-display mb-8 hidden text-3xl font-bold text-brandink md:block">
         단평<span className="text-coral">GO</span>
       </Link>
 
