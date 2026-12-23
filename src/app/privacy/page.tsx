@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "개인정보처리방침 — 단평GO",
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
+    <>
     <main className="mx-auto max-w-3xl px-6 py-16">
       {/* 헤더 */}
       <nav className="mb-10 flex items-center justify-between">
@@ -23,10 +25,10 @@ export default function PrivacyPolicyPage() {
       <header className="card p-6">
         <h1 className="font-display text-4xl font-bold">개인정보처리방침</h1>
         <p className="mt-3 inline-block rounded-full border-2 border-ink bg-sun/30 px-3 py-1 text-sm font-bold">
-          시행일 · 2026년 10월 2일
+          시행일 · 2026년 12월 30일
         </p>
         <p className="mt-4 text-ink/70">
-          단평GO(이하 &ldquo;서비스&rdquo;)를 운영하는 이재한(이하 &ldquo;운영자&rdquo;)은
+          단평GO(이하 &ldquo;서비스&rdquo;)를 운영하는 주식회사 싱커드(이하 &ldquo;회사&rdquo;)는
           「개인정보 보호법」 등 관련 법령을 준수하며, 이용자의 개인정보를 보호하기 위해
           다음과 같이 개인정보처리방침을 수립·공개합니다.
         </p>
@@ -123,7 +125,7 @@ export default function PrivacyPolicyPage() {
         {/* 4 */}
         <Section n="4" title="개인정보의 제3자 제공">
           <p className="text-ink/80">
-            운영자는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만, 이용자가
+            회사는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만, 이용자가
             사전에 동의한 경우 또는 법령의 규정에 의한 경우는 예외로 합니다.
           </p>
           <h3 className="mt-6 font-bold">AI 문항 생성 시 외부 AI(Anthropic Claude)로 전송되는 정보</h3>
@@ -180,7 +182,7 @@ export default function PrivacyPolicyPage() {
                 수집을 최소화하기 위해 <b>이름(또는 번호·닉네임)과 응시 기록 외 어떠한
                 정보도 수집하지 않습니다.</b>
               </>,
-              "학생의 평가 참여는 소속 학급의 교사가 교육 목적으로 안내·관리하며, 운영자는 교사에게 학생 및 법정대리인에 대한 사전 안내를 권고합니다.",
+              "학생의 평가 참여는 소속 학급의 교사가 교육 목적으로 안내·관리하며, 회사는 교사에게 학생 및 법정대리인에 대한 사전 안내를 권고합니다.",
               "법정대리인은 아동의 개인정보에 대한 열람·삭제를 요구할 수 있으며, 아래 제8조의 연락처로 요청 시 지체 없이 조치합니다.",
             ]}
           />
@@ -204,7 +206,7 @@ export default function PrivacyPolicyPage() {
             items={[
               "이용자(학생의 경우 법정대리인 포함)는 언제든지 자신의 개인정보에 대한 열람·정정·삭제·처리정지를 요구할 수 있습니다.",
               <>
-                권리 행사는 아래 연락처를 통해 요청할 수 있으며, 운영자는 지체 없이
+                권리 행사는 아래 연락처를 통해 요청할 수 있으며, 회사는 지체 없이
                 조치합니다.
                 <br />
                 이메일:{" "}
@@ -235,8 +237,9 @@ export default function PrivacyPolicyPage() {
             head={["구분", "내용"]}
             rows={[
               ["성명", "이재한"],
-              ["직책", "운영자"],
-              ["연락처", "mannote@tkad.co.kr"],
+              ["직책", "대표"],
+              ["소속", "주식회사 싱커드 (THINKAD)"],
+              ["연락처", "02-515-2772 · mannote@tkad.co.kr"],
             ]}
           />
           <p className="mt-4 text-ink/80">
@@ -254,9 +257,10 @@ export default function PrivacyPolicyPage() {
           </p>
           <List
             items={[
-              "공고일: 2026년 9월 25일",
-              "시행일: 2026년 10월 2일",
-              "이전 방침: 2026년 8월 1일 시행 (변경 사항: 출석번호만 모드 추가, 수집 항목 요약표, AI 전송 정보 명시, 계정 삭제 시 파기 절차 구체화)",
+              "공고일: 2026년 12월 23일",
+              "시행일: 2026년 12월 30일",
+              "이전 방침: 2026년 10월 2일 시행 (변경 사항: 서비스 운영 주체를 개인 운영자에서 주식회사 싱커드로 변경, 개인정보 보호책임자 소속·연락처 추가)",
+              "그 전 방침: 2026년 8월 1일 시행 (변경 사항: 출석번호만 모드 추가, 수집 항목 요약표, AI 전송 정보 명시, 계정 삭제 시 파기 절차 구체화)",
             ]}
           />
         </Section>
@@ -268,6 +272,8 @@ export default function PrivacyPolicyPage() {
         </Link>
       </footer>
     </main>
+    <SiteFooter />
+    </>
   );
 }
 

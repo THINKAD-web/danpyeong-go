@@ -1,9 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <div className="font-display text-8xl font-bold text-brand select-none">404</div>
+      <Image
+        src="/images/notfound.jpg"
+        alt="길을 잃은 종이비행기 일러스트"
+        width={560}
+        height={560}
+        priority
+        className="h-44 w-44 rounded-2xl"
+      />
+      <div className="font-display mt-2 text-6xl font-bold text-brand select-none">404</div>
       <h1 className="font-display mt-4 text-3xl font-bold text-ink">
         페이지를 찾을 수 없어요
       </h1>
@@ -22,6 +31,12 @@ export default function NotFound() {
           className="card px-6 py-3 font-bold text-ink transition hover:-translate-y-0.5"
         >
           홈으로
+        </Link>
+        <Link
+          href="/practice"
+          className="card bg-mint/40 px-6 py-3 font-bold text-ink transition hover:-translate-y-0.5"
+        >
+          공개 문제 풀기
         </Link>
         <Link
           href="/play"
