@@ -1,0 +1,98 @@
+{
+ "1-1": [
+  {"l":"E","s":"'How are you?'의 뜻으로 알맞은 것은 무엇인가요?","a":"어떻게 지내?","d":["몇 살이야?","이름이 뭐야?","어디에 가?"],"e":"How are you?는 안부를 묻는 말로 '어떻게 지내?', '잘 지내?'라는 뜻이에요."},
+  {"l":"E","s":"'I'm fine, thank you.'의 뜻으로 알맞은 것은 무엇인가요?","a":"나는 잘 지내, 고마워.","d":["나는 배가 고파, 고마워.","나는 열 살이야.","만나서 반가워."],"e":"fine은 '좋은, 괜찮은'이에요. 안부를 묻는 말에 잘 지낸다고 대답하는 표현이에요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Good morning, Jiho. How are you?\nB: (          ) And you?","a":"I'm great, thanks.","d":["I'm ten years old.","It's a pencil.","Yes, I can."],"e":"안부를 물었으므로 'I'm great, thanks.(아주 좋아, 고마워.)'처럼 대답하고 'And you?'로 상대의 안부를 되물어요."},
+  {"l":"M","s":"아침에 만난 선생님께 드리는 인사로 가장 알맞은 것은 무엇인가요?","a":"Good morning.","d":["Good night.","Good evening.","Goodbye."],"e":"아침 인사는 'Good morning.'이에요. Good night은 자기 전, Good evening은 저녁 인사, Goodbye는 헤어질 때 해요."},
+  {"l":"H","s":"다음 대화를 읽고 물음에 답하세요.\n\nA: Hi, Sam. How are you?\nB: Not so good. I'm sick.\nA: Oh, that's too bad.\n\nSam의 상태로 알맞은 것은 무엇인가요?","a":"몸이 아프다.","d":["기분이 아주 좋다.","배가 고프다.","잠이 온다."],"e":"Sam은 'Not so good. I'm sick.(별로야. 나 아파.)'이라고 말했어요."},
+  {"l":"H","s":"대화의 흐름이 자연스럽지 않은 것은 무엇인가요?","a":"A: How are you? B: I'm Mina.","d":["A: How are you? B: I'm good.","A: How are you? B: Not bad.","A: How are you? B: I'm tired today."],"e":"안부를 묻는 질문에 이름을 대답하는 것은 어울리지 않아요."}
+ ],
+ "1-2": [
+  {"l":"E","s":"'mom'의 뜻으로 알맞은 것은 무엇인가요?","a":"엄마","d":["아빠","누나","할머니"],"e":"mom은 엄마예요. 아빠는 dad, 할머니는 grandma예요."},
+  {"l":"E","s":"'This is my brother.'의 뜻으로 알맞은 것은 무엇인가요?","a":"이 사람은 나의 형(남동생)이야.","d":["이 사람은 나의 누나야.","이 사람은 나의 아빠야.","이것은 내 공이야."],"e":"'This is my ~.'는 다른 사람을 소개하는 말이에요. brother는 형, 오빠, 남동생을 모두 뜻해요."},
+  {"l":"M","s":"가족을 친구에게 소개하는 말로 알맞은 것은 무엇인가요?","a":"This is my grandpa.","d":["I'm my grandpa.","It's my grandpa's.","Do you have grandpa?"],"e":"다른 사람을 소개할 때는 'This is my ~.'라고 해요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Mina, this is my sister, Jenny.\nB: (          )","a":"Nice to meet you, Jenny.","d":["Good night, Jenny.","I'm sorry, Jenny.","How old, Jenny?"],"e":"처음 소개받은 사람에게는 'Nice to meet you.'라고 인사해요."},
+  {"l":"H","s":"다음 글을 읽고 물음에 답하세요.\n\nHi, I'm Leo. This is my family. This is my dad. He is tall. This is my mom. She is kind. And this is my baby sister.\n\nLeo가 소개한 가족이 아닌 사람은 누구인가요?","a":"할아버지","d":["아빠","엄마","여동생"],"e":"Leo는 아빠(dad), 엄마(mom), 아기 여동생(baby sister)을 소개했어요. 할아버지는 소개하지 않았어요."},
+  {"l":"H","s":"다음 글을 읽고 물음에 답하세요.\n\nThis is my grandma. She is seventy years old. She likes flowers.\n\n할머니에 대한 설명으로 알맞은 것은 무엇인가요?","a":"꽃을 좋아하신다.","d":["예순 살이시다.","개를 좋아하신다.","키가 아주 크시다."],"e":"'She likes flowers.'라고 했으므로 할머니는 꽃을 좋아하세요. seventy는 70이에요."}
+ ],
+ "1-3": [
+  {"l":"E","s":"'Who is he?'의 뜻으로 알맞은 것은 무엇인가요?","a":"그는 누구니?","d":["그는 어디에 있니?","그는 몇 살이니?","그는 무엇을 하니?"],"e":"Who is ~?는 '~은 누구니?'라고 사람을 묻는 말이에요."},
+  {"l":"E","s":"'teacher'의 뜻으로 알맞은 것은 무엇인가요?","a":"선생님","d":["의사","요리사","경찰관"],"e":"teacher는 선생님이에요. 의사는 doctor, 요리사는 cook, 경찰관은 police officer예요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Who is she?\nB: (          )","a":"She's my aunt.","d":["He's my uncle.","It's my bag.","I'm fine."],"e":"she(그녀)가 누구인지 물었으므로 'She's my aunt.(우리 이모(고모)야.)'처럼 She로 대답해요."},
+  {"l":"M","s":"'He's a doctor.'의 뜻으로 알맞은 것은 무엇인가요?","a":"그는 의사야.","d":["그녀는 의사야.","나는 의사야.","그는 선생님이야."],"e":"He는 '그(남자)', doctor는 '의사'예요."},
+  {"l":"H","s":"다음 대화를 읽고 물음에 답하세요.\n\nA: Who is the man?\nB: He's my uncle. He's a cook.\nA: Wow, cool!\n\n남자에 대한 설명으로 알맞은 것은 무엇인가요?","a":"B의 삼촌이고 요리사이다.","d":["B의 아빠이고 의사이다.","A의 삼촌이고 요리사이다.","B의 형이고 선생님이다."],"e":"B가 'He's my uncle. He's a cook.'이라고 했으므로 그 남자는 B의 삼촌이고 요리사예요."},
+  {"l":"H","s":"대화의 빈칸에 들어갈 질문으로 알맞은 것은 무엇인가요?\n\nA: (          )\nB: He's my brother, Tony.","a":"Who is he?","d":["Who is she?","How old are you?","What's this?"],"e":"B가 'He's my brother'라고 남자에 대해 대답했으므로 'Who is he?'가 알맞아요."}
+ ],
+ "1-4": [
+  {"l":"E","s":"'Don't run, please.'의 뜻으로 알맞은 것은 무엇인가요?","a":"뛰지 마세요.","d":["뛰어 주세요.","앉지 마세요.","먹지 마세요."],"e":"'Don't ~.'는 '~하지 마.'라는 금지의 뜻이에요. run은 '뛰다'예요."},
+  {"l":"E","s":"도서관에서 친구에게 할 말로 가장 알맞은 것은 무엇인가요?","a":"Don't shout, please.","d":["Let's shout!","Shout, please.","Don't read, please."],"e":"도서관에서는 조용히 해야 하므로 'Don't shout, please.(소리 지르지 마세요.)'가 알맞아요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Don't eat in the library, please.\nB: (          )","a":"Oh, I'm sorry.","d":["Nice to meet you.","I'm ten years old.","It's sunny."],"e":"하지 말라는 말을 들었을 때는 'Okay.' 또는 'I'm sorry.'라고 대답해요."},
+  {"l":"M","s":"수영장 안내판에 쓰기에 알맞은 말은 무엇인가요?","a":"Don't run near the pool.","d":["Run near the pool.","Don't swim, please.","Let's run near the pool."],"e":"수영장 근처에서 뛰면 미끄러질 수 있으므로 'Don't run near the pool.(수영장 근처에서 뛰지 마세요.)'이 알맞아요."},
+  {"l":"H","s":"상황과 말이 어울리지 않는 것은 무엇인가요?","a":"친구가 교실에서 조용히 책을 읽을 때 - Don't read, please.","d":["친구가 복도에서 뛸 때 - Don't run, please.","친구가 영화관에서 떠들 때 - Don't talk, please.","친구가 꽃을 꺾으려 할 때 - Don't pick the flowers, please."],"e":"조용히 책을 읽는 것은 하지 말아야 할 행동이 아니에요. 그래서 'Don't read, please.'는 상황에 어울리지 않아요."},
+  {"l":"H","s":"다음 대화를 읽고 물음에 답하세요.\n\nA: Don't touch it, please.\nB: Why?\nA: It's hot.\n\nA가 만지지 말라고 한 까닭은 무엇인가요?","a":"그것이 뜨거워서","d":["그것이 차가워서","그것이 A의 것이라서","그것이 더러워서"],"e":"A는 'It's hot.(그거 뜨거워.)'이라고 까닭을 말했어요."}
+ ],
+ "1-5": [
+  {"l":"E","s":"'Let's play soccer.'의 뜻으로 알맞은 것은 무엇인가요?","a":"축구 하자.","d":["축구를 좋아해.","축구를 못 해.","축구를 하지 마."],"e":"'Let's ~.'는 '~하자.'라고 제안하는 말이에요."},
+  {"l":"E","s":"제안을 받아들이는 말로 알맞은 것은 무엇인가요?","a":"Sounds good.","d":["Sorry, I can't.","No, thanks.","I'm busy."],"e":"'Sounds good.(좋아.)'은 제안에 찬성할 때 하는 말이에요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Let's play badminton.\nB: (          ) I have a lot of homework.","a":"Sorry, I can't.","d":["Sounds good.","Okay, let's go.","Great!"],"e":"숙제가 많다는 까닭이 이어지므로 제안을 거절하는 'Sorry, I can't.'가 자연스러워요."},
+  {"l":"M","s":"'같이 수영하자.'를 영어로 바르게 말한 것은 무엇인가요?","a":"Let's swim together.","d":["Don't swim together.","Can you swim?","I like swimming."],"e":"제안할 때는 'Let's + 동작'을 써요."},
+  {"l":"H","s":"다음 대화를 읽고 물음에 답하세요.\n\nA: Let's play baseball after school.\nB: Sorry, I can't. Let's play tomorrow.\nA: Okay. See you tomorrow!\n\n두 사람은 언제 야구를 하기로 했나요?","a":"내일","d":["오늘 방과 후","주말","하지 않기로 했다"],"e":"B가 오늘은 안 된다고 하고 'Let's play tomorrow.'라고 하자 A가 'Okay.'라고 했어요. 내일 하기로 했어요."},
+  {"l":"H","s":"대화의 흐름이 자연스럽지 않은 것은 무엇인가요?","a":"A: Let's go fishing. B: Yes, I do.","d":["A: Let's play tag. B: Sounds fun!","A: Let's ride bikes. B: Sorry, I can't.","A: Let's jump rope. B: Okay."],"e":"제안하는 말 'Let's ~.'에는 'Okay.', 'Sounds good.', 'Sorry, I can't.' 등으로 대답해요. 'Yes, I do.'는 어울리지 않아요."}
+ ],
+ "1-6": [
+  {"l":"E","s":"'I'm reading a book.'의 뜻으로 알맞은 것은 무엇인가요?","a":"나는 책을 읽고 있어.","d":["나는 책을 좋아해.","나는 책을 샀어.","나는 책을 쓰고 있어."],"e":"'I'm + 동작ing'는 지금 하고 있는 일을 말해요. reading은 '읽고 있는'이에요."},
+  {"l":"E","s":"'I'm cooking.'의 뜻으로 알맞은 것은 무엇인가요?","a":"나는 요리하고 있어.","d":["나는 요리사야.","나는 요리를 좋아해.","나는 요리할 수 있어."],"e":"'I'm + 동작-ing.'는 '나는 ~하고 있어.'라는 뜻이에요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What are you doing?\nB: (          )","a":"I'm reading a book.","d":["I like books.","It's a book.","Yes, I am."],"e":"지금 무엇을 하는지 물었으므로 'I'm reading a book.(나는 책을 읽고 있어.)'처럼 대답해요."},
+  {"l":"M","s":"'나는 그림을 그리고 있어.'를 영어로 바르게 말한 것은 무엇인가요?","a":"I'm drawing a picture.","d":["I draw a picture.","I'm draw a picture.","I drawing a picture."],"e":"지금 하고 있는 일은 'I'm + 동작-ing' 형태로 말해요. draw에 -ing를 붙이면 drawing이에요."},
+  {"l":"H","s":"다음 글을 읽고 물음에 답하세요.\n\nIt's Sunday. My dad is washing the car. My mom is watering the flowers. I'm playing with my dog.\n\n엄마가 하고 계신 일은 무엇인가요?","a":"꽃에 물을 주고 계신다.","d":["세차를 하고 계신다.","개와 놀고 계신다.","요리를 하고 계신다."],"e":"'My mom is watering the flowers.'라고 했으므로 엄마는 꽃에 물을 주고 계세요. 세차는 아빠, 개와 노는 것은 '나'예요."},
+  {"l":"H","s":"철자가 바르게 쓰인 것은 무엇인가요?","a":"swimming","d":["swiming","swimmming","swimeing"],"e":"swim에 -ing를 붙일 때는 m을 한 번 더 써서 swimming이라고 해요."}
+ ],
+ "2-1": [
+  {"l":"E","s":"'What time is it?'의 뜻으로 알맞은 것은 무엇인가요?","a":"몇 시니?","d":["무슨 요일이니?","날씨가 어때?","몇 살이니?"],"e":"What time is it?은 시각을 묻는 말이에요."},
+  {"l":"E","s":"'It's seven o'clock.'은 몇 시인가요?","a":"7시","d":["6시","8시","11시"],"e":"seven은 7이고, o'clock은 '~시 정각'을 뜻해요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What time is it?\nB: (          ) It's time for lunch.","a":"It's twelve o'clock.","d":["It's Monday.","It's sunny.","It's my lunch."],"e":"시각을 물었으므로 'It's twelve o'clock.(12시야.)'처럼 시각으로 대답해요. 12시는 점심시간과도 어울려요."},
+  {"l":"M","s":"'It's four thirty.'는 몇 시 몇 분인가요?","a":"4시 30분","d":["4시 13분","3시 40분","14시 30분"],"e":"four는 4, thirty는 30이에요. 'four thirty'는 4시 30분이에요."},
+  {"l":"H","s":"다음 대화를 읽고 물음에 답하세요.\n\nA: What time is it?\nB: It's nine o'clock.\nA: Oh, it's time for bed. Good night!\n\nA가 하려는 일은 무엇인가요?","a":"잠자리에 들기","d":["학교 가기","점심 먹기","숙제하기"],"e":"'It's time for bed.(잘 시간이야.)'라고 하고 'Good night!'이라고 인사했으므로 잠자리에 들려고 해요."},
+  {"l":"H","s":"시각과 할 일이 가장 어울리지 않는 것은 무엇인가요?","a":"It's three o'clock in the morning. It's time for school.","d":["It's eight o'clock. It's time for school.","It's twelve thirty. It's time for lunch.","It's ten o'clock at night. It's time for bed."],"e":"새벽 3시(three o'clock in the morning)는 학교에 갈 시간이 아니에요."}
+ ],
+ "2-2": [
+  {"l":"E","s":"'How much is it?'의 뜻으로 알맞은 것은 무엇인가요?","a":"그것은 얼마예요?","d":["그것은 몇 개예요?","그것은 무엇이에요?","그것은 어디에 있어요?"],"e":"How much ~?는 가격을 묻는 말이에요."},
+  {"l":"E","s":"'It's 500 won.'의 뜻으로 알맞은 것은 무엇인가요?","a":"그것은 500원이에요.","d":["그것은 5개예요.","그것은 50원이에요.","그것은 5000원이에요."],"e":"won은 우리나라 돈의 단위 '원'이에요. 500 won은 500원이에요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: How much is this cap?\nB: (          )","a":"It's 3,000 won.","d":["It's blue.","It's my cap.","Yes, it is."],"e":"가격을 물었으므로 'It's 3,000 won.'처럼 가격으로 대답해요."},
+  {"l":"M","s":"가게에서 연필의 가격을 묻는 말로 알맞은 것은 무엇인가요?","a":"How much is this pencil?","d":["What color is this pencil?","How many pencils?","Do you have a pencil?"],"e":"가격을 물을 때는 'How much is ~?'를 써요."},
+  {"l":"H","s":"다음 대화를 읽고 물음에 답하세요.\n\nA: How much is the doll?\nB: It's 2,000 won.\nA: How much is the robot?\nB: It's 5,000 won.\n\n인형과 로봇을 모두 사려면 얼마가 필요한가요?","a":"7,000원","d":["2,000원","5,000원","3,000원"],"e":"인형은 2,000원, 로봇은 5,000원이에요. 2,000 + 5,000 = 7,000원이 필요해요."},
+  {"l":"H","s":"대화의 흐름이 자연스럽지 않은 것은 무엇인가요?","a":"A: How much is it? B: It's a ball.","d":["A: How much is it? B: It's 1,000 won.","A: How much is the book? B: It's 8,000 won.","A: Can I help you? B: Yes. How much is this bag?"],"e":"가격을 묻는 질문에 'It's a ball.'이라고 물건 이름을 말하면 대화가 어울리지 않아요."}
+ ],
+ "2-3": [
+  {"l":"E","s":"'under'의 뜻으로 알맞은 것은 무엇인가요?","a":"~ 아래에","d":["~ 위에","~ 안에","~ 옆에"],"e":"under는 '~ 아래에'예요. on은 위에, in은 안에, by는 옆에예요."},
+  {"l":"E","s":"'Where is my cap?'의 뜻으로 알맞은 것은 무엇인가요?","a":"내 모자는 어디에 있니?","d":["내 모자는 무슨 색이니?","내 모자는 얼마니?","이것은 내 모자니?"],"e":"Where is ~?는 '~은 어디에 있니?'라고 위치를 묻는 말이에요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Where is the cat?\nB: (          )","a":"It's on the bed.","d":["It's a cat.","It's black.","Yes, it is."],"e":"위치를 물었으므로 'It's on the bed.(침대 위에 있어.)'처럼 위치로 대답해요."},
+  {"l":"M","s":"'공이 상자 안에 있어.'를 영어로 바르게 말한 것은 무엇인가요?","a":"The ball is in the box.","d":["The ball is on the box.","The ball is under the box.","The ball is by the box."],"e":"'~ 안에'는 in이에요."},
+  {"l":"H","s":"다음 글을 읽고 물음에 답하세요.\n\nMy room is small. My bed is by the window. My bag is on the chair. My shoes are under the bed.\n\n신발은 어디에 있나요?","a":"침대 아래","d":["창문 옆","의자 위","가방 안"],"e":"'My shoes are under the bed.'라고 했으므로 신발은 침대 아래에 있어요."},
+  {"l":"H","s":"다음 대화를 읽고 물음에 답하세요.\n\nA: Mom, where is my book?\nB: Is it in your bag?\nA: No, it isn't.\nB: Look! It's on the desk.\n\n책은 어디에 있었나요?","a":"책상 위","d":["가방 안","책상 아래","침대 위"],"e":"가방 안에는 없었고(No, it isn't.), 엄마가 'It's on the desk.'라고 했어요. 책은 책상 위에 있었어요."}
+ ],
+ "2-4": [
+  {"l":"E","s":"'Is this your shoe?'의 뜻으로 알맞은 것은 무엇인가요?","a":"이것은 네 신발이니?","d":["이것은 내 신발이야.","네 신발은 어디에 있니?","신발은 얼마니?"],"e":"'Is this your ~?'는 물건의 주인이 맞는지 확인하는 말이에요."},
+  {"l":"E","s":"'Is this your bag?'에 그렇다고 대답하는 말은 무엇인가요?","a":"Yes, it is.","d":["No, it isn't.","Yes, I do.","Yes, I am."],"e":"'Is this ~?'로 물으면 'Yes, it is.' 또는 'No, it isn't.'로 대답해요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Is this your umbrella?\nB: (          ) My umbrella is yellow.","a":"No, it isn't.","d":["Yes, it is.","Yes, I am.","No, I don't."],"e":"B가 자기 우산은 노란색이라고 덧붙였으므로, 보여 준 우산은 B의 것이 아니에요. 'No, it isn't.'가 알맞아요."},
+  {"l":"M","s":"'jacket'의 뜻으로 알맞은 것은 무엇인가요?","a":"재킷(윗옷)","d":["바지","양말","장갑"],"e":"jacket은 겉에 입는 윗옷이에요. 바지는 pants, 양말은 socks, 장갑은 gloves예요."},
+  {"l":"H","s":"다음 대화를 읽고 물음에 답하세요.\n\nA: Is this your cap, Tom?\nB: No, it isn't. It's Ann's cap.\nA: Oh, okay.\n\n모자의 주인은 누구인가요?","a":"Ann","d":["Tom","A","Ann의 엄마"],"e":"Tom은 'No, it isn't. It's Ann's cap.'이라고 했어요. 모자는 Ann의 것이에요."},
+  {"l":"H","s":"대화의 흐름이 자연스럽지 않은 것은 무엇인가요?","a":"A: Is this your pencil? B: Yes, I do.","d":["A: Is this your eraser? B: Yes, it is. Thanks.","A: Is this your sock? B: No, it isn't.","A: Is this your watch? B: Yes, it is. Thank you."],"e":"'Is this ~?'에는 'Yes, it is.' 또는 'No, it isn't.'로 대답해요. 'Yes, I do.'는 어울리지 않아요."}
+ ],
+ "2-5": [
+  {"l":"E","s":"'Friday'의 뜻으로 알맞은 것은 무엇인가요?","a":"금요일","d":["월요일","수요일","일요일"],"e":"Friday는 금요일이에요. 월요일은 Monday, 수요일은 Wednesday, 일요일은 Sunday예요."},
+  {"l":"E","s":"'What day is it?'의 뜻으로 알맞은 것은 무엇인가요?","a":"무슨 요일이니?","d":["몇 시니?","날씨가 어때?","며칠이니?"],"e":"What day is it?은 요일을 묻는 말이에요."},
+  {"l":"M","s":"월요일 다음 날을 영어로 바르게 쓴 것은 무엇인가요?","a":"Tuesday","d":["Thursday","Sunday","Saturday"],"e":"월요일(Monday) 다음 날은 화요일(Tuesday)이에요. Thursday는 목요일이에요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What day is it today?\nB: (          ) I have a piano lesson.","a":"It's Wednesday.","d":["It's three o'clock.","It's rainy.","It's my piano."],"e":"요일을 물었으므로 'It's Wednesday.(수요일이야.)'처럼 요일로 대답해요."},
+  {"l":"H","s":"다음 글을 읽고 물음에 답하세요.\n\nI play soccer on Monday. I go swimming on Thursday. I visit my grandma on Sunday.\n\n글쓴이가 수영하러 가는 요일은 언제인가요?","a":"목요일","d":["월요일","화요일","일요일"],"e":"'I go swimming on Thursday.'라고 했으므로 목요일에 수영하러 가요."},
+  {"l":"H","s":"오늘이 금요일입니다. 내일은 무슨 요일인가요?","a":"Saturday","d":["Thursday","Sunday","Monday"],"e":"금요일(Friday) 다음 날은 토요일(Saturday)이에요."}
+ ],
+ "2-6": [
+  {"l":"E","s":"'I ride my bike.'의 뜻으로 알맞은 것은 무엇인가요?","a":"나는 자전거를 타.","d":["나는 자전거를 사.","나는 자전거를 고쳐.","나는 자전거가 없어."],"e":"ride는 '타다', bike는 '자전거'예요."},
+  {"l":"E","s":"'weekend'의 뜻으로 알맞은 것은 무엇인가요?","a":"주말","d":["아침","방학","생일"],"e":"weekend는 토요일과 일요일을 뜻하는 '주말'이에요."},
+  {"l":"M","s":"대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What do you do on weekends?\nB: (          )","a":"I play basketball.","d":["It's Saturday.","I'm ten years old.","Yes, I do."],"e":"주말에 무엇을 하는지 물었으므로 'I play basketball.(나는 농구를 해.)'처럼 하는 일로 대답해요."},
+  {"l":"M","s":"'나는 주말에 할머니 댁에 가.'를 영어로 바르게 말한 것은 무엇인가요?","a":"I visit my grandma on weekends.","d":["I visit my grandma on Monday.","I like my grandma.","Where is my grandma?"],"e":"'on weekends'는 '주말에'라는 뜻이에요. visit은 '방문하다'예요."},
+  {"l":"H","s":"다음 글을 읽고 물음에 답하세요.\n\nHi, I'm Yuna. I get up early on weekends. I walk my dog in the park. Then I read books with my sister.\n\nYuna가 주말에 하는 일이 아닌 것은 무엇인가요?","a":"자전거 타기","d":["일찍 일어나기","공원에서 개 산책시키기","언니(동생)와 책 읽기"],"e":"Yuna는 일찍 일어나고, 개를 산책시키고, 자매와 책을 읽어요. 자전거 타기는 글에 없어요."},
+  {"l":"H","s":"대화의 흐름이 자연스럽지 않은 것은 무엇인가요?","a":"A: What do you do on weekends? B: It's Sunday.","d":["A: What do you do on weekends? B: I go hiking.","A: What do you do after school? B: I play the piano.","A: What do you do on weekends? B: I watch movies."],"e":"주말에 하는 일을 물었는데 'It's Sunday.(일요일이야.)'라고 요일을 말하면 대화가 어울리지 않아요."}
+ ]
+}

@@ -99,6 +99,12 @@ export default function DemoPage() {
           단원별로 <b>미리 만들어 둔 샘플 문항</b> 중 3개를 보여드려요.
           가입하면 원하는 단원·난이도·문항 수로 <b>직접 새 문항을 생성</b>할 수 있어요.
         </p>
+        <p className="mt-2 text-sm text-ink/60">
+          학생·학부모라면{" "}
+          <Link href="/practice" className="font-bold text-brand underline underline-offset-4">
+            공개 문제를 직접 풀고 채점받기 →
+          </Link>
+        </p>
       </header>
 
       <section className="card space-y-4 p-5 sm:p-6">

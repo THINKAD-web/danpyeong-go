@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Gaegu, Noto_Sans_KR } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { koKR } from "@clerk/localizations";
 import { PwaRegister } from "@/components/PwaRegister";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -30,6 +31,28 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
     title: "단평GO",
   },
+  // favicon.ico 가 없어 브라우저가 /favicon.ico 404 를 내던 문제 → 앱 아이콘을 favicon 으로 지정
+  icons: {
+    icon: [{ url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" }],
+    apple: "/icons/apple-touch-icon.png",
+  },
+};
+
+// <head> 에 직접 넣던 viewport meta 는 Next 기본 viewport 와 겹쳐 두 번 출력됐다 → viewport export 로 일원화
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#3d5af1",
+};
+
+// Clerk 한국어 + 빠진 문구·앱 이름(Clerk 설정의 영문 이름 대신 단평GO)
+const clerkKo = {
+  ...koKR,
+  formFieldInputPlaceholder__password: "비밀번호를 입력하세요",
+  formFieldInputPlaceholder__signUpPassword: "비밀번호를 만들어 주세요",
+  signIn: { ...koKR.signIn, start: { ...koKR.signIn?.start, title: "단평GO 교사 로그인" } },
+  signUp: { ...koKR.signUp, start: { ...koKR.signUp?.start, title: "단평GO 계정 만들기" } },
 };
 
 export default function RootLayout({
@@ -37,13 +60,18 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko" className={`${gaegu.variable} ${notoSansKR.variable}`}>
-      <head>
-        <meta name="theme-color" content="#3d5af1" />
-        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-      </head>
       <body>
-        <ClerkProvider>{children}</ClerkProvider>
+        <ClerkProvider
+          localization={clerkKo}
+          // 로그인·가입을 우리 화면(/sign-in, /sign-up)에서 — 가입 화면에서 약관 동의를 받는다
+          signInUrl="/sign-in"
+          signUpUrl="/sign-up"
+          signInFallbackRedirectUrl="/teacher"
+          signUpFallbackRedirectUrl="/teacher"
+          appearance={{ variables: { colorPrimary: "#3d5af1", borderRadius: "0.75rem" } }}
+        >
+          {children}
+        </ClerkProvider>
         <PwaRegister />
       </body>
     </html>

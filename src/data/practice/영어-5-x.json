@@ -1,0 +1,1478 @@
+{
+"1-1": [
+{
+"l": "E",
+"s": "🌏 새로 온 친구에게 어느 나라에서 왔는지 물을 때 알맞은 말은 무엇인가요?",
+"a": "Where are you from?",
+"d": [
+"How old are you?",
+"What's your name?",
+"How are you?"
+],
+"e": "출신 나라를 물을 때는 'Where are you from?'이라고 해요."
+},
+{
+"l": "E",
+"s": "'I'm from Canada.'에서 말한 나라는 어디인가요?",
+"a": "캐나다",
+"d": [
+"중국",
+"프랑스",
+"호주"
+],
+"e": "Canada는 캐나다예요."
+},
+{
+"l": "E",
+"s": "'일본'을 영어로 무엇이라고 하나요?",
+"a": "Japan",
+"d": [
+"China",
+"Spain",
+"Brazil"
+],
+"e": "일본은 Japan이에요. China는 중국, Spain은 스페인, Brazil은 브라질이에요."
+},
+{
+"l": "E",
+"s": "'I'm from Korea.'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "나는 한국에서 왔어.",
+"d": [
+"나는 한국에 가고 싶어.",
+"나는 한국을 좋아해.",
+"나는 한국어를 배워."
+],
+"e": "'I'm from ~.'은 '나는 ~에서 왔어.'라는 뜻이에요."
+},
+{
+"l": "M",
+"s": "🗼 나라 퀴즈! 'I'm from France.'라고 말한 친구의 나라에서 볼 수 있는 유명한 탑은 무엇인가요?",
+"a": "에펠탑",
+"d": [
+"피사의 사탑",
+"남산서울타워",
+"도쿄타워"
+],
+"e": "프랑스(France) 파리에는 에펠탑이 있어요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Where are you from?\nB: I'm (          ) the U.K.",
+"a": "from",
+"d": [
+"in",
+"on",
+"at"
+],
+"e": "출신을 말할 때는 'I'm from ~.'이라고 해요."
+},
+{
+"l": "H",
+"s": "다음 대화를 읽고 알맞은 것을 고르세요.\n\nA: Hi, I'm Lucas. I'm from Brazil.\nB: Nice to meet you. I'm Mei. I'm from China.",
+"a": "루카스는 브라질, 메이는 중국에서 왔다.",
+"d": [
+"루카스는 중국, 메이는 브라질에서 왔다.",
+"두 사람 모두 브라질에서 왔다.",
+"두 사람 모두 중국에서 왔다."
+],
+"e": "Lucas는 Brazil, Mei는 China에서 왔다고 했어요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: Where are you from? / B: I'm eleven.",
+"d": [
+"A: Where are you from? / B: I'm from Spain.",
+"A: Where is he from? / B: He's from India.",
+"A: Are you from Korea? / B: Yes, I am."
+],
+"e": "출신을 물었는데 나이로 답하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "나라 이름과 우리말을 바르게 짝 지은 것은 무엇인가요?",
+"a": "Germany - 독일",
+"d": [
+"Germany - 이탈리아",
+"Italy - 독일",
+"Egypt - 인도"
+],
+"e": "Germany는 독일, Italy는 이탈리아, Egypt는 이집트예요."
+},
+{
+"l": "H",
+"s": "🦘 수수께끼! 'In my country, you can see kangaroos and koalas.' 이 친구는 어느 나라에서 왔을까요?",
+"a": "Australia",
+"d": [
+"Canada",
+"Japan",
+"Mexico"
+],
+"e": "캥거루와 코알라는 호주(Australia)에 살아요."
+},
+{
+"l": "H",
+"s": "그녀가 어디에서 왔는지 묻는 문장으로 바른 것은 무엇인가요?",
+"a": "Where is she from?",
+"d": [
+"Where she is from?",
+"Where are she from?",
+"Where is she?"
+],
+"e": "그녀의 출신을 물을 때는 'Where is she from?'이라고 해요."
+}
+],
+"1-2": [
+{
+"l": "E",
+"s": "📸 박물관에서 사진을 찍어도 되는지 물을 때 알맞은 말은 무엇인가요?",
+"a": "Can I take a picture?",
+"d": [
+"Can you take a picture?",
+"Do you like pictures?",
+"Where is the picture?"
+],
+"e": "허락을 구할 때는 'Can I ~?'라고 해요."
+},
+{
+"l": "E",
+"s": "허락할 때 하는 말로 알맞은 것은 무엇인가요?",
+"a": "Sure.",
+"d": [
+"Sorry, you can't.",
+"No, thanks.",
+"I don't know."
+],
+"e": "'Sure.'는 '물론이지.'라는 뜻으로 허락할 때 써요."
+},
+{
+"l": "E",
+"s": "'Sorry, you can't.'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "미안하지만 안 돼.",
+"d": [
+"물론 돼.",
+"고마워.",
+"천만에."
+],
+"e": "허락하지 않을 때 'Sorry, you can't.'라고 해요."
+},
+{
+"l": "E",
+"s": "'Can I use your pen?'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "네 펜을 써도 되니?",
+"d": [
+"네 펜은 어디 있니?",
+"네 펜은 무슨 색이니?",
+"네 펜을 줄게."
+],
+"e": "'Can I use ~?'는 '~을 써도 되니?'라는 뜻이에요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Can I eat this cake?\nB: (          ) It's for your sister's birthday.",
+"a": "Sorry, you can't.",
+"d": [
+"Sure, go ahead.",
+"Yes, you can.",
+"Of course."
+],
+"e": "동생 생일 케이크라는 까닭이 이어지므로 허락하지 않는 말이 알맞아요."
+},
+{
+"l": "M",
+"s": "🚻 수업 중에 화장실에 가고 싶어요. 선생님께 할 말로 알맞은 것은 무엇인가요?",
+"a": "Can I go to the restroom?",
+"d": [
+"Can you go to the restroom?",
+"Where is your restroom?",
+"Let's go to the restroom."
+],
+"e": "내가 가도 되는지 허락을 구하므로 'Can I ~?'를 써요."
+},
+{
+"l": "H",
+"s": "장소와 허락을 구하는 말을 알맞게 짝 지은 것은 무엇인가요?",
+"a": "도서관 - Can I borrow this book?",
+"d": [
+"수영장 - Can I borrow this book?",
+"식당 - Can I swim here?",
+"도서관 - Can I swim here?"
+],
+"e": "도서관에서는 책을 빌려도 되는지(borrow this book) 물을 수 있어요."
+},
+{
+"l": "H",
+"s": "다음 대화를 읽고 알맞은 것을 고르세요.\n\nA: Can I open the window?\nB: Sorry, you can't. It's very cold outside.\nA: Okay. Can I turn on the heater?\nB: Sure.",
+"a": "창문은 열 수 없지만 난방기는 켤 수 있다.",
+"d": [
+"창문을 열어도 된다.",
+"난방기를 켜면 안 된다.",
+"밖은 아주 덥다."
+],
+"e": "추워서 창문은 안 되지만 난방기(heater)는 켜도 된다고 했어요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: Can I sit here? / B: I'm from Korea.",
+"d": [
+"A: Can I sit here? / B: Sure.",
+"A: Can I sit here? / B: Sorry, someone is sitting here.",
+"A: Can I come in? / B: Yes, come in."
+],
+"e": "앉아도 되는지 물었는데 출신을 말하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "'Can I ~?'와 'Can you ~?'를 바르게 구분한 것은 무엇인가요?",
+"a": "Can I ~? - 내가 ~해도 되니? / Can you ~? - 너는 ~할 수 있니?",
+"d": [
+"Can I ~? - 너는 ~할 수 있니? / Can you ~? - 내가 ~해도 되니?",
+"둘 다 '좋아하니?'라는 뜻이다.",
+"둘 다 '어디에 있니?'라는 뜻이다."
+],
+"e": "'Can I ~?'는 허락을 구하고, 'Can you ~?'는 상대가 할 수 있는지(또는 부탁) 묻는 말이에요."
+},
+{
+"l": "H",
+"s": "🐕 공원 안내판에 'No dogs allowed.'라고 쓰여 있어요. 'Can I bring my dog?'에 대한 알맞은 대답은 무엇인가요?",
+"a": "Sorry, you can't.",
+"d": [
+"Sure, you can.",
+"Yes, I can.",
+"Of course. Bring two."
+],
+"e": "개는 들어올 수 없다는 안내가 있으므로 허락할 수 없어요."
+}
+],
+"1-3": [
+{
+"l": "E",
+"s": "🧴 'Whose bottle is this?'는 무엇을 묻는 말인가요?",
+"a": "이 물병이 누구 것인지",
+"d": [
+"이 물병이 얼마인지",
+"이 물병이 어디 있는지",
+"이 물병이 무슨 색인지"
+],
+"e": "'Whose ~ is this?'는 물건의 주인을 묻는 말이에요."
+},
+{
+"l": "E",
+"s": "'It's Mina's.'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "그것은 미나의 것이야.",
+"d": [
+"그것은 미나야.",
+"미나가 그것을 좋아해.",
+"미나는 그것이 없어."
+],
+"e": "이름 뒤에 's를 붙이면 '~의 것'이라는 뜻이 돼요."
+},
+{
+"l": "E",
+"s": "'mine'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "나의 것",
+"d": [
+"너의 것",
+"그의 것",
+"그녀의 것"
+],
+"e": "mine은 '나의 것'이에요. yours는 '너의 것'이에요."
+},
+{
+"l": "E",
+"s": "'이것은 너의 것이야.'를 영어로 바르게 말한 것은 무엇인가요?",
+"a": "It's yours.",
+"d": [
+"It's mine.",
+"It's your.",
+"It's you."
+],
+"e": "'너의 것'은 yours예요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Whose cap is this?\nB: It's (          ). My name is on it.",
+"a": "mine",
+"d": [
+"yours",
+"his",
+"hers"
+],
+"e": "내 이름이 쓰여 있으므로 '나의 것(mine)'이에요."
+},
+{
+"l": "M",
+"s": "🎒 분실물 찾기! 'Whose bag is this?'에 대한 대답으로 알맞은 것은 무엇인가요?",
+"a": "It's Jiho's.",
+"d": [
+"It's blue.",
+"It's 5,000 won.",
+"It's on the desk."
+],
+"e": "주인을 물었으므로 'It's Jiho's.(지호의 것이야.)'처럼 답해요."
+},
+{
+"l": "H",
+"s": "다음 대화를 읽고 연필의 주인을 고르세요.\n\nA: Whose pencil is this? Is it yours, Ben?\nB: No, it isn't. It's Sora's. She likes pink.",
+"a": "소라",
+"d": [
+"벤",
+"지호",
+"미나"
+],
+"e": "벤은 자기 것이 아니고 소라의 것(Sora's)이라고 했어요."
+},
+{
+"l": "H",
+"s": "소유를 나타내는 말을 바르게 짝 지은 것은 무엇인가요?",
+"a": "he - his",
+"d": [
+"she - his",
+"I - yours",
+"you - mine"
+],
+"e": "he의 것은 his, she의 것은 hers, I의 것은 mine, you의 것은 yours예요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: Whose umbrella is this? / B: It's rainy.",
+"d": [
+"A: Whose umbrella is this? / B: It's my mom's.",
+"A: Whose book is this? / B: It's mine.",
+"A: Whose watch is this? / B: It's Tom's."
+],
+"e": "주인을 물었는데 날씨로 답하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "🕵️ 주인 탐정! 'It's not mine. It's not yours. It's my sister's.' 이 물건의 주인은 누구인가요?",
+"a": "말하는 사람의 언니(누나, 여동생)",
+"d": [
+"말하는 사람",
+"듣는 사람",
+"말하는 사람의 형(남동생)"
+],
+"e": "my sister's는 '내 여자 형제의 것'이에요."
+},
+{
+"l": "H",
+"s": "바르게 쓴 문장은 무엇인가요?",
+"a": "Whose shoes are these?",
+"d": [
+"Whose shoes is these?",
+"Who shoes are these?",
+"Whose are shoes these?"
+],
+"e": "여러 개(shoes)의 주인을 물을 때는 'Whose ~ are these?'라고 해요."
+}
+],
+"1-4": [
+{
+"l": "E",
+"s": "📚 'What's your favorite subject?'는 무엇을 묻는 말인가요?",
+"a": "가장 좋아하는 과목",
+"d": [
+"가장 좋아하는 음식",
+"가장 좋아하는 색",
+"가장 좋아하는 계절"
+],
+"e": "subject는 '과목'이에요."
+},
+{
+"l": "E",
+"s": "🔬 실험을 하고 관찰하는 과목은 무엇인가요?",
+"a": "science",
+"d": [
+"music",
+"P.E.",
+"Korean"
+],
+"e": "실험하고 관찰하는 과목은 과학(science)이에요."
+},
+{
+"l": "E",
+"s": "'체육'을 영어로 무엇이라고 하나요?",
+"a": "P.E.",
+"d": [
+"math",
+"art",
+"music"
+],
+"e": "체육은 P.E.(Physical Education)예요."
+},
+{
+"l": "E",
+"s": "'My favorite subject is music.'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "내가 가장 좋아하는 과목은 음악이야.",
+"d": [
+"나는 음악을 싫어해.",
+"나는 음악 선생님이야.",
+"음악 시간은 월요일이야."
+],
+"e": "'favorite'은 '가장 좋아하는'이라는 뜻이에요."
+},
+{
+"l": "M",
+"s": "🎨 수수께끼! 'I like drawing and painting.' 이 친구가 가장 좋아할 과목은 무엇인가요?",
+"a": "art",
+"d": [
+"math",
+"English",
+"social studies"
+],
+"e": "그리기와 색칠하기를 좋아하므로 미술(art)을 좋아할 거예요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What's your favorite subject?\nB: My favorite subject is math. (          ) I like numbers.",
+"a": "Because",
+"d": [
+"But",
+"And then",
+"So that"
+],
+"e": "좋아하는 까닭을 말할 때 'Because ~.'를 써요."
+},
+{
+"l": "H",
+"s": "다음 대화를 읽고 알맞은 것을 고르세요.\n\nA: What's your favorite subject, Yuna?\nB: It's social studies. I like learning about history.",
+"a": "유나는 역사를 배우는 것이 좋아서 사회를 좋아한다.",
+"d": [
+"유나는 과학을 가장 좋아한다.",
+"유나는 역사를 싫어한다.",
+"유나는 수학을 가장 좋아한다."
+],
+"e": "social studies(사회)를 좋아하고 역사 배우기를 좋아한다고 했어요."
+},
+{
+"l": "H",
+"s": "과목과 그 시간에 하는 활동을 바르게 짝 지은 것은 무엇인가요?",
+"a": "music - sing songs",
+"d": [
+"P.E. - read poems",
+"art - solve problems",
+"math - play soccer"
+],
+"e": "음악(music) 시간에는 노래를 불러요(sing songs)."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: What's your favorite subject? / B: It's pizza.",
+"d": [
+"A: What's your favorite subject? / B: It's English.",
+"A: What's your favorite subject? / B: I like science.",
+"A: Do you like P.E.? / B: Yes, I do."
+],
+"e": "좋아하는 과목을 물었는데 음식으로 답하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "과목을 나타내는 낱말이 아닌 것은 무엇인가요?",
+"a": "library",
+"d": [
+"Korean",
+"science",
+"math"
+],
+"e": "library(도서관)는 장소예요."
+},
+{
+"l": "H",
+"s": "⚽ 'I love running and playing ball games.'라고 말한 친구에게 할 질문으로 가장 알맞은 것은 무엇인가요?",
+"a": "Is your favorite subject P.E.?",
+"d": [
+"Is your favorite subject music?",
+"Is your favorite subject art?",
+"Is your favorite subject Korean?"
+],
+"e": "달리기와 공놀이를 좋아하니 체육(P.E.)을 좋아하는지 묻는 것이 자연스러워요."
+}
+],
+"1-5": [
+{
+"l": "E",
+"s": "🍽️ 식당 직원이 'What would you like?'라고 물었어요. 무엇을 묻는 말인가요?",
+"a": "무엇을 주문할지",
+"d": [
+"몇 명인지",
+"어디에서 왔는지",
+"얼마인지"
+],
+"e": "'What would you like?'는 주문할 것을 정중하게 묻는 말이에요."
+},
+{
+"l": "E",
+"s": "주문하면서 'I'd like a lemonade, please.'라고 했어요. 주문한 것은 무엇인가요?",
+"a": "레모네이드",
+"d": [
+"레몬 케이크",
+"오렌지 주스",
+"아이스크림"
+],
+"e": "lemonade는 레모네이드예요."
+},
+{
+"l": "E",
+"s": "'물 주세요.'를 영어로 바르게 말한 것은 무엇인가요?",
+"a": "I'd like some water, please.",
+"d": [
+"I like water.",
+"I'm water.",
+"Water is cold."
+],
+"e": "주문할 때는 'I'd like ~, please.'라고 해요."
+},
+{
+"l": "E",
+"s": "'I'd'는 무엇을 줄인 말인가요?",
+"a": "I would",
+"d": [
+"I did",
+"I do",
+"I am"
+],
+"e": "'I'd like'의 I'd는 I would를 줄인 말이에요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What would you like?\nB: (          ) a hamburger and orange juice.",
+"a": "I'd like",
+"d": [
+"I'm",
+"I can",
+"I have to"
+],
+"e": "주문할 때는 'I'd like ~.'라고 해요."
+},
+{
+"l": "M",
+"s": "🍔 메뉴판 퀴즈! 다음 중 음료가 아닌 것은 무엇인가요?",
+"a": "sandwich",
+"d": [
+"milk",
+"lemonade",
+"juice"
+],
+"e": "sandwich는 음식이에요. 나머지는 마실 것이에요."
+},
+{
+"l": "H",
+"s": "다음 대화를 읽고 B가 주문한 것을 모두 고르세요.\n\nA: What would you like?\nB: I'd like fried rice, please.\nA: Anything else?\nB: Some salad, please.",
+"a": "볶음밥, 샐러드",
+"d": [
+"볶음밥, 수프",
+"샐러드, 주스",
+"볶음밥만"
+],
+"e": "fried rice(볶음밥)를 주문하고, 더 필요한 게 있냐는 말에 salad(샐러드)를 추가했어요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: What would you like? / B: I'm from Japan.",
+"d": [
+"A: What would you like? / B: I'd like a steak.",
+"A: What would you like to drink? / B: Milk, please.",
+"A: Anything else? / B: No, thank you."
+],
+"e": "주문을 물었는데 출신을 말하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "'Anything else?'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "더 필요한 것은 없으세요?",
+"d": [
+"얼마예요?",
+"맛있어요?",
+"여기 앉으세요."
+],
+"e": "'Anything else?'는 주문할 것이 더 있는지 묻는 말이에요."
+},
+{
+"l": "H",
+"s": "💵 계산 퀴즈! 메뉴: pizza 8,000 won, juice 2,000 won. 'I'd like pizza and juice.'라고 주문하면 모두 얼마인가요?",
+"a": "10,000 won",
+"d": [
+"8,000 won",
+"6,000 won",
+"12,000 won"
+],
+"e": "8,000 + 2,000 = 10,000원이에요."
+},
+{
+"l": "H",
+"s": "정중하게 주문하는 말로 가장 알맞은 것은 무엇인가요?",
+"a": "I'd like a bowl of noodles, please.",
+"d": [
+"Give me noodles.",
+"Noodles. Now.",
+"I want noodles, fast!"
+],
+"e": "'I'd like ~, please.'는 정중하게 주문하는 표현이에요."
+}
+],
+"1-6": [
+{
+"l": "E",
+"s": "🏖️ 'What will you do this summer?'는 무엇을 묻는 말인가요?",
+"a": "이번 여름에 무엇을 할 것인지",
+"d": [
+"지난여름에 무엇을 했는지",
+"여름을 좋아하는지",
+"여름이 언제인지"
+],
+"e": "will은 앞으로 할 일을 나타내요."
+},
+{
+"l": "E",
+"s": "'I will visit my grandma.'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "나는 할머니 댁에 갈 거야.",
+"d": [
+"나는 할머니 댁에 갔어.",
+"나는 할머니를 좋아해.",
+"나는 할머니와 살아."
+],
+"e": "'I will ~.'은 '나는 ~할 거야.'라는 뜻이에요."
+},
+{
+"l": "E",
+"s": "'나는 캠핑을 갈 거야.'를 영어로 바르게 말한 것은 무엇인가요?",
+"a": "I will go camping.",
+"d": [
+"I went camping.",
+"I go camping yesterday.",
+"I can't go camping."
+],
+"e": "앞으로 할 일은 'I will ~.'로 말해요."
+},
+{
+"l": "E",
+"s": "앞으로의 계획을 말할 때 쓰는 낱말은 무엇인가요?",
+"a": "will",
+"d": [
+"did",
+"was",
+"yesterday"
+],
+"e": "will은 미래의 일을 나타낼 때 써요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What will you do this winter?\nB: I will (          ) skiing.",
+"a": "go",
+"d": [
+"went",
+"going",
+"goes"
+],
+"e": "will 뒤에는 동작을 나타내는 말을 그대로 써서 'will go'라고 해요."
+},
+{
+"l": "M",
+"s": "🗓️ 방학 계획 퀴즈! 'I will learn to swim this summer.'라고 말한 친구의 계획은 무엇인가요?",
+"a": "수영 배우기",
+"d": [
+"스키 타기",
+"책 읽기",
+"여행 가기"
+],
+"e": "learn to swim은 수영을 배운다는 뜻이에요."
+},
+{
+"l": "H",
+"s": "다음 대화를 읽고 알맞은 것을 고르세요.\n\nA: What will you do this vacation, Leo?\nB: I will travel to Jeju with my family. We will climb Hallasan.",
+"a": "레오는 가족과 제주도에 가서 한라산에 오를 것이다.",
+"d": [
+"레오는 제주도에 다녀왔다.",
+"레오는 혼자 여행을 간다.",
+"레오는 한라산에 가지 않는다."
+],
+"e": "will travel(여행할 것이다), will climb(오를 것이다)으로 앞으로의 계획을 말했어요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: What will you do tomorrow? / B: I visited the zoo.",
+"d": [
+"A: What will you do tomorrow? / B: I will clean my room.",
+"A: What will you do this weekend? / B: I will watch a movie.",
+"A: Will you play soccer? / B: Yes, I will."
+],
+"e": "앞으로 할 일을 물었는데 이미 한 일(visited)로 답하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "앞으로의 계획을 나타낸 문장은 무엇인가요?",
+"a": "I will read ten books this vacation.",
+"d": [
+"I read ten books last vacation.",
+"I am reading a book now.",
+"I read books every day."
+],
+"e": "'will'을 쓴 문장이 앞으로의 계획을 나타내요."
+},
+{
+"l": "H",
+"s": "바르게 쓴 문장은 무엇인가요?",
+"a": "She will visit her uncle.",
+"d": [
+"She will visits her uncle.",
+"She wills visit her uncle.",
+"She will visited her uncle."
+],
+"e": "will 뒤에는 동작을 나타내는 말의 기본 형태를 써요."
+},
+{
+"l": "H",
+"s": "✈️ 'Will you go to the beach this summer?'에 가지 않는다고 대답하는 말은 무엇인가요?",
+"a": "No, I won't.",
+"d": [
+"Yes, I will.",
+"No, I don't.",
+"No, I didn't."
+],
+"e": "'Will you ~?'에 아니라고 할 때는 'No, I won't.(will not)'라고 해요."
+}
+],
+"2-1": [
+{
+"l": "E",
+"s": "📷 'What did you do last weekend?'는 무엇을 묻는 말인가요?",
+"a": "지난 주말에 무엇을 했는지",
+"d": [
+"이번 주말에 무엇을 할지",
+"주말을 좋아하는지",
+"지금 무엇을 하는지"
+],
+"e": "did와 last weekend는 지난 일을 나타내요."
+},
+{
+"l": "E",
+"s": "'I visited my grandpa.'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "나는 할아버지 댁에 갔어.",
+"d": [
+"나는 할아버지 댁에 갈 거야.",
+"나는 할아버지를 좋아해.",
+"나는 할아버지와 살아."
+],
+"e": "visited는 visit의 과거형으로 '방문했다'라는 뜻이에요."
+},
+{
+"l": "E",
+"s": "'play'의 과거형은 무엇인가요?",
+"a": "played",
+"d": [
+"plays",
+"playing",
+"will play"
+],
+"e": "규칙 동사는 끝에 -ed를 붙여 과거형을 만들어요."
+},
+{
+"l": "E",
+"s": "지난 일을 나타내는 말은 무엇인가요?",
+"a": "yesterday",
+"d": [
+"tomorrow",
+"next week",
+"this summer"
+],
+"e": "yesterday(어제)는 지난 일을 나타내요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What did you do yesterday?\nB: I (          ) the piano.",
+"a": "practiced",
+"d": [
+"practice",
+"will practice",
+"practicing"
+],
+"e": "어제 한 일이므로 과거형 'practiced'를 써요."
+},
+{
+"l": "M",
+"s": "🍪 'I baked cookies with my mom.'에서 말한 일은 언제 일어났나요?",
+"a": "이미 지난 일",
+"d": [
+"지금 하는 일",
+"앞으로 할 일",
+"매일 하는 일"
+],
+"e": "baked는 bake의 과거형이라 이미 지난 일이에요."
+},
+{
+"l": "H",
+"s": "-ed를 바르게 붙인 것은 무엇인가요?",
+"a": "watch - watched",
+"d": [
+"stop - stoped",
+"study - studyed",
+"dance - danceed"
+],
+"e": "watched가 맞아요. stop은 stopped, study는 studied, dance는 danced로 써요."
+},
+{
+"l": "H",
+"s": "다음 일기를 읽고 알맞은 것을 고르세요.\n\nSaturday. I cleaned my room in the morning. In the afternoon, I played badminton with Jisu.",
+"a": "토요일 오후에 지수와 배드민턴을 쳤다.",
+"d": [
+"토요일 오전에 배드민턴을 쳤다.",
+"토요일에 방 청소를 하지 않았다.",
+"일요일에 지수를 만났다."
+],
+"e": "오전에는 방 청소(cleaned), 오후에는 지수와 배드민턴(played badminton)을 했어요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: What did you do last Sunday? / B: I will watch a movie.",
+"d": [
+"A: What did you do last Sunday? / B: I watched a movie.",
+"A: What did you do yesterday? / B: I helped my dad.",
+"A: Did you enjoy it? / B: Yes, I did."
+],
+"e": "지난 일을 물었는데 앞으로 할 일(will)로 답하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "과거를 나타내는 문장은 무엇인가요?",
+"a": "We walked to the park.",
+"d": [
+"We walk to the park every day.",
+"We will walk to the park.",
+"We are walking to the park."
+],
+"e": "walked가 과거형이므로 지난 일을 나타내요."
+},
+{
+"l": "H",
+"s": "🕵️ 일기 탐정! 'I visited the zoo. I watched monkeys. I liked them a lot.'에서 과거형이 몇 개 쓰였나요?",
+"a": "3개",
+"d": [
+"1개",
+"2개",
+"4개"
+],
+"e": "visited, watched, liked 세 개가 과거형이에요."
+}
+],
+"2-2": [
+{
+"l": "E",
+"s": "👀 'What does he look like?'는 무엇을 묻는 말인가요?",
+"a": "그가 어떻게 생겼는지",
+"d": [
+"그가 무엇을 좋아하는지",
+"그가 어디에 사는지",
+"그가 몇 살인지"
+],
+"e": "'What does he look like?'는 외모를 묻는 말이에요."
+},
+{
+"l": "E",
+"s": "'She has long hair.'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "그녀는 머리카락이 길어.",
+"d": [
+"그녀는 키가 커.",
+"그녀는 머리카락이 짧아.",
+"그녀는 눈이 커."
+],
+"e": "long hair는 긴 머리카락이에요."
+},
+{
+"l": "E",
+"s": "'키가 큰'을 영어로 무엇이라고 하나요?",
+"a": "tall",
+"d": [
+"short",
+"long",
+"small"
+],
+"e": "키가 큰 것은 tall이에요. short는 키가 작은(또는 짧은)이에요."
+},
+{
+"l": "E",
+"s": "🧑‍🦱 '머리카락이 곱슬곱슬해.'를 영어로 바르게 말한 것은 무엇인가요?",
+"a": "I have curly hair.",
+"d": [
+"I have straight hair.",
+"I have long legs.",
+"I have big hands."
+],
+"e": "curly hair는 곱슬머리예요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What does your brother look like?\nB: He (          ) short straight hair.",
+"a": "has",
+"d": [
+"have",
+"is",
+"are"
+],
+"e": "he와 함께 쓸 때는 'has'를 써요."
+},
+{
+"l": "M",
+"s": "🧑 인물 묘사! 'He is tall. He has big eyes and short hair.' 이 사람의 특징이 아닌 것은 무엇인가요?",
+"a": "머리가 길다.",
+"d": [
+"키가 크다.",
+"눈이 크다.",
+"머리가 짧다."
+],
+"e": "short hair라고 했으므로 머리가 짧아요."
+},
+{
+"l": "H",
+"s": "다음 설명을 읽고 Amy를 찾으세요.\n\nAmy has long curly hair. She wears glasses.",
+"a": "곱슬곱슬한 긴 머리에 안경을 쓴 아이",
+"d": [
+"짧은 생머리에 안경을 쓴 아이",
+"곱슬곱슬한 긴 머리에 모자를 쓴 아이",
+"짧은 곱슬머리에 안경을 쓰지 않은 아이"
+],
+"e": "long curly hair(긴 곱슬머리)이고 glasses(안경)를 썼어요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: What does she look like? / B: She likes music.",
+"d": [
+"A: What does she look like? / B: She has brown eyes.",
+"A: What does he look like? / B: He is short and has a round face.",
+"A: Is he tall? / B: Yes, he is."
+],
+"e": "외모를 물었는데 좋아하는 것을 말하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "외모를 나타내는 낱말끼리 묶인 것은 무엇인가요?",
+"a": "tall, curly, round",
+"d": [
+"happy, sad, angry",
+"run, jump, swim",
+"Monday, Friday, Sunday"
+],
+"e": "tall(키 큰), curly(곱슬곱슬한), round(둥근)는 외모를 나타내요."
+},
+{
+"l": "H",
+"s": "뜻이 서로 반대인 낱말끼리 짝 지은 것은 무엇인가요?",
+"a": "long - short",
+"d": [
+"tall - big",
+"curly - long",
+"round - big"
+],
+"e": "long(긴)의 반대말은 short(짧은)예요."
+},
+{
+"l": "H",
+"s": "바르게 쓴 문장은 무엇인가요?",
+"a": "My sister has big brown eyes.",
+"d": [
+"My sister have big brown eyes.",
+"My sister has brown big eye.",
+"My sister is have big eyes."
+],
+"e": "'My sister'는 한 사람이므로 has를 쓰고, 눈은 두 개라 eyes로 써요."
+}
+],
+"2-3": [
+{
+"l": "E",
+"s": "🛏️ 'There is a bed in the room.'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "방에 침대가 있어.",
+"d": [
+"방에 침대가 없어.",
+"침대가 방 밖에 있어.",
+"침대를 샀어."
+],
+"e": "'There is ~.'는 '~이 있다'라는 뜻이에요."
+},
+{
+"l": "E",
+"s": "'kitchen'은 어떤 곳인가요?",
+"a": "부엌",
+"d": [
+"욕실",
+"거실",
+"침실"
+],
+"e": "kitchen은 요리하는 곳인 부엌이에요."
+},
+{
+"l": "E",
+"s": "'욕실'을 영어로 무엇이라고 하나요?",
+"a": "bathroom",
+"d": [
+"bedroom",
+"living room",
+"garden"
+],
+"e": "욕실은 bathroom이에요. bedroom은 침실이에요."
+},
+{
+"l": "E",
+"s": "'Is there a sofa?'에 있다고 대답하는 말은 무엇인가요?",
+"a": "Yes, there is.",
+"d": [
+"No, there isn't.",
+"Yes, I do.",
+"Yes, I am."
+],
+"e": "'Is there ~?'에 있으면 'Yes, there is.'라고 해요."
+},
+{
+"l": "M",
+"s": "🏠 방 맞히기! 'There is a big sofa and a TV.' 이 방은 어디일까요?",
+"a": "living room",
+"d": [
+"bathroom",
+"kitchen",
+"garage"
+],
+"e": "소파와 TV가 있는 곳은 거실(living room)이에요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Is there a mirror in the bathroom?\nB: Yes, (          ).",
+"a": "there is",
+"d": [
+"it is",
+"I do",
+"there are"
+],
+"e": "'Is there ~?'에는 'Yes, there is.'로 답해요."
+},
+{
+"l": "H",
+"s": "'There is'와 'There are'를 바르게 쓴 문장은 무엇인가요?",
+"a": "There are two chairs in the kitchen.",
+"d": [
+"There is two chairs in the kitchen.",
+"There are a chair in the kitchen.",
+"There is chairs in the kitchen."
+],
+"e": "여러 개(two chairs)일 때는 'There are'를 써요."
+},
+{
+"l": "H",
+"s": "다음 설명을 읽고 알맞은 것을 고르세요.\n\nMy bedroom is small. There is a bed and a desk. There isn't a TV.",
+"a": "침실에는 침대와 책상이 있고 TV는 없다.",
+"d": [
+"침실에는 TV가 있다.",
+"침실이 아주 크다.",
+"침실에 책상이 없다."
+],
+"e": "bed와 desk는 있고, TV는 없다(There isn't)고 했어요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: Is there a lamp in your room? / B: Yes, I can.",
+"d": [
+"A: Is there a lamp in your room? / B: Yes, there is.",
+"A: Is there a clock in the kitchen? / B: No, there isn't.",
+"A: Are there any books? / B: Yes, there are."
+],
+"e": "'Is there ~?'에는 'Yes, there is.' 또는 'No, there isn't.'로 답해요."
+},
+{
+"l": "H",
+"s": "방과 그 방에 어울리는 물건을 바르게 짝 지은 것은 무엇인가요?",
+"a": "kitchen - refrigerator",
+"d": [
+"bathroom - bed",
+"bedroom - bathtub",
+"living room - stove"
+],
+"e": "냉장고(refrigerator)는 부엌(kitchen)에 있어요."
+},
+{
+"l": "H",
+"s": "🔍 숨은 물건 찾기! 'There are three cats in the garden.'에서 정원에 있는 것은 무엇인가요?",
+"a": "고양이 세 마리",
+"d": [
+"고양이 한 마리",
+"강아지 세 마리",
+"의자 세 개"
+],
+"e": "three cats는 고양이 세 마리예요."
+}
+],
+"2-4": [
+{
+"l": "E",
+"s": "⏰ 'What time do you get up?'은 무엇을 묻는 말인가요?",
+"a": "몇 시에 일어나는지",
+"d": [
+"몇 시에 자는지",
+"몇 시에 학교에 가는지",
+"지금 몇 시인지"
+],
+"e": "get up은 '일어나다'라는 뜻이에요."
+},
+{
+"l": "E",
+"s": "'I go to bed at 10.'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "나는 10시에 자.",
+"d": [
+"나는 10시에 일어나.",
+"나는 10시에 학교에 가.",
+"나는 10살이야."
+],
+"e": "'go to bed'는 '자러 가다'라는 뜻이에요."
+},
+{
+"l": "E",
+"s": "'아침을 먹다'를 영어로 무엇이라고 하나요?",
+"a": "eat breakfast",
+"d": [
+"eat lunch",
+"eat dinner",
+"eat snacks"
+],
+"e": "아침 식사는 breakfast예요."
+},
+{
+"l": "E",
+"s": "'I go to school at 8:30.'에서 학교에 가는 시각은 언제인가요?",
+"a": "8시 30분",
+"d": [
+"8시",
+"3시 8분",
+"9시 30분"
+],
+"e": "8:30은 8시 30분이에요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What time do you have dinner?\nB: I have dinner (          ) 6:30.",
+"a": "at",
+"d": [
+"in",
+"on",
+"by"
+],
+"e": "시각 앞에는 'at'을 써요."
+},
+{
+"l": "M",
+"s": "🌅 하루 일과 순서! 보통 가장 먼저 하는 일은 무엇인가요?",
+"a": "get up",
+"d": [
+"go to bed",
+"have dinner",
+"do homework"
+],
+"e": "하루는 일어나는 것(get up)으로 시작해요."
+},
+{
+"l": "H",
+"s": "하루 일과를 순서대로 바르게 늘어놓은 것은 무엇인가요?",
+"a": "get up → eat breakfast → go to school → go to bed",
+"d": [
+"go to bed → get up → go to school → eat breakfast",
+"eat breakfast → get up → go to bed → go to school",
+"go to school → get up → eat breakfast → go to bed"
+],
+"e": "일어나서 아침을 먹고, 학교에 갔다가, 밤에 잠자리에 들어요."
+},
+{
+"l": "H",
+"s": "다음 글을 읽고 알맞은 것을 고르세요.\n\nI get up at 7. I eat breakfast at 7:30. I take a shower before bed at 9:30.",
+"a": "아침은 7시 30분에 먹는다.",
+"d": [
+"8시에 일어난다.",
+"아침에 샤워를 한다.",
+"9시 30분에 아침을 먹는다."
+],
+"e": "7시 30분에 아침을 먹고, 샤워는 자기 전 9시 30분에 해요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: What time do you get up? / B: I get up in my room.",
+"d": [
+"A: What time do you get up? / B: At 6:30.",
+"A: What time do you go to bed? / B: I go to bed at 10.",
+"A: When do you do your homework? / B: After dinner."
+],
+"e": "시각을 물었는데 장소로 답하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "계산 퀴즈! 'I get up at 7. I leave home 40 minutes later.' 집을 나서는 시각은 언제인가요?",
+"a": "7:40",
+"d": [
+"7:04",
+"8:40",
+"6:20"
+],
+"e": "7시에서 40분 뒤는 7시 40분이에요."
+},
+{
+"l": "H",
+"s": "🦉 'I go to bed at 11 and get up at 9.'라고 말한 친구에게 해 줄 말로 가장 알맞은 것은 무엇인가요?",
+"a": "Try to go to bed earlier.",
+"d": [
+"Try to go to bed later.",
+"Wake up at noon.",
+"Don't sleep at all."
+],
+"e": "늦게 자고 늦게 일어나는 친구에게는 더 일찍 자라고 조언하는 것이 자연스러워요."
+}
+],
+"2-5": [
+{
+"l": "E",
+"s": "🗺️ 'Where is the bank?'는 무엇을 묻는 말인가요?",
+"a": "은행이 어디에 있는지",
+"d": [
+"은행이 몇 시에 여는지",
+"은행이 얼마나 큰지",
+"은행에 무엇이 있는지"
+],
+"e": "'Where is ~?'는 장소의 위치를 묻는 말이에요."
+},
+{
+"l": "E",
+"s": "'next to'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "~ 바로 옆에",
+"d": [
+"~ 맞은편에",
+"~ 사이에",
+"~ 뒤에"
+],
+"e": "next to는 '~ 바로 옆에'라는 뜻이에요."
+},
+{
+"l": "E",
+"s": "'between'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "~ 사이에",
+"d": [
+"~ 옆에",
+"~ 위에",
+"~ 앞에"
+],
+"e": "between은 두 장소 '사이에'라는 뜻이에요."
+},
+{
+"l": "E",
+"s": "'우체국'을 영어로 무엇이라고 하나요?",
+"a": "post office",
+"d": [
+"police station",
+"hospital",
+"bakery"
+],
+"e": "우체국은 post office예요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: Where is the hospital?\nB: It's (          ) the school. Just cross the street.",
+"a": "across from",
+"d": [
+"next to",
+"between",
+"in"
+],
+"e": "길을 건너야 한다고 했으므로 맞은편(across from)에 있어요."
+},
+{
+"l": "M",
+"s": "🏪 지도 퀴즈! 'The bakery is between the bank and the bookstore.' 빵집은 어디에 있나요?",
+"a": "은행과 서점 사이",
+"d": [
+"은행 맞은편",
+"서점 뒤",
+"은행 옆, 서점 맞은편"
+],
+"e": "between A and B는 'A와 B 사이에'라는 뜻이에요."
+},
+{
+"l": "H",
+"s": "다음 설명을 읽고 공원의 위치를 고르세요.\n\n[거리 모습: 학교 - 공원 - 도서관 순서로 나란히 있음]\n\nWhere is the park?",
+"a": "It's between the school and the library.",
+"d": [
+"It's across from the library.",
+"It's next to the hospital.",
+"It's behind the school."
+],
+"e": "공원은 학교와 도서관 사이에(between) 있어요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: Where is the museum? / B: It's 3,000 won.",
+"d": [
+"A: Where is the museum? / B: It's next to the park.",
+"A: Where is the bus stop? / B: It's across from the bank.",
+"A: Is the library near here? / B: Yes, it is."
+],
+"e": "위치를 물었는데 가격으로 답하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "장소와 그곳에서 하는 일을 바르게 짝 지은 것은 무엇인가요?",
+"a": "police station - get help",
+"d": [
+"bakery - borrow books",
+"post office - buy bread",
+"library - send letters"
+],
+"e": "경찰서(police station)에서는 도움을 받을 수 있어요."
+},
+{
+"l": "H",
+"s": "📍 'The restaurant is next to the bank.'와 같은 뜻의 문장은 무엇인가요?",
+"a": "The bank is next to the restaurant.",
+"d": [
+"The bank is across from the restaurant.",
+"The restaurant is between the banks.",
+"The restaurant is far from the bank."
+],
+"e": "식당이 은행 옆에 있으면, 은행도 식당 옆에 있어요."
+},
+{
+"l": "H",
+"s": "바르게 쓴 문장은 무엇인가요?",
+"a": "The toy store is across from the park.",
+"d": [
+"The toy store is across the from park.",
+"The toy store across is from the park.",
+"The toy store is from across the park."
+],
+"e": "'~ 맞은편에'는 'across from ~'의 순서로 써요."
+}
+],
+"2-6": [
+{
+"l": "E",
+"s": "🌸 'What season do you like?'는 무엇을 묻는 말인가요?",
+"a": "좋아하는 계절",
+"d": [
+"좋아하는 과목",
+"좋아하는 색",
+"좋아하는 음식"
+],
+"e": "season은 '계절'이에요."
+},
+{
+"l": "E",
+"s": "'fall'은 어떤 계절인가요?",
+"a": "가을",
+"d": [
+"봄",
+"여름",
+"겨울"
+],
+"e": "fall(autumn)은 가을이에요."
+},
+{
+"l": "E",
+"s": "'여름'을 영어로 무엇이라고 하나요?",
+"a": "summer",
+"d": [
+"spring",
+"winter",
+"fall"
+],
+"e": "여름은 summer예요."
+},
+{
+"l": "E",
+"s": "'I like winter.'의 뜻으로 알맞은 것은 무엇인가요?",
+"a": "나는 겨울을 좋아해.",
+"d": [
+"나는 겨울이 싫어.",
+"나는 여름을 좋아해.",
+"겨울이 왔어."
+],
+"e": "winter는 겨울이에요."
+},
+{
+"l": "M",
+"s": "⛄ 계절 퀴즈! 'I can make a snowman and go skating.' 이 친구가 좋아하는 계절은 무엇인가요?",
+"a": "winter",
+"d": [
+"summer",
+"spring",
+"fall"
+],
+"e": "눈사람과 스케이트는 겨울(winter)에 할 수 있어요."
+},
+{
+"l": "M",
+"s": "대화의 빈칸에 들어갈 말로 알맞은 것은 무엇인가요?\n\nA: What season do you like?\nB: I like spring. (          ) I can see beautiful flowers.",
+"a": "Because",
+"d": [
+"But",
+"Or",
+"So that"
+],
+"e": "좋아하는 까닭을 말할 때 'Because ~.'를 써요."
+},
+{
+"l": "H",
+"s": "다음 대화를 읽고 알맞은 것을 고르세요.\n\nA: What season do you like, Jake?\nB: I like fall. I like the colorful leaves. And it's cool.",
+"a": "제이크는 단풍과 선선한 날씨 때문에 가을을 좋아한다.",
+"d": [
+"제이크는 여름을 좋아한다.",
+"제이크는 가을이 더워서 좋아한다.",
+"제이크는 눈 때문에 가을을 좋아한다."
+],
+"e": "colorful leaves(알록달록한 나뭇잎)와 cool(선선함) 때문에 fall을 좋아해요."
+},
+{
+"l": "H",
+"s": "계절과 어울리는 활동을 바르게 짝 지은 것은 무엇인가요?",
+"a": "summer - swim in the sea",
+"d": [
+"winter - see cherry blossoms",
+"spring - go skiing",
+"fall - make a snowman"
+],
+"e": "여름(summer)에는 바다에서 수영할 수 있어요."
+},
+{
+"l": "H",
+"s": "대화의 흐름이 자연스럽지 않은 것은 무엇인가요?",
+"a": "A: What season do you like? / B: I like Monday.",
+"d": [
+"A: What season do you like? / B: I like summer.",
+"A: Why do you like spring? / B: Because it's warm.",
+"A: Do you like winter? / B: No, I don't. It's too cold."
+],
+"e": "계절을 물었는데 요일로 답하면 어울리지 않아요."
+},
+{
+"l": "H",
+"s": "계절을 차례대로 바르게 늘어놓은 것은 무엇인가요?",
+"a": "spring → summer → fall → winter",
+"d": [
+"summer → spring → winter → fall",
+"winter → fall → spring → summer",
+"fall → spring → summer → winter"
+],
+"e": "봄, 여름, 가을, 겨울 순서예요."
+},
+{
+"l": "H",
+"s": "🍉 'It's hot. I eat watermelon and go to the beach.'가 설명하는 계절은 무엇인가요?",
+"a": "summer",
+"d": [
+"winter",
+"spring",
+"fall"
+],
+"e": "덥고 수박을 먹고 바닷가에 가는 계절은 여름이에요."
+}
+]
+}

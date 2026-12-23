@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -51,7 +52,17 @@ export default function PlayEntryPage() {
         단평<span className="text-coral">GO</span>
       </Link>
 
-      <div className="card w-full max-w-md p-6 sm:p-8">
+      <div className="card w-full max-w-md overflow-hidden">
+        <Image
+          src="/images/scenes/student-tablet.jpg"
+          alt="교실에서 태블릿으로 문제를 풀며 웃고 있는 학생"
+          width={509}
+          height={900}
+          priority
+          sizes="448px"
+          className="h-36 w-full border-b-2 border-ink object-cover object-[50%_45%] sm:h-44"
+        />
+        <div className="p-6 sm:p-8">
         <h1 className="font-display text-2xl font-bold">테스트 응시하기</h1>
         <p className="mt-1 text-sm text-ink/60">
           6자리 코드 또는 공유 링크의 코드를 입력하세요.
@@ -103,7 +114,15 @@ export default function PlayEntryPage() {
             {loading ? "확인 중…" : "시작하기 →"}
           </button>
         </div>
+        </div>
       </div>
+
+      <p className="mt-6 text-center text-sm text-ink/60">
+        선생님 코드가 없나요?{" "}
+        <Link href="/practice" className="font-bold text-brand underline underline-offset-4">
+          공개 문제 바로 풀기 →
+        </Link>
+      </p>
     </main>
   );
 }

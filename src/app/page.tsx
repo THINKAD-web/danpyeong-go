@@ -1,6 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
+import SiteFooter from "@/components/SiteFooter";
 import { GeneratePreview, ReportPreview, SharePreview } from "@/components/ProductPreviews";
 import { getPublicStats, type PublicStats } from "@/lib/public-stats";
+import { practiceTotal } from "@/lib/practice-bank";
 
 // 사회적 증거 숫자는 DB 집계 — 1시간 단위로만 다시 계산
 export const revalidate = 3600;
@@ -37,6 +40,11 @@ const FEATURES = [
     icon: "✏️",
     title: "생성 후 직접 편집 가능",
     desc: "AI 초안을 그대로 쓰거나, 문항 삭제·수정 후 저장. 교사가 최종 검수합니다.",
+  },
+  {
+    icon: "📚",
+    title: "선생님 없이도 바로 연습",
+    desc: "학생·학부모는 가입이나 코드 없이 공개 문제를 단원별로 풀고, 바로 채점과 해설을 확인할 수 있어요.",
   },
   {
     icon: "📱",
@@ -92,6 +100,7 @@ const STEP_PREVIEWS = [GeneratePreview, SharePreview, ReportPreview];
 
 export default async function Home() {
   const stats = await getPublicStats();
+  const practiceCount = practiceTotal(); // 정적 데이터 — DB 조회 아님
   return (
     <div className="min-h-screen">
 
@@ -101,6 +110,18 @@ export default async function Home() {
           단평<span className="text-coral">GO</span>
         </div>
         <div className="flex items-center gap-3">
+          <Link
+            href="/practice"
+            className="hidden text-sm font-bold text-ink/60 hover:text-ink transition sm:inline"
+          >
+            공개 문제 풀기
+          </Link>
+          <Link
+            href="/pricing"
+            className="hidden text-sm font-bold text-ink/60 hover:text-ink transition sm:inline"
+          >
+            멤버십
+          </Link>
           <Link
             href="/play"
             className="text-sm font-bold text-ink/60 hover:text-ink transition"
@@ -160,14 +181,44 @@ export default async function Home() {
           가입 전 샘플 문항 미리보기 가능 · 학생은 코드+이름(또는 출석번호)만으로 응시
         </p>
 
+        {/* 선생님 코드 없이 학생·학부모가 바로 들어오는 입구 — /practice (정적 문제, DB 미사용) */}
+        <Link
+          href="/practice"
+          className="card mx-auto mt-8 flex max-w-xl flex-col items-center gap-1 border-2 border-mint bg-mint/20 px-6 py-4 text-center transition hover:-translate-y-1 sm:flex-row sm:justify-between sm:text-left"
+        >
+          <span>
+            <span className="block text-lg font-bold">📚 선생님 없이 바로 풀어보기</span>
+            <span className="block text-sm text-ink/60">
+              3~6학년 수학·국어·영어 {practiceCount.toLocaleString()}문항 · 가입·코드 없이 즉시 채점과 해설
+            </span>
+          </span>
+          <span className="shrink-0 font-bold text-brand">문제 고르기 →</span>
+        </Link>
+
         <div className="mt-8 flex justify-center">
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-mint/30 px-4 py-1.5 text-sm font-bold">
             🎉 오픈 베타 — 무료 사용 중
           </span>
         </div>
         <p className="mx-auto mt-2 max-w-md text-xs text-ink/40">
-          기본 기능은 정식 전환 후에도 계속 무료입니다.
+          기본 기능은 정식 전환 후에도 계속 무료입니다.{" "}
+          <Link href="/pricing" className="font-bold underline underline-offset-2 hover:text-brand">
+            멤버십 안내
+          </Link>
         </p>
+
+        {/* 히어로 장면 — 젠스파크 생성 이미지(2026-12-22) */}
+        <figure className="card mx-auto mt-12 max-w-4xl overflow-hidden">
+          <Image
+            src="/images/scenes/classroom-tablet.jpg"
+            alt="교실에서 학생들이 태블릿으로 단원평가를 풀고 있는 모습"
+            width={1200}
+            height={678}
+            priority
+            sizes="(max-width: 1024px) 100vw, 896px"
+            className="h-auto w-full"
+          />
+        </figure>
       </section>
 
       {/* ── 현장 실태: A4 단원평가의 비용 (확장기획서 2.3절) ── */}
@@ -185,6 +236,16 @@ export default async function Home() {
             </div>
           ))}
         </div>
+        <figure className="card mx-auto mt-8 max-w-3xl overflow-hidden">
+          <Image
+            src="/images/scenes/paper-vs-tablet.jpg"
+            alt="흩어진 종이 시험지와 정돈된 책상 위 태블릿을 나란히 비교한 장면"
+            width={1200}
+            height={678}
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="h-auto w-full"
+          />
+        </figure>
         <p className="mt-8 text-center text-lg font-bold">
           단평GO에는 출력·회수·채점이 없어요.{" "}
           <span className="scribble-underline">선생님은 검수만 하세요.</span>
@@ -245,6 +306,40 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* ── 집에서 복습 (공개 문제) ── */}
+      <section className="bg-mint/10 py-16">
+        <div className="mx-auto grid max-w-5xl items-center gap-8 px-6 md:grid-cols-2">
+          <figure className="card overflow-hidden">
+            <Image
+              src="/images/scenes/home-review.jpg"
+              alt="집에서 보호자와 아이가 태블릿으로 문제를 함께 풀어 보는 모습"
+              width={1200}
+              height={678}
+              sizes="(max-width: 768px) 100vw, 480px"
+              className="h-auto w-full"
+            />
+          </figure>
+          <div>
+            <h2 className="font-display text-3xl font-bold sm:text-4xl">집에서도 단원별로 복습해요</h2>
+            <p className="mt-4 leading-relaxed text-ink/70">
+              선생님 코드가 없어도 괜찮아요. 수학·국어·영어 {practiceCount.toLocaleString()}문항을 단원과 난이도별로
+              골라 풀고, 답을 고르는 즉시 정답과 해설을 확인할 수 있어요. 틀린 문제만 모아 다시 풀 수도 있어요.
+            </p>
+            <ul className="mt-4 space-y-1 text-sm font-bold text-ink/70">
+              <li>✅ 가입·로그인 없이 바로 시작</li>
+              <li>✅ 쉬움·보통·어려움 난이도 선택</li>
+              <li>✅ 푼 기록은 이 기기에만 저장</li>
+            </ul>
+            <Link
+              href="/practice"
+              className="card mt-6 inline-block bg-brand px-6 py-3 font-bold text-white transition hover:-translate-y-1"
+            >
+              📚 공개 문제 풀러 가기
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── 사회적 증거 ── */}
       <SocialProof stats={stats} />
 
@@ -270,20 +365,16 @@ export default async function Home() {
             ✏️ 학생 응시하기
           </Link>
         </div>
-      </section>
-
-      {/* ── 푸터 ── */}
-      <footer className="border-t border-ink/10 py-8 text-center text-sm text-ink/40">
-        <p className="font-display text-base font-bold text-brandink">
-          단평<span className="text-coral">GO</span>
-        </p>
-        <p className="mt-1">초등 교사를 위한 AI 단원평가 도구</p>
-        <p className="mt-3">
-          <Link href="/privacy" className="font-bold text-ink/60 hover:text-brand">
-            개인정보처리방침
+        <p className="mt-6 text-sm text-white/80">
+          코드가 없다면{" "}
+          <Link href="/practice" className="font-bold text-white underline underline-offset-4">
+            공개 문제 바로 풀어보기 →
           </Link>
         </p>
-      </footer>
+      </section>
+
+      {/* ── 푸터 (운영사 정보) ── */}
+      <SiteFooter />
     </div>
   );
 }
