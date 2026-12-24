@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import SiteFooter, { COMPANY } from "@/components/SiteFooter";
 import { List, OrderedList, Section, Table } from "@/components/LegalDoc";
@@ -6,6 +7,7 @@ import { List, OrderedList, Section, Table } from "@/components/LegalDoc";
 export const metadata: Metadata = {
   title: "이용약관 — 단평GO",
   description: "단평GO 서비스 이용 조건, 회원과 회사의 권리·의무, 유료 멤버십과 책임에 관한 약관입니다.",
+  ...pageMeta("/terms"),
 };
 
 export default function TermsPage() {

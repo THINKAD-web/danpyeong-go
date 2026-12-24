@@ -16,7 +16,6 @@ const isPublicApi = createRouteMatcher([
   "/api/cron/anonymize-attempts",
 ]);
 
-// 그 밖의 페이지(/, /privacy, /terms, /sign-in, /sign-up, /demo, /play, /practice …)와 없는 주소는 공개 — 없는 주소는 not-found 화면이 뜬다
 export default clerkMiddleware(async (auth, req) => {
   if (isProtectedArea(req) && !isPublicApi(req)) {
     // 미인증 시 Clerk 로그인 페이지로 리다이렉트
@@ -24,10 +23,9 @@ export default clerkMiddleware(async (auth, req) => {
   }
 }, { signInUrl: "/sign-in", signUpUrl: "/sign-up" });
 
+// 로그인 정보가 필요한 경로에서만 실행한다. 공개 페이지(/, /practice, /demo …)와 robots.txt·sitemap.xml 에서
+// 실행하면 Clerk 개발 환경이 쿠키 없는 방문자를 로그인 서버로 한 번 돌려보내, 검색 로봇과 공유 미리보기가 내용을 읽지 못한다.
+// 없는 주소도 여기를 거치지 않고 not-found 화면이 뜬다.
 export const config = {
-  matcher: [
-    // Next.js 내부 파일과 정적 파일 제외
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
-    "/(api|trpc)(.*)",
-  ],
+  matcher: ["/teacher/:path*", "/admin/:path*", "/sign-in/:path*", "/sign-up/:path*", "/api/:path*"],
 };

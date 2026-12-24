@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: "개인정보처리방침 — 단평GO",
   description:
     "단평GO의 개인정보 수집·이용·보관·파기 및 정보주체의 권리에 관한 처리방침입니다.",
+  ...pageMeta("/privacy"),
 };
 
 export default function PrivacyPolicyPage() {
