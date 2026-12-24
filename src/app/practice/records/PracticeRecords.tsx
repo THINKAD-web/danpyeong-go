@@ -114,15 +114,6 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
   return (
     <>
     <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 md:min-h-screen md:pb-0 md:pt-10">
-      <nav className="mb-8 hidden md:flex items-center justify-between">
-        <Link href="/" className="font-display text-2xl font-bold text-brandink">
-          단평<span className="text-coral">GO</span>
-        </Link>
-        <Link href="/practice" className="text-sm font-bold text-brand hover:underline">
-          ← 공개 문제
-        </Link>
-      </nav>
-
       <header className="mb-6">
         <h1 className="font-display hidden text-3xl font-bold sm:text-4xl md:block">📒 내 공부 기록</h1>
         <p className="mt-2 text-sm text-ink/60">

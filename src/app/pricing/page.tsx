@@ -30,15 +30,6 @@ export default function PricingPage() {
   return (
     <div className="min-h-screen">
       <main className="mx-auto max-w-5xl px-4 py-6 md:px-6 md:py-12">
-        <nav className="mb-10 hidden md:flex items-center justify-between">
-          <Link href="/" className="font-display text-2xl font-bold text-brandink">
-            단평<span className="text-coral">GO</span>
-          </Link>
-          <Link href="/" className="text-sm font-bold text-brand">
-            ← 홈으로
-          </Link>
-        </nav>
-
         <header className="text-center">
           <h1 className="font-display text-4xl font-bold sm:text-5xl">멤버십 안내</h1>
           <p className="mx-auto mt-3 max-w-xl text-ink/60">
