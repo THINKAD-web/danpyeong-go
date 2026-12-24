@@ -21,11 +21,11 @@
 
 Clerk 인증 도메인을 먼저 준비한다. Clerk 설정 전에 새 도메인으로 접속이 열리면 교사 로그인이 깨진다.
 
-1. 도메인 구매 (예: `danpyeong.kr`)
+1. 도메인 구매 (완료: `danpyeonggo.kr`)
 2. **Clerk 먼저**: Clerk Dashboard → Production 인스턴스 → Domains 에서 새 도메인 설정 → 안내된 CNAME 레코드(`clerk.`, `accounts.`, 메일 DKIM 등)를 DNS 에 등록 → Clerk 화면에서 모든 레코드 **Verified** 확인 (SSL 발급까지 대기)
 3. Clerk 키가 바뀌었다면 `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`·`CLERK_SECRET_KEY` 를 Vercel 환경변수에 반영. Clerk 웹훅(`/api/webhooks/clerk`) 엔드포인트 URL 도 새 도메인으로 변경 (`CLERK_WEBHOOK_SECRET` 이 바뀌면 함께 갱신)
 4. Vercel → Domains 에 새 도메인 추가 → apex/`www` DNS 레코드 등록 → 전파 확인
-5. Vercel Production 환경변수 `NEXT_PUBLIC_SITE_URL=https://danpyeong.kr` 등록 후 재배포
+5. Vercel Production 환경변수 `NEXT_PUBLIC_SITE_URL=https://danpyeonggo.kr` 등록 후 재배포
 6. 새 도메인에서 교사 로그인·가입·로그아웃, 학생 응시(`/play`), 데모(`/demo`) 확인
 7. **마지막에** 기존 `danpyeong-go.vercel.app` → 새 도메인 308 리디렉트 설정 (Vercel Domains). 이미 공유된 링크·설치된 PWA 가 새 도메인으로 넘어간다
 
