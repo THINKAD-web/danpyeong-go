@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
+import { clearDraft, purgeOldDrafts, readDraft, writeDraft } from "@/lib/exam-draft";
 import PracticeView, { type PracticeQuestion } from "./PracticeView";
 
 type Choice = { id: string; order: number; text: string };
@@ -55,12 +56,14 @@ export default function TestPlayerPage() {
   const [shareMsg, setShareMsg] = useState<string | null>(null);
 
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
+  const endsAtRef = useRef<number | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // 단답형 입력칸 ref — 포커스 시 스크롤 보정용
   const shortAnswerRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
+    purgeOldDrafts();
     fetch(`/api/play/${attemptId}`)
       .then(async (r) => {
         const d = await r.json();
@@ -70,20 +73,39 @@ export default function TestPlayerPage() {
       .then(({ attempt, result }: { attempt: AttemptData; result?: Submitted }) => {
         // 이미 제출한 응시 → 이 주소가 결과 링크. 저장된 결과를 다시 보여준다
         if (result) {
+          clearDraft(attemptId);
           setData(attempt);
           setSubmitted(result);
           return;
         }
-        if (attempt.test.shuffle) {
+        // 새로고침해도 고른 답·문항 순서·남은 시간을 그대로 이어 간다
+        const draft = readDraft(attemptId, attempt.test.questions.map((q) => q.id));
+        if (draft) {
+          const byId = new Map(attempt.test.questions.map((q) => [q.id, q]));
+          attempt.test.questions = draft.order.map((id) => byId.get(id)!);
+          setAnswers(draft.answers);
+          setCurrent(draft.current);
+        } else if (attempt.test.shuffle) {
           attempt.test.questions = [...attempt.test.questions].sort(() => Math.random() - 0.5);
         }
         setData(attempt);
         if (attempt.test.timeLimitMin) {
-          setSecondsLeft(attempt.test.timeLimitMin * 60);
+          endsAtRef.current = draft?.endsAt ?? Date.now() + attempt.test.timeLimitMin * 60_000;
+          setSecondsLeft(Math.max(0, Math.ceil((endsAtRef.current - Date.now()) / 1000)));
         }
       })
       .catch((e: Error) => setLoadError(e.message));
   }, [attemptId]);
+
+  useEffect(() => {
+    if (!data || submitted) return;
+    writeDraft(attemptId, {
+      answers,
+      current,
+      order: data.test.questions.map((q) => q.id),
+      endsAt: endsAtRef.current,
+    });
+  }, [attemptId, data, submitted, answers, current]);
 
   const hasStartedTimer = useRef(false);
   useEffect(() => {
@@ -124,6 +146,7 @@ export default function TestPlayerPage() {
       });
       const d = await res.json();
       if (!res.ok) throw new Error(d.error ?? "제출 오류");
+      clearDraft(attemptId);
       setSubmitted(d);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e: unknown) {
