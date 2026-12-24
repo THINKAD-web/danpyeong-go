@@ -35,7 +35,8 @@ export async function POST(req: NextRequest) {
       update: {},
       create: {
         clerkId: teacher.id,
-        email: teacher.email,
+        // 간편 로그인은 이메일이 없을 수 있다 — 빈 문자열은 unique 제약에 걸리므로 null
+        email: teacher.email || null,
         name: teacher.name,
         role: "TEACHER",
       },

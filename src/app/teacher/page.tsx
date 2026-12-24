@@ -106,8 +106,8 @@ export default async function TeacherDashboard() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-5 sm:px-6 md:py-12">
-      <nav className="mb-6 flex md:mb-10 items-center justify-between">
-        <Link href="/" className="font-display text-2xl font-bold text-brandink">
+      <nav className="mb-6 flex items-center justify-between md:justify-end">
+        <Link href="/" className="font-display text-2xl font-bold text-brandink md:hidden">
           단평<span className="text-coral">GO</span>
         </Link>
         <div className="flex items-center gap-3">

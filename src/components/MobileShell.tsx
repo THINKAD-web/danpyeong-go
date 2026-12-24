@@ -1,19 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useRoutePath } from "@/lib/use-route-path";
 import { AppIcon, type AppIconName } from "./AppIcons";
 
 /**
- * 폰 폭(md 미만)에서만 보이는 앱 틀 — 상단 앱 바와 하단 탭.
- * 데스크톱·태블릿에서는 아무것도 그리지 않고, 각 페이지의 기존 상단 내비게이션을 그대로 쓴다.
+ * 폰 폭(md 미만)에서만 보이는 앱 틀 — 상단 앱 바와 아래에 떠 있는 퀵메뉴(싱커드 플랫폼과 같은 알약 모양).
+ * 데스크톱·태블릿의 퀵메뉴는 QuickSidebar 가 맡는다.
  * 문제 풀이(/practice/과목/…)·응시 중(/play/…) 화면은 집중을 위해 탭을 숨긴다.
  */
-const TABS: { href: string; label: string; icon: AppIconName }[] = [
+const TABS: { href: string; label: string; icon: AppIconName; emphasized?: boolean }[] = [
   { href: "/", label: "홈", icon: "home" },
   { href: "/practice", label: "문제 풀기", icon: "book" },
-  { href: "/play", label: "코드 응시", icon: "pencil" },
+  { href: "/play", label: "코드 응시", icon: "pencil", emphasized: true },
   { href: "/practice/records", label: "내 기록", icon: "chart" },
   { href: "/teacher", label: "선생님", icon: "person" },
 ];
@@ -31,8 +31,13 @@ const BARS: Record<string, { title: string; back?: string }> = {
   "/refund": { title: "결제·환불 정책", back: "/pricing" },
 };
 
+/** 퀵메뉴(폰 하단·PC 왼쪽)를 보여 줄 화면 — 응시·문제 풀이·평가 편집처럼 집중할 화면은 뺀다 */
+export function hasQuickMenu(pathname: string): boolean {
+  return pathname in BARS || pathname === "/teacher" || pathname === "/teacher/help";
+}
+
 export function MobileAppBar() {
-  const pathname = usePathname();
+  const pathname = useRoutePath();
   const bar = BARS[pathname];
   if (!bar) return null;
   return (
@@ -61,7 +66,7 @@ export function MobileAppBar() {
 }
 
 export function MobileTabBar() {
-  const pathname = usePathname();
+  const pathname = useRoutePath();
   const [typing, setTyping] = useState(false);
 
   // 키보드가 올라오면 탭이 입력칸을 가리므로 잠시 숨긴다
@@ -77,32 +82,39 @@ export function MobileTabBar() {
     };
   }, []);
 
-  if (!(pathname in BARS) && pathname !== "/teacher" && pathname !== "/teacher/help") return null;
+  if (!hasQuickMenu(pathname)) return null;
   const active = pathname.startsWith("/teacher") ? "/teacher" : pathname;
 
   return (
     <>
-      {/* 고정 탭에 본문 끝이 가리지 않도록 같은 높이의 여백 */}
-      <div aria-hidden className="h-[calc(4rem+env(safe-area-inset-bottom))] md:hidden" />
+      {/* 떠 있는 메뉴에 본문 끝이 가리지 않도록 둔 여백 */}
+      <div aria-hidden className="h-[calc(5rem+env(safe-area-inset-bottom))] md:hidden" />
+      {/* 바깥은 터치가 통과하고 안쪽 알약만 눌린다 */}
       <nav
         aria-label="주요 메뉴"
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white safe-bottom md:hidden ${typing ? "hidden" : ""}`}
+        className={`safe-bottom pointer-events-none fixed inset-x-0 bottom-0 z-40 md:hidden ${typing ? "hidden" : ""}`}
       >
-        <ul className="mx-auto grid h-16 max-w-md grid-cols-5">
+        <ul className="quick-pill pointer-events-auto mx-auto mb-2 flex h-[3.75rem] w-[calc(100%-1.5rem)] max-w-md items-center rounded-full border border-white/70 px-1.5">
           {TABS.map((t) => {
             const on = active === t.href;
             return (
-              <li key={t.href}>
+              <li key={t.href} className="flex h-full min-w-0 flex-1 items-center">
                 <Link
                   href={t.href}
                   aria-current={on ? "page" : undefined}
-                  className={`app-press flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${
-                    on ? "text-brand" : "text-ink/60"
+                  className={`app-press mx-0.5 flex h-[3.25rem] w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] leading-tight ${
+                    on ? "bg-brand/10 font-bold text-brand" : "font-medium text-ink/75"
                   }`}
                 >
-                  <span className={`flex h-8 w-14 items-center justify-center rounded-full ${on ? "bg-brand/10" : ""}`}>
-                    <AppIcon name={t.icon} />
-                  </span>
+                  {t.emphasized ? (
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-white shadow-[0_3px_10px_rgba(61,90,241,0.35)]">
+                      <AppIcon name={t.icon} className="h-[18px] w-[18px]" />
+                    </span>
+                  ) : (
+                    <span className="flex h-7 items-center">
+                      <AppIcon name={t.icon} className="h-[22px] w-[22px]" />
+                    </span>
+                  )}
                   {t.label}
                 </Link>
               </li>

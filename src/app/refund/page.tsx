@@ -16,15 +16,6 @@ export default function RefundPolicyPage() {
   return (
     <div className="min-h-screen">
       <main className="mx-auto max-w-3xl px-4 py-6 md:px-6 md:py-16">
-        <nav className="mb-10 hidden md:flex items-center justify-between">
-          <Link href="/" className="font-display text-2xl font-bold text-brandink">
-            단평<span className="text-coral">GO</span>
-          </Link>
-          <Link href="/pricing" className="text-sm font-bold text-brand">
-            ← 멤버십 안내
-          </Link>
-        </nav>
-
         <header className="card p-6">
           <h1 className="font-display text-4xl font-bold">결제·환불 정책</h1>
           <p className="mt-3 inline-block rounded-full border-2 border-ink bg-sun/30 px-3 py-1 text-sm font-bold">

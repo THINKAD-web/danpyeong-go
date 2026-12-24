@@ -122,37 +122,14 @@ export default async function Home() {
       />
 
       <div className="hidden md:block">
-      {/* ── 네비게이션 ── */}
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-        <div className="font-display text-2xl font-bold text-brandink">
-          단평<span className="text-coral">GO</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link
-            href="/practice"
-            className="hidden text-sm font-bold text-ink/60 hover:text-ink transition sm:inline"
-          >
-            공개 문제 풀기
-          </Link>
-          <Link
-            href="/pricing"
-            className="hidden text-sm font-bold text-ink/60 hover:text-ink transition sm:inline"
-          >
-            멤버십
-          </Link>
-          <Link
-            href="/play"
-            className="text-sm font-bold text-ink/60 hover:text-ink transition"
-          >
-            학생 응시
-          </Link>
-          <Link
-            href="/teacher"
-            className="card bg-brand px-4 py-2 text-sm font-bold text-white transition hover:-translate-y-0.5"
-          >
-            교사 로그인
-          </Link>
-        </div>
+      {/* ── 로그인 — 나머지 메뉴는 왼쪽 퀵메뉴에 있다 ── */}
+      <header className="mx-auto flex max-w-5xl items-center justify-end gap-3 px-6 py-5">
+        <Link href="/sign-up" className="px-2 py-2 text-sm font-bold text-ink/60 transition hover:text-ink">
+          회원가입
+        </Link>
+        <Link href="/teacher" className="rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-95">
+          교사 로그인
+        </Link>
       </header>
 
       {/* ── 히어로 ── */}

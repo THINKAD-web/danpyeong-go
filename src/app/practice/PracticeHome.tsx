@@ -52,15 +52,6 @@ export default function PracticeHome({
   return (
     <>
     <main className="mx-auto max-w-3xl px-4 pb-5 sm:px-6 md:min-h-screen md:pb-0 md:pt-10">
-      <nav className="mb-8 hidden md:flex items-center justify-between">
-        <Link href="/" className="font-display text-2xl font-bold text-brandink">
-          단평<span className="text-coral">GO</span>
-        </Link>
-        <Link href="/play" className="text-sm font-bold text-brand hover:underline">
-          선생님 코드로 응시 →
-        </Link>
-      </nav>
-
       <header className="mb-6 hidden md:block">
         <p className="text-sm font-bold text-brand">가입·코드 없이 바로</p>
         <h1 className="font-display mt-1 text-3xl font-bold sm:text-4xl">공개 문제 풀어보기</h1>
