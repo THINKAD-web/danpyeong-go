@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/lib/page-meta";
 import { CURRICULUM } from "@/lib/curriculum";
 import { allPracticeParams, getUnitItems, subjectFromSlug } from "@/lib/practice-bank";
 import PracticePlayer from "./PracticePlayer";
@@ -23,11 +24,13 @@ function resolve(p: Params) {
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const r = resolve(await params);
+  const p = await params;
+  const r = resolve(p);
   if (!r) return {};
   return {
     title: `${r.subject} ${r.grade}학년 ${r.unit.term}학기 ${r.unit.order}. ${r.unit.name} — 공개 문제 | 단평GO`,
     description: `${r.subject} ${r.grade}학년 「${r.unit.name}」 단원 문제를 풀고 바로 채점·해설을 확인해요.`,
+    ...pageMeta(`/practice/${p.subject}/${p.grade}/${p.unit}`),
   };
 }
 

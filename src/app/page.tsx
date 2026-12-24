@@ -1,14 +1,18 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import { GeneratePreview, ReportPreview, SharePreview } from "@/components/ProductPreviews";
 import MobileHome from "@/components/MobileHome";
+import { pageMeta } from "@/lib/page-meta";
 import { getPublicStats, type PublicStats } from "@/lib/public-stats";
 import { SUBJECT_NAMES } from "@/lib/curriculum";
 import { getPracticeIndex, practiceTotal, SUBJECT_SLUG } from "@/lib/practice-bank";
 
 // 사회적 증거 숫자는 DB 집계 — 1시간 단위로만 다시 계산
 export const revalidate = 3600;
+
+export const metadata: Metadata = pageMeta("/");
 
 // ── 베타 교사 후기 ──────────────────────────────────────────
 // ⚠️ 실제 교사에게 받은, 게재 동의를 받은 후기만 넣는다 (지어낸 후기 금지).

@@ -14,7 +14,7 @@ Key 는 화면 색상과 연결되므로 반드시 `kakao`, `naver` 로 적는�
 | Discovery URL | `https://kauth.kakao.com/.well-known/openid-configuration` | (비움 — 직접 입력) |
 | Authorization URL | 자동 | `https://nid.naver.com/oauth2.0/authorize` |
 | Token URL | 자동 | `https://nid.naver.com/oauth2.0/token` |
-| User info URL | 자동 | `https://<서비스 주소>/api/auth/naver/userinfo` |
+| User info URL | 자동 | `https://danpyeonggo.kr/api/auth/naver/userinfo` |
 | Client ID / Secret | REST API 키 / Client Secret | Client ID / Client Secret |
 
 - 카카오: 카카오 로그인과 OpenID Connect 를 켜고, 닉네임·이메일 동의항목을 설정한다.

@@ -27,6 +27,8 @@ export const metadata: Metadata = {
   title: "단평GO — 초등 단원평가, AI로 5분 컷!",
   description:
     "초등 교사가 2022 개정 교육과정에 맞춰 수학·국어·영어 단원평가를 AI로 빠르게 만들고 배포·채점·분석하는 경량 SaaS",
+  // 네이버 서치어드바이저 소유확인 (public/naver….html 과 이중)
+  verification: { other: { "naver-site-verification": "1e4677d40fa6526ca38a34ff43eb5f660ae89632" } },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

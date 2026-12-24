@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import SiteFooter, { COMPANY } from "@/components/SiteFooter";
 import { List, OrderedList, Section, Table } from "@/components/LegalDoc";
@@ -6,6 +7,7 @@ import { List, OrderedList, Section, Table } from "@/components/LegalDoc";
 export const metadata: Metadata = {
   title: "결제·환불 정책 — 단평GO",
   description: "단평GO 유료 멤버십의 결제, 해지, 청약철회와 환불 기준, 신청 방법을 안내합니다.",
+  ...pageMeta("/refund"),
 };
 
 const PRO_MONTH = 4900;

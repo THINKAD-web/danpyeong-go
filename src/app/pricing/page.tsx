@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import SiteFooter, { COMPANY } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "멤버십 안내 — 단평GO",
   description: "단평GO 무료 플랜과 Pro 월·연 멤버십, 학교 라이선스의 기능과 가격, 결제·해지 방법을 안내합니다.",
+  ...pageMeta("/pricing"),
 };
 
 // 가격 기준: docs/PHASE2-5_지시서.md 2-A-1 (Free 0원 / Pro 월 4,900원·연 39,000원 / 학교 별도 협의)
