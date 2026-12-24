@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { readPracticeHistory, type PracticeHistoryEntry } from "@/app/practice/practice-records";
 import { AppIcon } from "./AppIcons";
+import { Emoji3D } from "./Emoji3D";
 import { InstallBanner } from "./InstallBanner";
 
 const SUBJECTS = [
@@ -102,6 +103,19 @@ export default function MobileHome({
           ))}
         </div>
       </section>
+
+      <Link
+        href="/escape"
+        className="app-press flex items-center gap-4 rounded-2xl bg-gradient-to-br from-indigo-900 to-slate-900 p-5 text-white shadow-[0_6px_20px_rgba(26,26,46,0.25)]"
+      >
+        <Emoji3D e="🗝️" className="h-20 w-20 drop-shadow-lg" />
+        <span className="min-w-0 flex-1">
+          <span className="inline-block rounded-full bg-sun px-2.5 py-0.5 text-xs font-bold text-ink">NEW</span>
+          <span className="mt-1 block text-lg font-bold">학년별 방탈출 게임</span>
+          <span className="block text-sm text-white/85">문제를 풀어 단서를 모아 봐요</span>
+        </span>
+        <AppIcon name="next" className="h-5 w-5" />
+      </Link>
 
       <section>
         <h2 className="text-lg font-bold">선생님은 이렇게 써요</h2>

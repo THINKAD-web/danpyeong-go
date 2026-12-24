@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import { GeneratePreview, ReportPreview, SharePreview } from "@/components/ProductPreviews";
+import { Emoji3D } from "@/components/Emoji3D";
 import MobileHome from "@/components/MobileHome";
 import { pageMeta } from "@/lib/page-meta";
 import { getPublicStats, type PublicStats } from "@/lib/public-stats";
@@ -192,6 +193,16 @@ export default async function Home() {
             </span>
           </span>
           <span className="shrink-0 font-bold text-brand">문제 고르기 →</span>
+        </Link>
+        <Link
+          href="/escape"
+          className="card mx-auto mt-4 flex max-w-xl flex-col items-center gap-1 bg-indigo-900 px-6 py-4 text-center text-white transition hover:-translate-y-1 sm:flex-row sm:justify-between sm:text-left"
+        >
+          <span>
+            <span className="block text-lg font-bold"><Emoji3D e="🗝️" className="mr-1 h-9 w-9" /> 학년별 방탈출 게임 <span className="ml-1 rounded-full bg-sun px-2 py-0.5 text-xs text-ink">NEW</span></span>
+            <span className="block text-sm text-white/85">문제를 풀어 단서를 모으고 마지막 문을 열어요</span>
+          </span>
+          <span className="shrink-0 font-bold text-sun">탈출하러 가기 →</span>
         </Link>
 
         <div className="mt-8 flex justify-center">

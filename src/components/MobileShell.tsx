@@ -23,6 +23,7 @@ const BARS: Record<string, { title: string; back?: string }> = {
   "/": { title: "" },
   "/practice": { title: "문제 풀기" },
   "/practice/records": { title: "내 기록" },
+  "/escape": { title: "방탈출", back: "/" },
   "/play": { title: "코드로 응시" },
   "/demo": { title: "샘플 문항", back: "/" },
   "/pricing": { title: "멤버십", back: "/" },
