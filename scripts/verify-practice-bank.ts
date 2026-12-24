@@ -7,11 +7,13 @@
  *  - 보기: 4개 모두 서로 다름(대소문자·띄어쓰기·끝 문장부호 무시), 정답이 오답에 없음, 번호(①, 1.) 붙이지 않음
  *  - 금지 표현: 지시문의 밑줄 친 / 굵게 / 그림을 보고 / 잘 듣고, 보기의 정답 없음 / 모두 정답 / 알 수 없다 …
  *  - 자주 틀리는 맞춤법 (맞춤법 문항 자체는 제외)
+ *  - 숫자 뒤 조사 (3로 → 3으로, 4/5이 → 4/5가)
  *  - 중복: 은행 전체(기존 데모 샘플 포함)에서 지시문+정답이 같은 문항
  *  - 수학 재검산: "A ○ B = □" 식과 나눗셈 몫·나머지를 직접 계산해 정답과 비교, 해설에 정답 수 포함
  *  - 수학 범위: 3~4학년에 없는 개념(넓이·비율·평균·약분·통분 등), 3학년 분모 10 초과, 나누어떨어지지 않는 몫 문항
  *  - 균형: 단원마다 쉬움·보통·어려움이 모두 있고 최소 문항 수 이상
  */
+import { fixNumberJosa } from "./number-josa";
 import { assembleMCQ, validateQuestion } from "../src/lib/ai-shared";
 import { CURRICULUM, SUBJECT_NAMES, type SubjectName } from "../src/lib/curriculum";
 import { normalizeAnswer } from "../src/lib/grading";
@@ -121,6 +123,9 @@ for (const subject of SUBJECT_NAMES) {
           const typoText = typoTarget.replace(/\(\s+\)/g, "()");
           for (const [re, fix] of TYPOS) {
             if (re.test(typoText)) errors.push(`${where}: 맞춤법 의심 ${re} → ${fix}`);
+          }
+          for (const text of [q.s, q.a, ...q.d, q.e]) {
+            if (fixNumberJosa(text) !== text) errors.push(`${where}: 숫자 뒤 조사가 맞지 않음 → "${fixNumberJosa(text).slice(0, 60)}"`);
           }
           if ((q.s.match(/\(/g) ?? []).length !== (q.s.match(/\)/g) ?? []).length) errors.push(`${where}: 괄호 짝이 맞지 않음`);
           // "대화의 흐름이 자연스럽지 않은 것은?"처럼 공통 지시문이 있으므로 지시문+정답을 함께 비교

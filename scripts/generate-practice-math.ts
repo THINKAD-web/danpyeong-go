@@ -11,6 +11,7 @@
 import { writeFileSync } from "fs";
 import { join } from "path";
 import { CURRICULUM } from "../src/lib/curriculum";
+import { fixNumberJosa } from "./number-josa";
 
 type Level = "E" | "M" | "H";
 type Item = { s: string; a: string; d: string[]; e: string; l: Level };
@@ -1009,6 +1010,12 @@ const g4t2u4Fixed: Item[] = [
   { l: "H", s: "다음 중 사다리꼴, 평행사변형, 마름모, 직사각형이라고 모두 부를 수 있는 사각형은 무엇인가요?", a: "정사각형", d: ["사다리꼴", "평행사변형", "마름모"], e: "정사각형은 평행한 변이 있고(사다리꼴), 마주 보는 두 쌍의 변이 평행하며(평행사변형), 네 변이 같고(마름모), 네 각이 직각(직사각형)이에요." },
   { l: "H", s: "다음 중 항상 옳은 설명은 무엇인가요?", a: "마름모는 평행사변형이다.", d: ["평행사변형은 마름모이다.", "사다리꼴은 평행사변형이다.", "직사각형은 마름모이다."], e: "마름모는 마주 보는 두 쌍의 변이 평행하므로 항상 평행사변형이에요. 나머지는 성립하지 않는 경우가 있어요." },
 ];
+// 난이도별 목표 수와 상관없이 뒤에 덧붙이는 손으로 쓴 문항
+const g4t2u4Extra: Item[] = [
+  { l: "E", s: "🚂 기찻길의 두 레일처럼 아무리 길게 늘여도 서로 만나지 않는 두 직선을 무엇이라고 하나요?", a: "평행선", d: ["수선", "대각선", "꼭짓점"], e: "서로 만나지 않는 두 직선을 평행선이라고 해요." },
+  { l: "E", s: "마주 보는 두 쌍의 변이 서로 평행한 사각형을 무엇이라고 하나요?", a: "평행사변형", d: ["사다리꼴", "삼각형", "오각형"], e: "마주 보는 두 쌍의 변이 서로 평행한 사각형은 평행사변형이에요." },
+  { l: "E", s: "🕵️ 도형 탐정! 나는 네 각이 모두 직각이고, 네 변의 길이가 모두 같아요. 나는 어떤 사각형일까요?", a: "정사각형", d: ["마름모", "사다리꼴", "평행사변형"], e: "네 각이 모두 직각이고 네 변의 길이가 모두 같은 사각형은 정사각형이에요." },
+];
 const g4t2u4: Record<Level, Tpl[]> = {
   E: [],
   M: [
@@ -1083,6 +1090,9 @@ const g4t2u6Fixed: Item[] = [
   { l: "M", s: "변의 길이가 모두 같고, 각의 크기가 모두 같은 다각형을 무엇이라고 하나요?", a: "정다각형", d: ["마름모", "평행사변형", "사다리꼴"], e: "변의 길이와 각의 크기가 모두 같은 다각형을 정다각형이라고 해요. 마름모는 변의 길이는 같지만 각의 크기가 다를 수 있어요." },
   { l: "H", s: "다음 중 대각선을 그을 수 없는 다각형은 무엇인가요?", a: "삼각형", d: ["사각형", "오각형", "육각형"], e: "대각선은 서로 이웃하지 않는 두 꼭짓점을 이은 선분이에요. 삼각형은 모든 꼭짓점이 서로 이웃해서 대각선을 그을 수 없어요." },
 ];
+const g4t2u6Extra: Item[] = [
+  { l: "M", s: "🐝 벌집 모양처럼 변이 6개이고 변의 길이와 각의 크기가 모두 같은 도형을 무엇이라고 하나요?", a: "정육각형", d: ["정오각형", "정팔각형", "육각뿔"], e: "변이 6개이고 변의 길이와 각의 크기가 모두 같으면 정육각형이에요." },
+];
 const g4t2u6: Record<Level, Tpl[]> = {
   E: [
     (r) => {
@@ -1119,7 +1129,7 @@ const g4t2u6: Record<Level, Tpl[]> = {
 // 조립
 // ══════════════════════════════════════════════════════════
 
-type UnitDef = { tpl: Record<Level, Tpl[]>; fixed?: Item[] };
+type UnitDef = { tpl: Record<Level, Tpl[]>; fixed?: Item[]; extra?: Item[] };
 const UNITS: Record<number, Record<string, UnitDef>> = {
   3: {
     "1-1": { tpl: g3t1u1 }, "1-2": { tpl: g3t1u2, fixed: g3t1u2Fixed }, "1-3": { tpl: g3t1u3 },
@@ -1131,7 +1141,7 @@ const UNITS: Record<number, Record<string, UnitDef>> = {
     "1-1": { tpl: g4t1u1 }, "1-2": { tpl: g4t1u2 }, "1-3": { tpl: g4t1u3 },
     "1-4": { tpl: g4t1u4, fixed: g4t1u4Fixed }, "1-5": { tpl: g4t1u5 }, "1-6": { tpl: g4t1u6 },
     "2-1": { tpl: g4t2u1 }, "2-2": { tpl: g4t2u2, fixed: g4t2u2Fixed }, "2-3": { tpl: g4t2u3 },
-    "2-4": { tpl: g4t2u4, fixed: g4t2u4Fixed }, "2-5": { tpl: g4t2u5 }, "2-6": { tpl: g4t2u6, fixed: g4t2u6Fixed },
+    "2-4": { tpl: g4t2u4, fixed: g4t2u4Fixed, extra: g4t2u4Extra }, "2-5": { tpl: g4t2u5 }, "2-6": { tpl: g4t2u6, fixed: g4t2u6Fixed, extra: g4t2u6Extra },
   },
 };
 
@@ -1157,8 +1167,11 @@ function buildUnit(grade: number, key: string, def: UnitDef): Item[] {
       have++;
     }
   }
+  out.push(...(def.extra ?? []));
   const order = { E: 0, M: 1, H: 2 };
-  return out.sort((a, b) => order[a.l] - order[b.l]);
+  return out
+    .sort((a, b) => order[a.l] - order[b.l])
+    .map((x) => ({ ...x, s: fixNumberJosa(x.s), e: fixNumberJosa(x.e) }));
 }
 
 for (const grade of [3, 4]) {
