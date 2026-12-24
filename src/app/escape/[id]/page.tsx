@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ESCAPE_GAMES, isOpen, openLabel } from "@/lib/escape/games";
 import { poolsFor } from "@/lib/escape/pools";
 import { pageMeta } from "@/lib/page-meta";
+import { Emoji3D } from "@/components/Emoji3D";
+import Backdrop from "../Backdrop";
 import EscapePlayer from "./EscapePlayer";
 
 type Params = { id: string };
@@ -35,8 +37,12 @@ export default async function EscapeGamePage({ params }: { params: Promise<Param
   if (isOpen(game) || process.env.VERCEL_ENV === "preview") return <EscapePlayer game={game} pools={poolsFor(game)} />;
   return (
     <main className="flex min-h-[100dvh] items-center justify-center px-4 text-center text-white" style={{ background: `linear-gradient(${game.colors[0]}, ${game.colors[1]})` }}>
-      <div className="max-w-md space-y-4">
-        <p aria-hidden className="escape-bob text-8xl">{game.emoji}</p>
+      <div className="w-full max-w-md space-y-4">
+        <div className="relative h-60 overflow-hidden rounded-3xl shadow-2xl ring-4 ring-white/20">
+          <Backdrop scene={game.scene} />
+          <span className="escape-bob absolute bottom-3 left-1/2 -ml-[4.5rem]"><Emoji3D eager e={game.emoji} className="h-36 w-36 drop-shadow-2xl" /></span>
+          <Emoji3D eager e="🔒" className="absolute right-4 top-4 h-14 w-14" />
+        </div>
         <p className="font-bold text-sun">{game.grade}학년 방탈출 · 커밍순</p>
         <h1 className="font-display text-4xl font-bold">{game.title}</h1>
         <p className="text-lg font-bold">{game.tagline}</p>

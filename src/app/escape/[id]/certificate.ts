@@ -1,3 +1,4 @@
+import { emoji3dSrc } from "@/lib/emoji3d";
 import { formatTime, STAR_TITLES } from "@/lib/escape/engine";
 import type { EscapeGame } from "@/lib/escape/types";
 
@@ -29,10 +30,22 @@ export async function drawCertificate(game: EscapeGame, stars: 1 | 2 | 3, sec: n
     ctx.fillText(text, W / 2, y);
   };
   line("탈출 인증서", 170, 56, "#fbbf24");
-  line(game.emoji, 430, 210);
+  const image = async (e: string) => {
+    const img = new Image();
+    img.src = emoji3dSrc(e);
+    await img.decode();
+    return img;
+  };
+  const [cover, guide, star] = await Promise.all([game.emoji, game.guide.emoji, "⭐"].map(image));
+  ctx.drawImage(cover, W / 2 - 140, 205, 280, 280);
+  ctx.drawImage(guide, W - 290, 310, 180, 180);
   line(game.title, 570, 86);
   line(`${game.grade}학년 방탈출`, 640, 40, "rgba(255,255,255,0.8)");
-  line("⭐".repeat(stars) + "☆".repeat(3 - stars), 800, 100, "#fbbf24");
+  for (let i = 0; i < 3; i++) {
+    ctx.globalAlpha = i < stars ? 1 : 0.2;
+    ctx.drawImage(star, W / 2 - 210 + i * 150, 690, 120, 120);
+  }
+  ctx.globalAlpha = 1;
   line(STAR_TITLES[stars], 920, 72);
   line(`탈출 시간 ${formatTime(sec)}`, 1000, 48, "rgba(255,255,255,0.9)");
   line("너도 탈출할 수 있을까?", 1150, 46, "#fbbf24");

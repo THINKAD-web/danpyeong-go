@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { Emoji3D } from "@/components/Emoji3D";
 import { LOCK_SHAPES, type RunQuestion, type RunRoom } from "@/lib/escape/engine";
 
 /** onHelp: 힌트를 보거나 틀렸을 때 1회씩 (별점에 반영) */
@@ -16,10 +17,10 @@ function Feedback({ text }: { text: string }) {
 
 function HintBox({ text, onHelp }: { text: string; onHelp: () => void }) {
   const [open, setOpen] = useState(false);
-  if (open) return <p className="mt-3 rounded-xl bg-sun/20 p-3 text-sm font-bold">💡 {text}</p>;
+  if (open) return <p className="mt-3 flex items-center gap-2 rounded-xl bg-sun/20 p-3 text-sm font-bold"><Emoji3D e="💡" className="h-7 w-7" />{text}</p>;
   return (
-    <button type="button" onClick={() => { setOpen(true); onHelp(); }} className="app-press mx-auto mt-3 flex min-h-[44px] items-center rounded-full bg-sun/25 px-5 text-sm font-bold">
-      💡 힌트 보기
+    <button type="button" onClick={() => { setOpen(true); onHelp(); }} className="app-press mx-auto mt-3 flex min-h-[44px] items-center gap-1.5 rounded-full bg-sun/25 px-5 text-sm font-bold">
+      <Emoji3D e="💡" /> 힌트 보기
     </button>
   );
 }
@@ -69,7 +70,7 @@ function Question({ q, doors, onHelp, onNext }: { q: RunQuestion; doors?: boolea
                   : `${tile} text-left ${hit ? "border-green-600 bg-green-100" : "border-ink/20 bg-white"} disabled:opacity-35 ${out ? "line-through" : ""}`
               }
             >
-              {doors && <span aria-hidden className="text-3xl">{hit ? "🔓" : out ? "🧱" : "🚪"}</span>}
+              {doors && <Emoji3D eager e={hit ? "🔓" : out ? "🧱" : "🚪"} className="h-14 w-14" />}
               {c}
             </button>
           );
@@ -84,8 +85,8 @@ function Question({ q, doors, onHelp, onNext }: { q: RunQuestion; doors?: boolea
         <>
           <Feedback text={msg} />
           {!hinted && wrong.length < q.choices.length - 2 && (
-            <button type="button" onClick={hint} className="app-press mx-auto flex min-h-[44px] items-center rounded-full bg-sun/25 px-5 text-sm font-bold">
-              💡 힌트: 틀린 {doors ? "문" : "답"} 하나 지우기
+            <button type="button" onClick={hint} className="app-press mx-auto flex min-h-[44px] items-center gap-1.5 rounded-full bg-sun/25 px-5 text-sm font-bold">
+              <Emoji3D e="💡" /> 힌트: 틀린 {doors ? "문" : "답"} 하나 지우기
             </button>
           )}
         </>
@@ -143,7 +144,7 @@ export function LockRoom({ data, onHelp, onDone }: RoomProps<"lock">) {
     <ul className="mb-3 flex justify-center gap-2">
       {LOCK_SHAPES.map((s, i) => (
         <li key={s} className="flex h-16 w-14 flex-col items-center justify-center rounded-xl bg-white text-ink shadow-lg">
-          <span className="text-xl">{s}</span>
+          <Emoji3D eager e={s} className="h-8 w-8" />
           <b className="text-lg tabular-nums">{i < step ? data.digits[i] : "?"}</b>
         </li>
       ))}
@@ -162,7 +163,7 @@ export function LockRoom({ data, onHelp, onDone }: RoomProps<"lock">) {
       {stickers}
       <Keypad code={data.code} onHelp={onHelp} onDone={onDone}>
         <p className="text-center font-bold">자물쇠에 그림이 그려져 있어요. 같은 그림 스티커의 숫자를 차례로 눌러요!</p>
-        <p className="mt-3 text-center text-3xl tracking-[0.4em]">{data.order.map((i) => LOCK_SHAPES[i]).join("")}</p>
+        <p className="mt-3 flex justify-center gap-3">{data.order.map((i) => <Emoji3D key={i} eager e={LOCK_SHAPES[i]} alt={LOCK_SHAPES[i]} className="h-11 w-11" />)}</p>
         <HintBox onHelp={onHelp} text={`첫 번째 그림 ${LOCK_SHAPES[data.order[0]]} 스티커의 숫자는 ${data.code[0]}이에요.`.replace(/([2459])이에요/, "$1예요")} />
       </Keypad>
     </>
@@ -174,7 +175,7 @@ export function DoorsRoom({ data, onHelp, onDone }: RoomProps<"doors">) {
   const total = data.questions.length;
   return (
     <>
-      <p aria-hidden className="mb-2 text-center text-2xl">{Array.from({ length: total }, (_, i) => (i < step ? "👣" : "▫️")).join(" ")}</p>
+      <p aria-hidden className="mb-2 flex h-8 items-center justify-center gap-2">{Array.from({ length: total }, (_, i) => (i < step ? <Emoji3D key={i} e="👣" className="h-8 w-8" /> : <span key={i} className="h-3 w-3 rounded-full bg-white/40" />))}</p>
       <Steps now={step + 1} total={total} />
       <Question key={step} doors q={data.questions[step]} onHelp={onHelp} onNext={() => (step + 1 < total ? setStep(step + 1) : onDone())} />
     </>

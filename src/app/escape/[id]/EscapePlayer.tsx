@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppIcon } from "@/components/AppIcons";
+import { Emoji3D } from "@/components/Emoji3D";
 import { buildRun, formatTime, STAR_TITLES, starsFor, type RunRoom } from "@/lib/escape/engine";
 import { readProgress, saveEscapeRecord, writeProgress, type EscapeProgress } from "@/lib/escape/records";
 import type { EscapeGame, EscapePools } from "@/lib/escape/types";
+import Backdrop from "../Backdrop";
 import { drawCertificate } from "./certificate";
 import { DoorsRoom, Keypad, LockRoom, MatchRoom, OrderRoom, WordRoom } from "./rooms";
 
@@ -25,7 +27,7 @@ function RoomView(p: { data: RunRoom; onHelp: () => void; onDone: () => void }) 
 function Say({ game, children }: { game: EscapeGame; children: React.ReactNode }) {
   return (
     <div className="flex items-end gap-2">
-      <span aria-hidden className="escape-bob text-5xl">{game.guide.emoji}</span>
+      <span className="escape-bob shrink-0"><Emoji3D eager e={game.guide.emoji} className="h-20 w-20 drop-shadow-lg" /></span>
       <div className="min-w-0 flex-1 rounded-2xl rounded-bl-sm bg-white p-4 text-ink shadow-xl">
         <p className="text-xs font-bold text-ink/60">{game.guide.name}</p>
         <p className="mt-0.5 font-bold leading-relaxed">{children}</p>
@@ -115,7 +117,7 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
     <ul aria-label="모은 단서" className="flex justify-center gap-2">
       {run.rooms.map((r, i) => (
         <li key={i} className={`flex h-14 w-14 flex-col items-center justify-center rounded-xl ${i < room ? "bg-sun text-ink" : "bg-white/15 text-white/70"}`}>
-          <span className="text-lg leading-none">{i < room ? r.room.emoji : "🔒"}</span>
+          <Emoji3D eager e={i < room ? r.room.emoji : "🔒"} className="h-7 w-7" />
           <b className="tabular-nums leading-tight">{i < room ? r.clue : "?"}</b>
         </li>
       ))}
@@ -131,15 +133,19 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
           <Link href="/escape" aria-label="방탈출 목록으로 나가기" className="app-press -ml-2 flex h-11 w-11 items-center justify-center rounded-full"><AppIcon name="close" /></Link>
           <p className="min-w-0 flex-1 truncate font-bold">{game.title}</p>
           {ticking && (
-            <p className="text-sm font-bold tabular-nums">
-              <span className="sr-only">걸린 시간</span>⏱ {Math.floor(sec / 60)}:{String(sec % 60).padStart(2, "0")} <span className="ml-2">💡 {helps}</span>
+            <p className="flex items-center text-sm font-bold tabular-nums">
+              <span className="sr-only">걸린 시간</span><Emoji3D e="⏱️" className="mr-1 h-5 w-5" />{Math.floor(sec / 60)}:{String(sec % 60).padStart(2, "0")} <Emoji3D e="💡" className="ml-2 h-5 w-5" /> <span className="sr-only">힌트와 오답</span>{helps}
             </p>
           )}
         </div>
 
         {phase === "intro" && (
           <div className="space-y-5 pt-4 text-center">
-            <p aria-hidden className="escape-bob text-8xl">{game.emoji}</p>
+            <div className="relative h-60 overflow-hidden rounded-3xl shadow-2xl ring-4 ring-white/20">
+              <Backdrop scene={game.scene} />
+              <span className="escape-bob absolute bottom-3 left-1/2 -ml-[4.5rem]"><Emoji3D eager e={game.emoji} className="h-36 w-36 drop-shadow-2xl" /></span>
+              <Emoji3D eager e={game.guide.emoji} className="absolute bottom-2 right-4 h-20 w-20 drop-shadow-xl" />
+            </div>
             <div>
               <p className="font-bold text-sun">{game.grade}학년 방탈출</p>
               <h1 className="font-display mt-1 text-4xl font-bold">{game.title}</h1>
@@ -147,9 +153,9 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
             </div>
             <p className="rounded-2xl bg-white/10 p-4 text-left leading-relaxed">{game.intro}</p>
             <ul className="grid grid-cols-3 gap-2 text-sm font-bold">
-              <li className="rounded-xl bg-white/10 p-3">🚪<br />방 4개 + 마지막 문</li>
-              <li className="rounded-xl bg-white/10 p-3">⏱<br />10~15분, 시간 제한 없음</li>
-              <li className="rounded-xl bg-white/10 p-3">⭐<br />힌트를 아끼면 별 3개</li>
+              <li className="rounded-xl bg-white/10 p-3"><Emoji3D e="🚪" className="mx-auto mb-1 !block h-10 w-10" />방 4개 + 마지막 문</li>
+              <li className="rounded-xl bg-white/10 p-3"><Emoji3D e="⏱️" className="mx-auto mb-1 !block h-10 w-10" />10~15분, 시간 제한 없음</li>
+              <li className="rounded-xl bg-white/10 p-3"><Emoji3D e="⭐" className="mx-auto mb-1 !block h-10 w-10" />힌트를 아끼면 별 3개</li>
             </ul>
             <div className="space-y-3">
               {saved && <button type="button" onClick={() => start(saved)} className={primary}>이어서 하기 ({saved.room === 4 ? "마지막 문" : `${saved.room + 1}번 방`})</button>}
@@ -161,11 +167,14 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
         {run && ticking && <div className="mb-4 mt-1">{clues}</div>}
 
         {scene && (
-          <div className={`escape-scene mb-3 rounded-3xl bg-white/10 px-4 text-center ${phase === "play" ? "py-2" : "py-5"}`}>
-            <p aria-hidden className={`flex items-end justify-center gap-6 ${phase === "play" ? "text-2xl" : "text-4xl"}`}>
-              {scene.props.map((e, i) => <span key={i} className={i === 1 ? (phase === "play" ? "text-4xl" : "text-6xl") : "opacity-80"}>{e}</span>)}
+          <div className={`escape-scene relative mb-3 overflow-hidden rounded-3xl shadow-xl ring-4 ring-white/15 ${phase === "play" ? "h-24" : "h-52"}`}>
+            <Backdrop scene={game.scene} />
+            <p className={`absolute inset-x-0 flex items-end justify-center gap-4 ${phase === "play" ? "bottom-1" : "bottom-3"}`}>
+              {scene.props.map((e, i) => (
+                <Emoji3D key={i} eager e={e} className={`drop-shadow-xl ${phase === "play" ? (i === 1 ? "h-16 w-16" : "h-11 w-11") : i === 1 ? "h-28 w-28" : "h-20 w-20"}`} />
+              ))}
             </p>
-            <h2 className={`font-display font-bold ${phase === "play" ? "text-xl" : "mt-3 text-3xl"}`}>{(phase === "cleared" ? room - 1 : room) + 1}번 방. {scene.title}</h2>
+            <h2 className={`absolute left-3 top-3 rounded-full bg-ink/80 px-3 py-1 font-bold ${phase === "play" ? "text-xs" : "text-base"}`}>{(phase === "cleared" ? room - 1 : room) + 1}번 방 · {scene.title}</h2>
           </div>
         )}
 
@@ -183,7 +192,7 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
             <Say game={game}>{scene.done}</Say>
             <div className="escape-pop rounded-3xl bg-sun p-5 text-center text-ink">
               <p className="font-bold">단서 획득!</p>
-              <p className="mt-1 text-5xl font-bold tabular-nums">{scene.emoji} {run.rooms[room - 1].clue}</p>
+              <p className="mt-1 flex items-center justify-center gap-3 text-6xl font-bold tabular-nums"><Emoji3D eager e={scene.emoji} className="h-24 w-24 drop-shadow-lg" /> {run.rooms[room - 1].clue}</p>
             </div>
             <button type="button" onClick={() => setPhase(room === 4 ? "final" : "enter")} className={primary}>{room === 4 ? "마지막 문으로!" : "다음 방으로"}</button>
           </div>
@@ -191,11 +200,11 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
 
         {phase === "final" && run && (
           <div className="space-y-4">
-            <h2 className="text-center font-display text-3xl font-bold">🚪 마지막 문</h2>
+            <h2 className="text-center font-display text-3xl font-bold"><Emoji3D eager e="🚪" className="mr-2 h-12 w-12" />마지막 문</h2>
             <Say game={game}>{game.final.text}</Say>
             <Keypad code={run.finalCode} onHelp={help} onDone={escape}>
               <p className="text-center text-sm font-bold text-ink/70">문에 그려진 그림</p>
-              <p className="mt-2 text-center text-3xl tracking-[0.35em]">{run.finalOrder.map((i) => run.rooms[i].room.emoji).join("")}</p>
+              <p className="mt-2 flex justify-center gap-3">{run.finalOrder.map((i) => <Emoji3D key={i} eager e={run.rooms[i].room.emoji} alt={run.rooms[i].room.title} className="h-12 w-12" />)}</p>
               <FinalHint text={`첫 번째로 누를 숫자는 ${run.finalCode[0]}`} onHelp={help} />
             </Keypad>
           </div>
@@ -203,9 +212,14 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
 
         {phase === "escaped" && (
           <div className="space-y-5 pt-4 text-center">
-            <p aria-hidden className="escape-pop text-8xl">🎉</p>
+            <div className="relative h-56 overflow-hidden rounded-3xl shadow-2xl ring-4 ring-sun">
+              <Backdrop scene={game.scene} />
+              <span className="escape-pop absolute bottom-3 left-1/2 -ml-16"><Emoji3D eager e="🏆" className="h-32 w-32 drop-shadow-2xl" /></span>
+              <Emoji3D eager e="🎉" className="absolute bottom-3 left-4 h-16 w-16" />
+              <Emoji3D eager e={game.guide.emoji} className="absolute bottom-2 right-4 h-20 w-20 drop-shadow-xl" />
+            </div>
             <h1 className="font-display text-5xl font-bold">탈출 성공!</h1>
-            <p className="text-5xl" aria-label={`별 ${stars}개`}>{"⭐".repeat(stars)}<span className="opacity-30">{"⭐".repeat(3 - stars)}</span></p>
+            <p role="img" aria-label={`별 ${stars}개`} className="flex justify-center gap-2">{[1, 2, 3].map((n) => <Emoji3D key={n} eager e="⭐" className={`h-16 w-16 ${n > stars ? "opacity-25 grayscale" : ""}`} />)}</p>
             <p className="text-2xl font-bold text-sun">{STAR_TITLES[stars]}</p>
             <p className="font-bold">걸린 시간 {formatTime(sec)} · 힌트와 오답 {helps}번</p>
             <div className="text-left"><Say game={game}>{game.ending}</Say></div>
@@ -225,8 +239,8 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
 function FinalHint({ text, onHelp }: { text: string; onHelp: () => void }) {
   const [open, setOpen] = useState(false);
   return open ? (
-    <p className="mt-3 rounded-xl bg-sun/20 p-3 text-center text-sm font-bold">💡 {text}</p>
+    <p className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-sun/20 p-3 text-sm font-bold"><Emoji3D e="💡" className="h-7 w-7" />{text}</p>
   ) : (
-    <button type="button" onClick={() => { setOpen(true); onHelp(); }} className="app-press mx-auto mt-3 flex min-h-[44px] items-center rounded-full bg-sun/25 px-5 text-sm font-bold">💡 힌트 보기</button>
+    <button type="button" onClick={() => { setOpen(true); onHelp(); }} className="app-press mx-auto mt-3 flex min-h-[44px] items-center gap-1.5 rounded-full bg-sun/25 px-5 text-sm font-bold"><Emoji3D e="💡" /> 힌트 보기</button>
   );
 }

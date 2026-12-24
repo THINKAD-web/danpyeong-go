@@ -7,7 +7,9 @@
 1. `games.ts` 에 항목을 하나 추가한다. 방은 4개, 종류는 `lock`(숫자 자물쇠) · `word`(낱말 완성) · `doors`(정답 문) · `order`(순서) · `match`(짝 맞추기).
 2. `openAt: "YYYY-MM-DD"` 를 적으면 목록에 커밍순으로 보이다가 그날 0시(최대 1시간 뒤)에 배포 없이 열린다.
 3. `npm run verify:escape-rooms` 로 편마다 200판이 풀리는지 확인한다.
-4. PR 의 프리뷰에서는 커밍순 편도 미리 해 볼 수 있다.
+4. 그림은 이모지를 적으면 `public/images/emoji3d/` 의 3D 그림으로 바뀐다. 새 이모지를 쓰면 npm `@lobehub/fluent-emoji-3d`(MIT, Microsoft Fluent Emoji)의 `assets/` 에서 같은 이름의 webp 를 복사한다. 빠지면 3번 검증이 알려 준다.
+5. 배경 그림(`scene`)은 `src/app/escape/Backdrop.tsx` 에서 고르거나 추가한다.
+6. PR 의 프리뷰에서는 커밍순 편도 미리 해 볼 수 있다.
 
 5·6학년은 공개 문제에 수학이 없으므로 `subject` 에 국어·영어만 쓴다.
 

@@ -1,5 +1,7 @@
 /** 방탈출 전편 검증 — 편마다 200판을 만들어 풀 수 있는지 확인한다 */
-import { applyRule, buildRun } from "../src/lib/escape/engine";
+import { existsSync } from "node:fs";
+import { emoji3dSrc } from "../src/lib/emoji3d";
+import { applyRule, buildRun, LOCK_SHAPES } from "../src/lib/escape/engine";
 import { ESCAPE_GAMES, isOpen } from "../src/lib/escape/games";
 import { poolsFor } from "../src/lib/escape/pools";
 
@@ -40,6 +42,10 @@ for (const g of ESCAPE_GAMES) {
   }
   need(seen.size === 200, `${g.id}: 판이 겹침`);
 }
+// 화면에서 쓰는 그림이 모두 있는지 (없으면 npm 의 @lobehub/fluent-emoji-3d 에서 복사)
+const UI = ["🔒", "🔓", "🚪", "🧱", "👣", "💡", "⏱️", "⭐", "🎉", "🏆", "🗝️"];
+for (const e of new Set([...UI, ...LOCK_SHAPES, ...ESCAPE_GAMES.flatMap((g) => [g.emoji, g.guide.emoji, ...g.rooms.flatMap((r) => [r.emoji, ...r.props])])]))
+  need(existsSync(`public${emoji3dSrc(e)}`), `그림 없음: ${e} ${emoji3dSrc(e)}`);
 for (const grade of [3, 4, 5, 6]) {
   const at = (d: string) => ESCAPE_GAMES.filter((g) => g.grade === grade && isOpen(g, Date.parse(d))).length;
   need(at("2026-12-25T00:00:00+09:00") >= 1, `${grade}학년: 지금 열린 편 없음`);

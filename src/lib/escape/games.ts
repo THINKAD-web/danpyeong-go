@@ -12,7 +12,8 @@ export const ESCAPE_GAMES: EscapeGame[] = [
     title: "한밤의 교실",
     tagline: "사라진 급식표를 찾아라!",
     emoji: "🏫",
-    colors: ["#312e81", "#0f172a"],
+    scene: "classroom",
+    colors: ["#3446c4", "#1b1c5c"],
     guide: { emoji: "🦉", name: "부엉이 반장" },
     intro: "깜빡 잠든 사이 학교에 아무도 없어요. 교실 문은 잠겼고, 내일 급식표까지 사라졌어요! 부엉이 반장과 단서를 모아 탈출해요.",
     rooms: [
@@ -30,7 +31,8 @@ export const ESCAPE_GAMES: EscapeGame[] = [
     title: "멈춰 버린 놀이공원",
     tagline: "놀이기구를 다시 움직여라!",
     emoji: "🎡",
-    colors: ["#9d174d", "#3b0764"],
+    scene: "park",
+    colors: ["#c02a78", "#5b1a8f"],
     guide: { emoji: "🐰", name: "토끼 안내원" },
     intro: "신나게 놀던 중 놀이공원의 불이 모두 꺼졌어요. 전원 열쇠를 찾아야 놀이기구가 다시 움직여요. 토끼 안내원과 출발!",
     rooms: [
@@ -50,7 +52,8 @@ export const ESCAPE_GAMES: EscapeGame[] = [
     title: "박물관의 비밀",
     tagline: "멈춘 시계를 움직여라!",
     emoji: "🏛️",
-    colors: ["#7c2d12", "#1c1917"],
+    scene: "museum",
+    colors: ["#a8480f", "#4a1d0a"],
     guide: { emoji: "🦖", name: "꼬마 공룡 티노" },
     intro: "박물관의 큰 시계가 멈추자 전시실 문이 모두 잠겼어요. 살아난 꼬마 공룡 티노가 도와준대요. 시계를 다시 움직여 나가요!",
     rooms: [
@@ -68,7 +71,8 @@ export const ESCAPE_GAMES: EscapeGame[] = [
     title: "해적섬의 보물 지도",
     tagline: "찢어진 지도를 완성하라!",
     emoji: "🏴‍☠️",
-    colors: ["#155e75", "#172554"],
+    scene: "island",
+    colors: ["#0b6fae", "#0c3b6e"],
     guide: { emoji: "🦜", name: "앵무새 선장" },
     intro: "폭풍에 떠밀려 해적섬에 도착했어요. 보물 지도 네 조각을 모아야 배를 띄울 수 있대요. 앵무새 선장, 길을 안내해 줘!",
     rooms: [
@@ -88,7 +92,8 @@ export const ESCAPE_GAMES: EscapeGame[] = [
     title: "우주정거장 SOS",
     tagline: "지구로 돌아가라!",
     emoji: "🚀",
-    colors: ["#1e1b4b", "#020617"],
+    scene: "space",
+    colors: ["#4a3fc4", "#17114f"],
     guide: { emoji: "🤖", name: "로봇 삐뽀" },
     intro: "삐뽀삐뽀! 운석과 부딪혀 우주정거장이 멈췄습니다. 네 구역을 고쳐 탈출선의 암호를 알아내야 지구로 돌아갈 수 있습니다.",
     rooms: [
@@ -106,7 +111,8 @@ export const ESCAPE_GAMES: EscapeGame[] = [
     title: "바닷속 잠수함 구조 작전",
     tagline: "깊은 바다에서 떠올라라!",
     emoji: "🐙",
-    colors: ["#065f46", "#082f49"],
+    scene: "deep",
+    colors: ["#0b7285", "#073b56"],
     guide: { emoji: "🐙", name: "문어 박사" },
     intro: "탐사 잠수함이 깊은 바닷속에서 멈췄어요. 다리가 여덟 개인 문어 박사와 네 곳을 고치면 물 위로 떠오를 수 있어요!",
     rooms: [
@@ -126,7 +132,8 @@ export const ESCAPE_GAMES: EscapeGame[] = [
     title: "탐정 사무소",
     tagline: "마지막 암호를 풀어라!",
     emoji: "🕵️",
-    colors: ["#3f3f46", "#0c0a09"],
+    scene: "detective",
+    colors: ["#475a80", "#1b2338"],
     guide: { emoji: "🐈‍⬛", name: "조수 고양이 먹물" },
     intro: "명탐정이 사라진 보석 사건을 쫓다 암호만 남기고 자리를 비웠어요. 조수 고양이 먹물과 단서 네 개를 모아 사건을 해결하세요!",
     rooms: [
@@ -144,7 +151,8 @@ export const ESCAPE_GAMES: EscapeGame[] = [
     title: "시간여행 연구소",
     tagline: "현재로 돌아와라!",
     emoji: "⏳",
-    colors: ["#581c87", "#1e1b4b"],
+    scene: "lab",
+    colors: ["#7430cf", "#32126e"],
     guide: { emoji: "🧑‍🔬", name: "타임 박사" },
     intro: "연구소의 기계가 잘못 켜져 시간이 뒤섞였어요. 시대마다 흩어진 부품 네 개를 모아야 현재로 돌아올 수 있어요!",
     rooms: [

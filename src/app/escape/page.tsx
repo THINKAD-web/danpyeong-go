@@ -20,6 +20,8 @@ export default function EscapePage() {
     title: g.title,
     tagline: g.tagline,
     emoji: g.emoji,
+    guide: g.guide.emoji,
+    scene: g.scene,
     colors: g.colors,
     subjects: [...new Set(g.rooms.flatMap((r) => ("subject" in r ? [r.subject] : [])))].join("·"),
     openText: isOpen(g) ? null : openLabel(g.openAt!),

@@ -10,6 +10,9 @@ export type EscapeRoom = RoomBase &
     | { kind: "match"; prompt: string; pairs: [string, string][] }
   );
 
+/** 배경 그림 종류 (src/app/escape/Backdrop.tsx) */
+export type EscapeScene = "classroom" | "park" | "museum" | "island" | "space" | "deep" | "detective" | "lab";
+
 /** 마지막 문 비밀번호 규칙 — 학년이 오를수록 한 번 더 생각하게 */
 export type FinalRule = "same" | "reverse" | "plus1" | "from10";
 
@@ -19,6 +22,7 @@ export type EscapeGame = {
   title: string;
   tagline: string;
   emoji: string;
+  scene: EscapeScene;
   /** 화면 색 [위, 아래] — 흰 글씨가 잘 보이는 진한 색 */
   colors: [string, string];
   guide: { emoji: string; name: string };
