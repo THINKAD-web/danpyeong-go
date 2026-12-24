@@ -8,6 +8,8 @@ const isProtectedArea = createRouteMatcher(["/teacher(.*)", "/admin(.*)", "/api(
 const isPublicApi = createRouteMatcher([
   "/api/demo(.*)",
   "/api/play(.*)",
+  // 방탈출 이용 횟수 (개인정보 없음)
+  "/api/escape/event",
   // Clerk 서버가 네이버 접근 토큰으로 호출한다 (route.ts 참고)
   "/api/auth/naver/userinfo",
   // Clerk 서버 → svix 서명 검증이 인증을 대체한다 (route.ts 참고)

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { currentTeacher } from "@/lib/auth";
+import { currentTeacher, getAdmin, saveTeacher } from "@/lib/auth";
 import { TeacherUserMenu } from "@/components/TeacherUserMenu";
 import { prisma } from "@/lib/prisma";
 import { TestActions } from "./TestActions";
@@ -18,9 +18,10 @@ const statusLabel: Record<string, { text: string; cls: string }> = {
 async function getTeacherData() {
   const teacher = await currentTeacher();
 
-  const author = await prisma.user.findUnique({
-    where: { clerkId: teacher.id },
-  });
+  // 들어온 교사를 등록해 가입자 집계에 넣는다. 동의하기 전에는 새로 저장하지 않는다 (ConsentGate)
+  const author = teacher.consented
+    ? await saveTeacher(teacher)
+    : await prisma.user.findUnique({ where: { clerkId: teacher.id } });
   if (!author) return { tests: [], teacher };
 
   const tests = await prisma.test.findMany({
@@ -89,6 +90,7 @@ async function getTeacherData() {
 
 export default async function TeacherDashboard() {
   const { teacher, tests } = await getTeacherData();
+  const isAdmin = (await getAdmin()) !== null;
 
   const published = tests.filter((t) => t.status === "PUBLISHED").length;
   const totalAttempts = tests.reduce((s, t) => s + t.attemptCount, 0);
@@ -122,12 +124,14 @@ export default async function TeacherDashboard() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-3xl font-bold sm:text-4xl">내 단원평가</h1>
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href="/teacher/admin/units"
-            className="card px-3 py-2 text-sm font-medium text-ink/70 hover:text-ink border border-ink/15 hover:border-ink/30 transition sm:px-4 sm:py-2.5"
-          >
-            단원 관리
-          </Link>
+          {isAdmin && (
+            <Link
+              href="/admin"
+              className="card px-3 py-2 text-sm font-medium text-ink/70 hover:text-ink border border-ink/15 hover:border-ink/30 transition sm:px-4 sm:py-2.5"
+            >
+              관리자
+            </Link>
+          )}
           <Link
             href="/teacher/test/new"
             className="card bg-brand px-4 py-2.5 text-sm font-bold text-white transition hover:-translate-y-1 sm:px-5 sm:py-3"

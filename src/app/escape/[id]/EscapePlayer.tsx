@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppIcon } from "@/components/AppIcons";
 import { Emoji3D } from "@/components/Emoji3D";
 import { buildRun, formatTime, STAR_TITLES, starsFor, type RunRoom } from "@/lib/escape/engine";
-import { readProgress, saveEscapeRecord, writeProgress, type EscapeProgress } from "@/lib/escape/records";
+import { countEscape, readProgress, saveEscapeRecord, writeProgress, type EscapeProgress } from "@/lib/escape/records";
 import type { EscapeGame, EscapePools } from "@/lib/escape/types";
 import Backdrop from "../Backdrop";
 import { drawCertificate } from "./certificate";
@@ -78,6 +78,7 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
     setRoom(p?.room ?? 0);
     setSeed(p?.seed ?? 1 + Math.floor(Math.random() * 2_000_000_000));
     setShareMsg("");
+    if (!p) countEscape(game.id, "start"); // 이어서 하기는 세지 않는다
     setPhase(p?.room === 4 ? "final" : "enter");
   }
   function clearRoom() {
@@ -88,6 +89,7 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
   function escape() {
     writeProgress(game.id, null);
     setSaved(null);
+    countEscape(game.id, "clear");
     saveEscapeRecord(game.id, starsFor(helps), secRef.current);
     setPhase("escaped");
   }

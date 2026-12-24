@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import Link from "next/link";
 
 // ── 타입 ──────────────────────────────────────────────────
 
@@ -207,10 +206,7 @@ export default function AdminUnitsPage() {
   return (
     <div className="min-h-screen bg-paper">
       {/* 헤더 */}
-      <header className="safe-top bg-white border-b border-ink/10 px-4 py-3 sm:px-6 sm:py-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <Link href="/teacher" className="text-sm text-ink/50 hover:text-ink shrink-0">← 대시보드</Link>
-        <h1 className="text-base sm:text-lg font-bold text-ink">단원 관리</h1>
-      </header>
+      <h1 className="mx-auto max-w-5xl px-4 pt-6 font-display text-3xl font-bold text-ink sm:px-6">단원 관리</h1>
 
       {/* 토스트 */}
       {toast && (

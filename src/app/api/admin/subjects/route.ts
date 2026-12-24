@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { currentAdmin } from "@/lib/auth";
+import { denyIfNotAdmin } from "@/lib/admin-api";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 
 // GET /api/admin/subjects
 export async function GET() {
-  await currentAdmin();
+  const denied = await denyIfNotAdmin();
+  if (denied) return denied;
   const subjects = await prisma.subject.findMany({
     orderBy: [{ grade: "asc" }, { name: "asc" }],
     include: { _count: { select: { units: true } } },
@@ -20,7 +21,8 @@ const CreateSubjectSchema = z.object({
 
 // POST /api/admin/subjects
 export async function POST(req: NextRequest) {
-  await currentAdmin();
+  const denied = await denyIfNotAdmin();
+  if (denied) return denied;
   const body = await req.json();
   const parsed = CreateSubjectSchema.safeParse(body);
   if (!parsed.success) {

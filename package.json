@@ -20,6 +20,7 @@
     "verify:short-code": "tsx scripts/verify-short-code.ts",
     "verify:student-id": "tsx scripts/verify-student-id.ts",
     "verify:relink-teacher": "tsx scripts/verify-relink-teacher.ts",
+    "verify:admin": "tsx scripts/verify-admin.ts",
     "verify:escape-rooms": "tsx scripts/verify-escape-rooms.ts",
     "verify:exam-draft": "tsx scripts/verify-exam-draft.ts",
     "verify:naver-userinfo": "tsx scripts/verify-naver-userinfo.ts",

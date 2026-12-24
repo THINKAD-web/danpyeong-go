@@ -48,3 +48,14 @@ export function readProgress(id: string): EscapeProgress | null {
 export function writeProgress(id: string, p: Omit<EscapeProgress, "at"> | null): void {
   write(PROGRESS + id, p && { ...p, at: Date.now() });
 }
+
+/** 시작·성공 횟수만 서버에 알린다 (누가 했는지는 보내지 않음). 실패해도 게임에는 영향이 없다 */
+export function countEscape(id: string, event: "start" | "clear"): void {
+  if (navigator.webdriver) return; // 자동 시험은 세지 않는다
+  void fetch("/api/escape/event", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, event }),
+    keepalive: true,
+  }).catch(() => {});
+}
