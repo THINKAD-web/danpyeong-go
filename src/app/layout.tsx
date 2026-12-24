@@ -4,6 +4,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { koKR } from "@clerk/localizations";
 import { PwaRegister } from "@/components/PwaRegister";
 import { MobileAppBar, MobileTabBar } from "@/components/MobileShell";
+import { QuickSidebar } from "@/components/QuickSidebar";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -53,6 +54,8 @@ const clerkKo = {
   ...koKR,
   formFieldInputPlaceholder__password: "비밀번호를 입력하세요",
   formFieldInputPlaceholder__signUpPassword: "비밀번호를 만들어 주세요",
+  socialButtonsBlockButton: "{{provider|titleize}}로 계속하기",
+  socialButtonsBlockButtonManyInView: "{{provider|titleize}}로 계속하기",
   signIn: { ...koKR.signIn, start: { ...koKR.signIn?.start, title: "단평GO 교사 로그인" } },
   signUp: { ...koKR.signUp, start: { ...koKR.signUp?.start, title: "단평GO 계정 만들기" } },
 };
@@ -70,8 +73,15 @@ export default function RootLayout({
           signUpUrl="/sign-up"
           signInFallbackRedirectUrl="/teacher"
           signUpFallbackRedirectUrl="/teacher"
-          appearance={{ variables: { colorPrimary: "#3d5af1", borderRadius: "0.75rem" } }}
+          appearance={{
+            variables: { colorPrimary: "#3d5af1", borderRadius: "0.75rem" },
+            // 간편 로그인이 셋 이상이어도 아이콘만 남기지 않고 "네이버로 계속하기"처럼 이름까지 보인다
+            options: { socialButtonsVariant: "blockButton" },
+          }}
         >
+          {/* children 을 다른 요소로 감싸지 않는다 — 느린 기기에서 본문이 늦게 오면 hydration 이 어긋난다.
+              퀵메뉴 자리는 globals.css 의 body 여백으로 비운다. */}
+          <QuickSidebar />
           <MobileAppBar />
           {children}
           <MobileTabBar />

@@ -13,15 +13,6 @@ export default function PrivacyPolicyPage() {
     <>
     <main className="mx-auto max-w-3xl px-4 py-6 md:px-6 md:py-16">
       {/* 헤더 */}
-      <nav className="mb-10 hidden md:flex items-center justify-between">
-        <Link href="/" className="font-display text-2xl font-bold text-brandink">
-          단평<span className="text-coral">GO</span>
-        </Link>
-        <Link href="/" className="text-sm font-bold text-brand">
-          ← 홈으로
-        </Link>
-      </nav>
-
       <header className="card p-6">
         <h1 className="font-display text-4xl font-bold">개인정보처리방침</h1>
         <p className="mt-3 inline-block rounded-full border-2 border-ink bg-sun/30 px-3 py-1 text-sm font-bold">
@@ -42,6 +33,11 @@ export default function PrivacyPolicyPage() {
             head={["구분", "항목", "수집 방법"]}
             rows={[
               ["필수", "이메일 주소, 이름(또는 닉네임), 인증 식별자", "회원가입 시 (Clerk 인증 서비스 경유)"],
+              [
+                "간편 로그인 이용 시",
+                "구글·네이버·카카오가 제공하는 이메일 주소, 이름(또는 닉네임), 프로필 사진, 이용자 식별자",
+                "이용자가 해당 서비스에서 정보 제공에 동의한 때",
+              ],
               [
                 "자동 수집",
                 "서비스 이용 기록(평가 생성·배포 이력, AI 문항 생성 횟수), 접속 로그",
