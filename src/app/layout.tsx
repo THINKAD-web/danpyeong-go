@@ -58,6 +58,7 @@ const clerkKo = {
   formFieldInputPlaceholder__signUpPassword: "비밀번호를 만들어 주세요",
   socialButtonsBlockButton: "{{provider|titleize}}로 계속하기",
   socialButtonsBlockButtonManyInView: "{{provider|titleize}}로 계속하기",
+  unstable__errors: { ...koKR.unstable__errors, oauth_access_denied: "로그인을 취소했어요. 다시 하려면 아래에서 골라 주세요." },
   signIn: { ...koKR.signIn, start: { ...koKR.signIn?.start, title: "단평GO 교사 로그인" } },
   signUp: { ...koKR.signUp, start: { ...koKR.signUp?.start, title: "단평GO 계정 만들기" } },
 };
