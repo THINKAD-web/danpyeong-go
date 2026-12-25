@@ -332,3 +332,13 @@ model PlayCodeAttempt {
 
   @@index([ipHash, createdAt])
 }
+
+// 방탈출 이용 횟수 — 날짜·게임별 합계만 저장한다 (누가 했는지, IP 등은 남기지 않음)
+model EscapeDailyStat {
+  day    String // Asia/Seoul 기준 YYYY-MM-DD
+  gameId String
+  starts Int    @default(0)
+  clears Int    @default(0)
+
+  @@id([day, gameId])
+}

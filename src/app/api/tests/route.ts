@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { currentTeacher } from "@/lib/auth";
+import { currentTeacher, saveTeacher } from "@/lib/auth";
 
 // ── POST /api/tests ────────────────────────────────────────
 // 생성된 문항을 Test + Question + Choice + TestQuestion으로 저장
@@ -36,17 +36,7 @@ export async function POST(req: NextRequest) {
 
     const teacher = await currentTeacher();
 
-    const author = await prisma.user.upsert({
-      where: { clerkId: teacher.id },
-      update: {},
-      create: {
-        clerkId: teacher.id,
-        // 간편 로그인은 이메일이 없을 수 있다 — 빈 문자열은 unique 제약에 걸리므로 null
-        email: teacher.email || null,
-        name: teacher.name,
-        role: "TEACHER",
-      },
-    });
+    const author = await saveTeacher(teacher);
 
     const { title, questions, unitId } = parsed.data;
 

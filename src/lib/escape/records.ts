@@ -1,6 +1,8 @@
 // 방탈출 기록 — 이 기기에만 저장 (이름 등 개인정보 없음)
+import type { MissedQuestion } from "./types";
+
 export type EscapeRecord = { stars: number; sec: number; count: number };
-export type EscapeProgress = { seed: number; room: number; helps: number; sec: number; at: number };
+export type EscapeProgress = { seed: number; room: number; helps: number; sec: number; missed: MissedQuestion[]; at: number };
 
 const RECORDS = "dpg-escape-records-v1";
 const PROGRESS = "dpg-escape-progress-v1:";
@@ -43,8 +45,22 @@ export function readProgress(id: string): EscapeProgress | null {
   const p = read(PROGRESS + id) as EscapeProgress | null;
   if (!p || ![p.seed, p.room, p.helps, p.sec, p.at].every(isNum)) return null;
   // 하루가 지난 판이나 아직 첫 방인 판은 새로 시작한다
-  return p.room >= 1 && p.room <= 4 && Date.now() - p.at < 24 * 60 * 60 * 1000 ? p : null;
+  if (p.room < 1 || p.room > 4 || Date.now() - p.at >= 24 * 60 * 60 * 1000) return null;
+  // 예전에 저장한 판에는 틀린 문제 목록이 없다
+  const missed = Array.isArray(p.missed) ? p.missed.filter((m) => m && [m.stem, m.picked, m.answer, m.explanation].every((v) => typeof v === "string")) : [];
+  return { ...p, missed };
 }
 export function writeProgress(id: string, p: Omit<EscapeProgress, "at"> | null): void {
   write(PROGRESS + id, p && { ...p, at: Date.now() });
+}
+
+/** 시작·성공 횟수만 서버에 알린다 (누가 했는지는 보내지 않음). 실패해도 게임에는 영향이 없다 */
+export function countEscape(id: string, event: "start" | "clear"): void {
+  if (navigator.webdriver) return; // 자동 시험은 세지 않는다
+  void fetch("/api/escape/event", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, event }),
+    keepalive: true,
+  }).catch(() => {});
 }

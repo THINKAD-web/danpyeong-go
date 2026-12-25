@@ -1,13 +1,16 @@
-import { redirect } from "next/navigation";
-import { currentAdmin } from "@/lib/auth";
+import type { Metadata } from "next";
+import { AdminNoAccess } from "@/components/AdminNoAccess";
+import { getAdmin } from "@/lib/auth";
+import AdminNav from "./AdminNav";
+
+export const metadata: Metadata = { title: "관리자 | 단평GO", robots: { index: false } };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  try {
-    await currentAdmin();
-  } catch {
-    // 미인증 또는 권한 없음 — 교사 대시보드로 리다이렉트
-    redirect("/teacher");
-  }
-
-  return <>{children}</>;
+  if (!(await getAdmin())) return <AdminNoAccess />;
+  return (
+    <>
+      <AdminNav />
+      {children}
+    </>
+  );
 }

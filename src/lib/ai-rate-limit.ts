@@ -8,6 +8,7 @@
 //   AI_DAILY_LIMIT_PER_USER=2 AI_DAILY_LIMIT_GLOBAL=5 npm run dev
 
 import { prisma } from "./prisma";
+import { kstDayStart } from "./kst";
 import { maybeNotifyAiGlobalThreshold } from "./ai-usage-alert";
 
 // ── 설정값 ───────────────────────────────────────────────
@@ -43,21 +44,15 @@ export function clearInProgress(userId: string): void {
 }
 
 // ── 일일 사용량 조회 ──────────────────────────────────────
-function todayStart(): Date {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d;
-}
-
 export async function getUserDailyCount(userId: string): Promise<number> {
   return prisma.aiUsageLog.count({
-    where: { userId, createdAt: { gte: todayStart() } },
+    where: { userId, createdAt: { gte: kstDayStart() } },
   });
 }
 
 export async function getGlobalDailyCount(): Promise<number> {
   return prisma.aiUsageLog.count({
-    where: { createdAt: { gte: todayStart() } },
+    where: { createdAt: { gte: kstDayStart() } },
   });
 }
 
