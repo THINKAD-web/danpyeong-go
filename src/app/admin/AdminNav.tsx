@@ -7,6 +7,7 @@ import { TeacherUserMenu } from "@/components/TeacherUserMenu";
 const TABS = [
   ["/admin", "현황"],
   ["/admin/teachers", "교사"],
+  ["/admin/events", "이벤트"],
   ["/teacher/admin/units", "단원"],
 ] as const;
 
@@ -22,16 +23,19 @@ export default function AdminNav() {
           <TeacherUserMenu />
         </div>
         <nav aria-label="관리자 메뉴" className="flex w-full gap-1">
-          {TABS.map(([href, label]) => (
+          {TABS.map(([href, label]) => {
+            const here = pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`));
+            return (
             <Link
               key={href}
               href={href}
-              aria-current={pathname === href ? "page" : undefined}
-              className={`flex min-h-[44px] items-center border-b-[3px] px-3 text-sm ${pathname === href ? "border-brand font-bold text-brand" : "border-transparent font-medium text-ink/70 hover:text-ink"}`}
+              aria-current={here ? "page" : undefined}
+              className={`flex min-h-[44px] items-center border-b-[3px] px-3 text-sm ${here ? "border-brand font-bold text-brand" : "border-transparent font-medium text-ink/70 hover:text-ink"}`}
             >
               {label}
             </Link>
-          ))}
+            );
+          })}
         </nav>
       </div>
     </header>

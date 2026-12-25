@@ -10,6 +10,7 @@ import { playSound, setSound, soundOn } from "@/lib/escape/sound";
 import type { EscapeGame, EscapePools, MissedQuestion } from "@/lib/escape/types";
 import Backdrop from "../Backdrop";
 import { drawCertificate } from "./certificate";
+import EventTicket from "./EventTicket";
 import { DoorsRoom, Keypad, LockRoom, MatchRoom, OrderRoom, WordRoom } from "./rooms";
 
 type Phase = "intro" | "enter" | "play" | "cleared" | "final" | "escaped";
@@ -246,6 +247,7 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
             <p className="text-2xl font-bold text-sun">{STAR_TITLES[stars]}</p>
             <p className="font-bold">걸린 시간 {formatTime(sec)} · 힌트와 오답 {helps}번</p>
             <div className="text-left"><Say game={game}>{game.ending}</Say></div>
+            <EventTicket gameId={game.id} />
             {missed.length > 0 && (
               <details className="rounded-2xl bg-white text-left text-ink shadow-xl">
                 <summary className="flex min-h-[56px] cursor-pointer items-center gap-2 px-4 font-bold"><Emoji3D e="💡" className="h-8 w-8" />틀린 문제 다시 보기 ({missed.length}개)</summary>
