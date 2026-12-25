@@ -1,20 +1,59 @@
 "use client";
 
-import { SignUp } from "@clerk/nextjs";
+import { SignUp, useClerk } from "@clerk/nextjs";
 import Link from "next/link";
-import { useState } from "react";
-import { PRIVACY_VERSION, TERMS_VERSION } from "@/lib/consent";
+import { useEffect, useState } from "react";
+import { hasCurrentConsent, PRIVACY_VERSION, TERMS_VERSION } from "@/lib/consent";
+
+// 구글·카카오·네이버에 다녀오면 화면이 새로 열려 체크가 풀린다. 같은 탭에서 방금 한 동의를 이어 준다.
+const KEY = "dpg-signup-consent";
+const KEEP_MS = 30 * 60 * 1000;
+
+const consentOf = (agreedAt: string) => ({ terms: TERMS_VERSION, privacy: PRIVACY_VERSION, agreedAt });
+
+function readAgreedAt(): string | null {
+  try {
+    const c = JSON.parse(window.sessionStorage.getItem(KEY) ?? "null");
+    const age = Date.now() - Date.parse(c?.agreedAt);
+    return hasCurrentConsent({ consent: c }) && age >= 0 && age < KEEP_MS ? c.agreedAt : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function SignUpWithConsent() {
   const [terms, setTerms] = useState(false);
   const [privacy, setPrivacy] = useState(false);
   const [agreedAt, setAgreedAt] = useState<string | null>(null);
   const all = terms && privacy;
+  const clerk = useClerk();
+
+  // 가입을 진행하다 돌아온 화면(/sign-up/…)에서만 되살린다 — 처음부터 가입하면 다시 동의를 받는다
+  useEffect(() => {
+    const saved = window.location.pathname.startsWith("/sign-up/") ? readAgreedAt() : null;
+    if (!saved) return;
+    setTerms(true);
+    setPrivacy(true);
+    setAgreedAt(saved);
+  }, []);
 
   function update(nextTerms: boolean, nextPrivacy: boolean) {
     setTerms(nextTerms);
     setPrivacy(nextPrivacy);
-    setAgreedAt(nextTerms && nextPrivacy ? new Date().toISOString() : null);
+    const at = nextTerms && nextPrivacy ? new Date().toISOString() : null;
+    setAgreedAt(at);
+    try {
+      if (at) window.sessionStorage.setItem(KEY, JSON.stringify(consentOf(at)));
+      else window.sessionStorage.removeItem(KEY);
+    } catch {
+      // 저장하지 못하면 돌아왔을 때 다시 동의를 받는다
+    }
+    // 로그인 화면에서 넘어온 새 회원은 이미 가입이 시작돼 있어 여기서 동의 기록을 붙인다.
+    // 실패해도 교사 화면(ConsentGate)에서 다시 받는다.
+    const started = clerk.client?.signUp;
+    if (at && started?.id && started.status === "missing_requirements") {
+      void started.update({ unsafeMetadata: { consent: consentOf(at) } }).catch(() => {});
+    }
   }
 
   return (
@@ -82,7 +121,7 @@ export default function SignUpWithConsent() {
             signInUrl="/sign-in"
             fallbackRedirectUrl="/teacher"
             // 동의 기록 — 가입한 교사 계정(Clerk)에 함께 저장된다
-            unsafeMetadata={{ consent: { terms: TERMS_VERSION, privacy: PRIVACY_VERSION, agreedAt } }}
+            unsafeMetadata={{ consent: consentOf(agreedAt) }}
           />
         ) : (
           <p className="rounded-xl border-2 border-dashed border-ink/20 p-5 text-center text-sm text-ink/50" role="status">

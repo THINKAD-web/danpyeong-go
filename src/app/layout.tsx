@@ -58,8 +58,14 @@ const clerkKo = {
   formFieldInputPlaceholder__signUpPassword: "비밀번호를 만들어 주세요",
   socialButtonsBlockButton: "{{provider|titleize}}로 계속하기",
   socialButtonsBlockButtonManyInView: "{{provider|titleize}}로 계속하기",
+  unstable__errors: { ...koKR.unstable__errors, oauth_access_denied: "로그인을 취소했어요. 다시 하려면 아래에서 골라 주세요." },
   signIn: { ...koKR.signIn, start: { ...koKR.signIn?.start, title: "단평GO 교사 로그인" } },
-  signUp: { ...koKR.signUp, start: { ...koKR.signUp?.start, title: "단평GO 계정 만들기" } },
+  signUp: {
+    ...koKR.signUp,
+    start: { ...koKR.signUp?.start, title: "단평GO 계정 만들기" },
+    // 카카오처럼 이메일을 넘겨주지 않는 간편 로그인으로 가입할 때 나온다
+    continue: { ...koKR.signUp?.continue, title: "이메일을 알려 주세요", subtitle: "가입을 마치려면 이메일 주소가 필요해요" },
+  },
 };
 
 export default function RootLayout({
