@@ -2,10 +2,14 @@
 
 import { useState, type ReactNode } from "react";
 import { Emoji3D } from "@/components/Emoji3D";
+import { playSound } from "@/lib/escape/sound";
+import type { MissedQuestion } from "@/lib/escape/types";
 import { LOCK_SHAPES, type RunQuestion, type RunRoom } from "@/lib/escape/engine";
 
 /** onHelp: 힌트를 보거나 틀렸을 때 1회씩 (별점에 반영) */
 type RoomProps<K extends RunRoom["kind"]> = { data: Extract<RunRoom, { kind: K }>; onHelp: () => void; onDone: () => void };
+/** onMiss: 문제에서 고른 첫 오답. 탈출한 뒤 "틀린 문제 다시 보기"에 쓴다 */
+type Ask = { onMiss: (m: MissedQuestion) => void };
 
 const panel = "rounded-2xl bg-white p-4 text-ink shadow-xl sm:p-5";
 const big = "app-press min-h-[52px] w-full rounded-xl px-4 py-3 text-base font-bold disabled:opacity-40";
@@ -25,23 +29,30 @@ function HintBox({ text, onHelp }: { text: string; onHelp: () => void }) {
   );
 }
 
-/** 문제 한 개. 맞힐 때까지 고를 수 있고, 맞히면 해설을 보여 준 뒤 넘어간다 */
-function Question({ q, doors, onHelp, onNext }: { q: RunQuestion; doors?: boolean; onHelp: () => void; onNext: () => void }) {
+/** 문제 한 개. 한 번 틀리면 다시 고르고, 두 번 틀리면 정답과 해설을 보여 준 뒤 넘어간다 */
+function Question({ q, doors, onHelp, onMiss, onNext }: { q: RunQuestion; doors?: boolean; onHelp: () => void; onNext: () => void } & Ask) {
   const [wrong, setWrong] = useState<string[]>([]);
-  const [solved, setSolved] = useState(false);
+  const [picks, setPicks] = useState(0); // 직접 고른 오답 수 (힌트로 지운 것은 빼고)
+  const [done, setDone] = useState<"" | "solved" | "shown">("");
   const [hinted, setHinted] = useState(false);
   const [msg, setMsg] = useState("");
 
   function pick(c: string) {
-    if (solved || wrong.includes(c)) return;
+    if (done || wrong.includes(c)) return;
     if (c === q.answer) {
+      playSound("right");
       setMsg("");
-      setSolved(true);
+      setDone("solved");
       return;
     }
-    setWrong((w) => [...w, c]);
-    setMsg(doors ? "막힌 길이에요! 다른 문을 골라 봐요." : "아쉬워요! 다시 생각해 봐요.");
+    playSound("wrong");
+    if (picks === 0) onMiss({ stem: q.stem, picked: c, answer: q.answer, explanation: q.explanation });
+    setPicks(picks + 1);
+    setWrong([...wrong, c]);
     onHelp();
+    // 두 번째 오답이거나 남은 보기가 정답뿐이면 찍게 하지 않고 이유를 알려 준다
+    if (picks === 1 || wrong.length + 1 === q.choices.length - 1) return setDone("shown");
+    setMsg(doors ? "막힌 길이에요! 다른 문을 골라 봐요." : "아쉬워요! 다시 생각해 봐요.");
   }
   function hint() {
     const c = q.choices.find((x) => x !== q.answer && !wrong.includes(x));
@@ -57,13 +68,13 @@ function Question({ q, doors, onHelp, onNext }: { q: RunQuestion; doors?: boolea
       <div className={`mt-4 grid gap-2.5 ${doors ? "grid-cols-3" : "sm:grid-cols-2"}`}>
         {q.choices.map((c) => {
           const out = wrong.includes(c);
-          const hit = solved && c === q.answer;
+          const hit = done !== "" && c === q.answer;
           return (
             <button
               key={c}
               type="button"
               onClick={() => pick(c)}
-              disabled={out || (solved && !hit)}
+              disabled={out || (done !== "" && !hit)}
               className={
                 doors
                   ? `app-press flex min-h-[9rem] flex-col items-center justify-center gap-2 rounded-t-[3rem] border-4 px-1.5 pb-3 pt-5 text-center text-sm font-bold leading-snug sm:text-base ${hit ? "border-green-600 bg-green-100" : "border-amber-900 bg-amber-100"} disabled:opacity-35`
@@ -76,9 +87,17 @@ function Question({ q, doors, onHelp, onNext }: { q: RunQuestion; doors?: boolea
           );
         })}
       </div>
-      {solved ? (
+      {done ? (
         <div role="status" className="mt-4">
-          <p className="rounded-xl bg-green-50 p-3 text-sm leading-relaxed"><b className="text-green-800">정답!</b> {q.explanation}</p>
+          {picks > 0 ? (
+            <div className={`rounded-xl p-4 leading-relaxed ${done === "shown" ? "bg-sun/25" : "bg-green-50"}`}>
+              <p className="font-bold">{done === "shown" ? <>괜찮아요! 정답은 “{q.answer}”</> : "맞혔어요!"}</p>
+              <p className="mt-2 flex items-center gap-1.5 text-sm font-bold"><Emoji3D e="💡" /> 왜 그럴까요?</p>
+              <p className="mt-1">{q.explanation}</p>
+            </div>
+          ) : (
+            <p className="rounded-xl bg-green-50 p-3 text-sm leading-relaxed"><b className="text-green-800">정답!</b> {q.explanation}</p>
+          )}
           <button type="button" autoFocus onClick={onNext} className={`${big} mt-3 bg-brand text-white`}>계속하기</button>
         </div>
       ) : (
@@ -103,18 +122,24 @@ function Steps({ now, total }: { now: number; total: number }) {
 export function Keypad({ code, onHelp, onDone, children }: { code: string; onHelp: () => void; onDone: () => void; children: ReactNode }) {
   const [typed, setTyped] = useState("");
   const [msg, setMsg] = useState("");
+  const [miss, setMiss] = useState(0);
   function press(d: string) {
     if (typed.length >= code.length) return;
     const next = typed + d;
     setMsg("");
-    if (next.length < code.length) return setTyped(next);
+    if (next.length < code.length) {
+      playSound("key");
+      return setTyped(next);
+    }
     if (next === code) {
       setTyped(next);
       onDone();
       return;
     }
     setTyped("");
-    setMsg("덜컹! 번호가 달라요. 다시 살펴봐요.");
+    playSound("wrong");
+    setMiss(miss + 1);
+    setMsg(miss > 0 ? "덜컹! 번호가 달라요. 그림 순서를 보고, 어려우면 힌트를 눌러 봐요." : "덜컹! 번호가 달라요. 다시 살펴봐요.");
     onHelp();
   }
   return (
@@ -138,7 +163,7 @@ export function Keypad({ code, onHelp, onDone, children }: { code: string; onHel
   );
 }
 
-export function LockRoom({ data, onHelp, onDone }: RoomProps<"lock">) {
+export function LockRoom({ data, onHelp, onMiss, onDone }: RoomProps<"lock"> & Ask) {
   const [step, setStep] = useState(0);
   const stickers = (
     <ul className="mb-3 flex justify-center gap-2">
@@ -155,7 +180,7 @@ export function LockRoom({ data, onHelp, onDone }: RoomProps<"lock">) {
       <>
         {stickers}
         <Steps now={step + 1} total={data.questions.length} />
-        <Question key={step} q={data.questions[step]} onHelp={onHelp} onNext={() => setStep(step + 1)} />
+        <Question key={step} q={data.questions[step]} onHelp={onHelp} onMiss={onMiss} onNext={() => setStep(step + 1)} />
       </>
     );
   return (
@@ -170,14 +195,14 @@ export function LockRoom({ data, onHelp, onDone }: RoomProps<"lock">) {
   );
 }
 
-export function DoorsRoom({ data, onHelp, onDone }: RoomProps<"doors">) {
+export function DoorsRoom({ data, onHelp, onMiss, onDone }: RoomProps<"doors"> & Ask) {
   const [step, setStep] = useState(0);
   const total = data.questions.length;
   return (
     <>
       <p aria-hidden className="mb-2 flex h-8 items-center justify-center gap-2">{Array.from({ length: total }, (_, i) => (i < step ? <Emoji3D key={i} e="👣" className="h-8 w-8" /> : <span key={i} className="h-3 w-3 rounded-full bg-white/40" />))}</p>
       <Steps now={step + 1} total={total} />
-      <Question key={step} doors q={data.questions[step]} onHelp={onHelp} onNext={() => (step + 1 < total ? setStep(step + 1) : onDone())} />
+      <Question key={step} doors q={data.questions[step]} onHelp={onHelp} onMiss={onMiss} onNext={() => (step + 1 < total ? setStep(step + 1) : onDone())} />
     </>
   );
 }
@@ -186,16 +211,22 @@ export function DoorsRoom({ data, onHelp, onDone }: RoomProps<"doors">) {
 function Sequence({ items, solution, inline, onHelp, onDone }: { items: string[]; solution: string[]; inline?: boolean; onHelp: () => void; onDone: () => void }) {
   const [picked, setPicked] = useState<number[]>([]);
   const [msg, setMsg] = useState("");
+  const [miss, setMiss] = useState(0);
   function toggle(i: number) {
     setMsg("");
     if (picked.includes(i)) return setPicked(picked.slice(0, picked.indexOf(i)));
     const next = [...picked, i];
     setPicked(next);
-    if (next.length < items.length) return;
+    if (next.length < items.length) return playSound("key");
     const bad = next.findIndex((n, k) => items[n] !== solution[k]);
     if (bad === -1) return onDone();
+    playSound("wrong");
     setPicked(next.slice(0, bad));
-    setMsg(bad === 0 ? "순서가 달라요. 처음부터 다시 눌러 봐요." : `앞의 ${bad}개는 맞았어요! 그다음부터 다시 눌러 봐요.`);
+    setMiss(miss + 1);
+    const good = bad === 0 ? "" : `앞의 ${bad}개는 맞았어요! `;
+    // 두 번째부터는 틀린 자리에 올 것을 알려 준다
+    if (miss > 0) setMsg(`${good}${bad + 1}번째는 “${solution[bad]}”`);
+    else setMsg(good ? `${good}그다음부터 다시 눌러 봐요.` : "순서가 달라요. 처음부터 다시 눌러 봐요.");
     onHelp();
   }
   return (
@@ -227,7 +258,7 @@ export function OrderRoom({ data, onHelp, onDone }: RoomProps<"order">) {
   );
 }
 
-export function WordRoom({ data, onHelp, onDone }: RoomProps<"word">) {
+export function WordRoom({ data, onHelp, onMiss, onDone }: RoomProps<"word"> & Ask) {
   const [step, setStep] = useState(0);
   const total = data.questions.length;
   if (step < total)
@@ -239,7 +270,7 @@ export function WordRoom({ data, onHelp, onDone }: RoomProps<"word">) {
           ))}
         </ul>
         <Steps now={step + 1} total={total} />
-        <Question key={step} q={data.questions[step]} onHelp={onHelp} onNext={() => setStep(step + 1)} />
+        <Question key={step} q={data.questions[step]} onHelp={onHelp} onMiss={onMiss} onNext={() => setStep(step + 1)} />
       </>
     );
   if (data.room.kind !== "word") return null;
@@ -256,13 +287,17 @@ export function WordRoom({ data, onHelp, onDone }: RoomProps<"word">) {
 export function MatchRoom({ data, onHelp, onDone }: RoomProps<"match">) {
   const [left, setLeft] = useState<string | null>(null);
   const [found, setFound] = useState<string[]>([]);
+  const [missed, setMissed] = useState<string[]>([]);
   const [msg, setMsg] = useState("");
   const answer = new Map(data.pairs);
   const doneRight = new Set(found.map((l) => answer.get(l)));
   function pickRight(r: string) {
     if (!left) return setMsg("왼쪽 카드를 먼저 골라요.");
     if (answer.get(left) !== r) {
-      setMsg("짝이 아니에요. 다시 찾아봐요!");
+      playSound("wrong");
+      // 같은 카드를 두 번 틀리면 짝을 알려 준다
+      setMsg(missed.includes(left) ? `“${left}”의 짝은 “${answer.get(left)}”` : `“${left}”의 짝은 “${r}”이 아니에요. 다시 찾아봐요!`.replace(/([가-힣])”이 아/, (m, ch: string) => ((ch.charCodeAt(0) - 0xac00) % 28 ? m : `${ch}”가 아`)));
+      setMissed([...missed, left]);
       setLeft(null);
       onHelp();
       return;
@@ -272,6 +307,7 @@ export function MatchRoom({ data, onHelp, onDone }: RoomProps<"match">) {
     setLeft(null);
     setMsg("");
     if (next.length === data.pairs.length) onDone();
+    else playSound("right");
   }
   const rest = data.pairs.find(([l]) => !found.includes(l));
   const cls = (state: "on" | "done" | "") => `${tile} w-full text-sm leading-snug sm:text-base ${state === "done" ? "border-green-600 bg-green-100" : state === "on" ? "border-brand bg-brand/10" : "border-ink/20 bg-white"}`;
@@ -282,7 +318,7 @@ export function MatchRoom({ data, onHelp, onDone }: RoomProps<"match">) {
       <div className="mt-4 grid grid-cols-2 gap-2.5">
         <div className="grid gap-2.5">
           {data.pairs.map(([l]) => (
-            <button key={l} type="button" disabled={found.includes(l)} aria-pressed={left === l} onClick={() => { setLeft(l); setMsg(""); }} className={cls(found.includes(l) ? "done" : left === l ? "on" : "")}>{l}</button>
+            <button key={l} type="button" disabled={found.includes(l)} aria-pressed={left === l} onClick={() => { playSound("key"); setLeft(l); setMsg(""); }} className={cls(found.includes(l) ? "done" : left === l ? "on" : "")}>{l}</button>
           ))}
         </div>
         <div className="grid gap-2.5">

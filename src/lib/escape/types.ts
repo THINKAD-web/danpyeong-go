@@ -35,4 +35,6 @@ export type EscapeGame = {
 };
 
 export type EscapeQuestion = { stem: string; answer: string; distractors: string[]; explanation: string };
+/** 틀린 문제 — 처음 고른 오답과 정답·해설 */
+export type MissedQuestion = { stem: string; picked: string; answer: string; explanation: string };
 export type EscapePools = Partial<Record<EscapeSubject, EscapeQuestion[]>>;

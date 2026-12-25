@@ -6,19 +6,20 @@ import { AppIcon } from "@/components/AppIcons";
 import { Emoji3D } from "@/components/Emoji3D";
 import { buildRun, formatTime, STAR_TITLES, starsFor, type RunRoom } from "@/lib/escape/engine";
 import { countEscape, readProgress, saveEscapeRecord, writeProgress, type EscapeProgress } from "@/lib/escape/records";
-import type { EscapeGame, EscapePools } from "@/lib/escape/types";
+import { playSound, setSound, soundOn } from "@/lib/escape/sound";
+import type { EscapeGame, EscapePools, MissedQuestion } from "@/lib/escape/types";
 import Backdrop from "../Backdrop";
 import { drawCertificate } from "./certificate";
 import { DoorsRoom, Keypad, LockRoom, MatchRoom, OrderRoom, WordRoom } from "./rooms";
 
 type Phase = "intro" | "enter" | "play" | "cleared" | "final" | "escaped";
 
-function RoomView(p: { data: RunRoom; onHelp: () => void; onDone: () => void }) {
-  const { data, ...rest } = p;
+function RoomView(p: { data: RunRoom; onHelp: () => void; onMiss: (m: MissedQuestion) => void; onDone: () => void }) {
+  const { data, onMiss, ...rest } = p;
   switch (data.kind) {
-    case "lock": return <LockRoom data={data} {...rest} />;
-    case "word": return <WordRoom data={data} {...rest} />;
-    case "doors": return <DoorsRoom data={data} {...rest} />;
+    case "lock": return <LockRoom data={data} onMiss={onMiss} {...rest} />;
+    case "word": return <WordRoom data={data} onMiss={onMiss} {...rest} />;
+    case "doors": return <DoorsRoom data={data} onMiss={onMiss} {...rest} />;
     case "order": return <OrderRoom data={data} {...rest} />;
     case "match": return <MatchRoom data={data} {...rest} />;
   }
@@ -44,11 +45,14 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
   const [sec, setSec] = useState(0);
   const [saved, setSaved] = useState<EscapeProgress | null>(null);
   const [shareMsg, setShareMsg] = useState("");
+  const [missed, setMissed] = useState<MissedQuestion[]>([]);
+  const [sound, setSoundState] = useState(true);
   const secRef = useRef(0);
   const topRef = useRef<HTMLDivElement>(null);
   const run = useMemo(() => (seed ? buildRun(game, pools, seed) : null), [game, pools, seed]);
 
   useEffect(() => setSaved(readProgress(game.id)), [game.id]);
+  useEffect(() => setSoundState(soundOn()), []);
 
   const ticking = phase !== "intro" && phase !== "escaped";
   useEffect(() => {
@@ -62,19 +66,23 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
   }, [ticking]);
 
   useEffect(() => {
-    if (ticking && seed) writeProgress(game.id, { seed, room, helps, sec: secRef.current });
-  }, [ticking, game.id, seed, room, helps]);
+    if (ticking && seed) writeProgress(game.id, { seed, room, helps, missed, sec: secRef.current });
+  }, [ticking, game.id, seed, room, helps, missed]);
 
   useEffect(() => {
     topRef.current?.scrollIntoView({ block: "start" });
   }, [phase, room]);
 
   const help = useCallback(() => setHelps((h) => h + 1), []);
+  // 방을 다시 시작해 같은 문제를 또 틀려도 한 번만 남긴다
+  const miss = useCallback((m: MissedQuestion) => setMissed((list) => (list.some((x) => x.stem === m.stem) ? list : [...list, m])), []);
 
   function start(p: EscapeProgress | null) {
     secRef.current = p?.sec ?? 0;
     setSec(secRef.current);
     setHelps(p?.helps ?? 0);
+    setMissed(p?.missed ?? []);
+    playSound("door");
     setRoom(p?.room ?? 0);
     setSeed(p?.seed ?? 1 + Math.floor(Math.random() * 2_000_000_000));
     setShareMsg("");
@@ -83,10 +91,12 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
   }
   function clearRoom() {
     // 단서를 얻은 순간 저장되도록 방 번호를 먼저 올린다
+    playSound("clue");
     setRoom((r) => r + 1);
     setPhase("cleared");
   }
   function escape() {
+    playSound("win");
     writeProgress(game.id, null);
     setSaved(null);
     countEscape(game.id, "clear");
@@ -139,6 +149,17 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
               <span className="sr-only">걸린 시간</span><Emoji3D e="⏱️" className="mr-1 h-5 w-5" />{Math.floor(sec / 60)}:{String(sec % 60).padStart(2, "0")} <Emoji3D e="💡" className="ml-2 h-5 w-5" /> <span className="sr-only">힌트와 오답</span>{helps}
             </p>
           )}
+          <button
+            type="button"
+            aria-label={sound ? "소리 끄기" : "소리 켜기"}
+            onClick={() => {
+              setSound(!sound);
+              setSoundState(!sound);
+            }}
+            className="app-press -mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+          >
+            <AppIcon name={sound ? "sound" : "mute"} />
+          </button>
         </div>
 
         {phase === "intro" && (
@@ -183,11 +204,11 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
         {phase === "enter" && scene && (
           <div className="space-y-4">
             <Say game={game}>{scene.intro}</Say>
-            <button type="button" onClick={() => setPhase("play")} className={primary}>방 조사하기</button>
+            <button type="button" onClick={() => { playSound("door"); setPhase("play"); }} className={primary}>방 조사하기</button>
           </div>
         )}
 
-        {phase === "play" && run && <RoomView key={`${seed}-${room}`} data={run.rooms[room]} onHelp={help} onDone={clearRoom} />}
+        {phase === "play" && run && <RoomView key={`${seed}-${room}`} data={run.rooms[room]} onHelp={help} onMiss={miss} onDone={clearRoom} />}
 
         {phase === "cleared" && run && scene && (
           <div className="space-y-4" role="status">
@@ -225,6 +246,21 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
             <p className="text-2xl font-bold text-sun">{STAR_TITLES[stars]}</p>
             <p className="font-bold">걸린 시간 {formatTime(sec)} · 힌트와 오답 {helps}번</p>
             <div className="text-left"><Say game={game}>{game.ending}</Say></div>
+            {missed.length > 0 && (
+              <details className="rounded-2xl bg-white text-left text-ink shadow-xl">
+                <summary className="flex min-h-[56px] cursor-pointer items-center gap-2 px-4 font-bold"><Emoji3D e="💡" className="h-8 w-8" />틀린 문제 다시 보기 ({missed.length}개)</summary>
+                <ol className="divide-y divide-ink/10 px-4">
+                  {missed.map((m) => (
+                    <li key={m.stem} className="space-y-1.5 py-4 leading-relaxed">
+                      <p className="whitespace-pre-line font-bold">{m.stem}</p>
+                      <p className="text-sm text-ink/70">내가 고른 답: {m.picked}</p>
+                      <p className="font-bold text-green-800">정답: {m.answer}</p>
+                      <p className="rounded-xl bg-ink/5 p-3 text-sm">{m.explanation}</p>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
             <div className="space-y-3">
               <button type="button" onClick={share} className={primary}>탈출 인증서 자랑하기</button>
               {shareMsg && <p role="status" className="text-sm font-bold">{shareMsg}</p>}
