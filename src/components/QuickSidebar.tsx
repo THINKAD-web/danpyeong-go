@@ -27,6 +27,7 @@ const SECTIONS: { title: string; items: { href: string; label: string; icon: App
     title: "선생님",
     items: [
       { href: "/teacher", label: "내 단원평가", icon: "clipboard" },
+      { href: "/print", label: "인쇄용 학습지", icon: "print" },
       { href: "/demo", label: "샘플 문항 보기", icon: "eye" },
       { href: "/pricing", label: "멤버십", icon: "star" },
       { href: "/teacher/help", label: "도움말", icon: "help" },

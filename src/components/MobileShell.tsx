@@ -25,6 +25,7 @@ const BARS: Record<string, { title: string; back?: string }> = {
   "/practice/records": { title: "내 기록" },
   "/daily": { title: "오늘의 5문제", back: "/" },
   "/review": { title: "지난 학년 총정리", back: "/" },
+  "/print": { title: "인쇄용 학습지", back: "/" },
   "/escape": { title: "방탈출", back: "/" },
   "/play": { title: "코드로 응시" },
   "/demo": { title: "샘플 문항", back: "/" },

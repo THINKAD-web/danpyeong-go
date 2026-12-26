@@ -24,6 +24,7 @@
     "verify:practice-records": "tsx scripts/verify-practice-records.ts",
     "verify:daily": "tsx scripts/verify-daily.ts",
     "verify:review": "tsx scripts/verify-review.ts",
+    "verify:print": "tsx scripts/verify-print.ts",
     "verify:event": "tsx scripts/verify-event.ts",
     "verify:escape-rooms": "tsx scripts/verify-escape-rooms.ts",
     "verify:exam-draft": "tsx scripts/verify-exam-draft.ts",
