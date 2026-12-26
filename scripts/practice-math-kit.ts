@@ -73,6 +73,23 @@ export const dec = (hundredths: number) => {
 export const nameNeun = (name: string) => ((name.charCodeAt(name.length - 1) - 0xac00) % 28 !== 0 ? `${name}이는` : `${name}는`);
 export const NAMES = ["민준", "서연", "지호", "하윤", "도윤", "서아", "예준", "지유", "시우", "하은", "주원", "수아", "건우", "윤서"];
 
+export const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+/** 기약분수(대분수) */
+export const low = (n: number, d: number) => frac(n / gcd(n, d), d / gcd(n, d));
+/** 조건에 맞는 수가 나올 때까지 다시 뽑는다 */
+export function until<T>(r: Rng, make: (r: Rng) => T, ok: (v: T) => boolean): T {
+  for (let i = 0; i < 5000; i++) {
+    const v = make(r);
+    if (ok(v)) return v;
+  }
+  throw new Error("조건에 맞는 수를 찾지 못함");
+}
+/** 이름 뒤 주어 조사: 도윤이가 / 지호가 */
+export const nameGa = (n: string) => ((n.charCodeAt(n.length - 1) - 0xac00) % 28 ? `${n}이가` : `${n}가`);
+/** 이름 + 네/의 앞: 도윤이의 / 지호의 */
+export const nameUi = (n: string) => ((n.charCodeAt(n.length - 1) - 0xac00) % 28 ? `${n}이의` : `${n}의`);
+export const shuffled = <T,>(r: Rng, arr: readonly T[]): T[] => arr.map((x) => [r(), x] as const).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+
 export type UnitDef = { tpl: Record<Level, Tpl[]>; fixed?: Item[]; extra?: Item[] };
 export const TARGET: Record<Level, number> = { E: 6, M: 7, H: 7 };
 
