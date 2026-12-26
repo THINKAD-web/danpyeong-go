@@ -11,7 +11,7 @@
 import { writeFileSync } from "fs";
 import { join } from "path";
 import { CURRICULUM } from "../src/lib/curriculum";
-import { type Level, type Item, type Tpl, int, pick, q, gwa, eul, eun, iga, frac, bigKo, dec, nameNeun, NAMES, type UnitDef, buildUnit } from "./practice-math-kit";
+import { type Level, type Item, type Tpl, int, pick, q, gwa, eul, eun, iga, frac, bigKo, dec, nameNeun, NAMES, type UnitDef, buildUnit, turns, until } from "./practice-math-kit";
 
 // ══════════════════════════════════════════════════════════
 // 3학년 1학기
@@ -325,18 +325,28 @@ const g3t2u1: Record<Level, Tpl[]> = {
 const g3t2u2: Record<Level, Tpl[]> = {
   E: [
     (r) => {
-      const b = int(r, 2, 9), c = int(r, 11, 30), a = b * c;
-      if (a > 99) return q("E", `${b * 10} ÷ ${b} = □`, 10, [b, 100, 1], `${b} × 10 = ${b * 10}이므로 ${b * 10} ÷ ${b} = 10입니다.`);
+      const [b, c] = until(r, (r) => [int(r, 2, 8), int(r, 11, 48)], ([b, c]) => b * c <= 99 && c % 10 !== 0);
+      const a = b * c;
       return q("E", `${a} ÷ ${b} = □`, c, [c + 1, c - 1, c + 10, b], `${b} × ${c} = ${a}이므로 ${a} ÷ ${b} = ${c}입니다.`);
     },
-    (r) => {
-      const b = int(r, 2, 9), t = int(r, 2, 9) * 10 * b;
-      if (t > 99) {
-        const tt = b * 10;
-        return q("E", `${tt} ÷ ${b} = □`, 10, [b, 100, 1], `${b} × 10 = ${tt}이므로 ${tt} ÷ ${b} = 10입니다.`);
-      }
-      return q("E", `${t} ÷ ${b} = □`, t / b, [t / b + 10, t / b / 10, t / b + 1, b], `${t / 10} ÷ ${b} = ${t / 10 / b}이고 ${t}${eun(t)} ${t / 10}의 10배이므로 몫도 10배인 ${t / b}입니다.`);
-    },
+    (() => {
+      const next = turns([60, 3, 0], [80, 2, 1], [90, 3, 0], [60, 2, 1]);
+      return () => {
+        const [t, b, story] = next();
+        const c = t / b;
+        const stem = story ? `색종이 ${t}장을 ${b}명이 똑같이 나누어 가지려고 합니다. 한 명이 몇 장씩 가지게 되나요?` : `${t} ÷ ${b} = □`;
+        const u = story ? "장" : "";
+        return q("E", stem, `${c}${u}`, [`${c + 10}${u}`, `${c / 10}${u}`, `${c + 1}${u}`], `${t / 10} ÷ ${b} = ${c / 10}이고 ${t}${eun(t)} ${t / 10}의 10배이므로 몫도 10배인 ${c}입니다.`);
+      };
+    })(),
+    (() => {
+      const next = turns(6, 8, 4, 9);
+      return () => {
+        const b = next();
+        const ro = b % 10 === 3 || b % 10 === 6 ? "으로" : "로";
+        return q("E", `어떤 수를 ${b}${ro} 나누었습니다. 나머지가 될 수 없는 수는 무엇인가요?`, b, [b - 1, b - 2, 1], `나머지는 나누는 수보다 항상 작아요. ${b}${ro} 나누면 나머지는 ${b}보다 작아야 하므로 ${b}${eun(b)} 나머지가 될 수 없어요.`);
+      };
+    })(),
   ],
   M: [
     (r) => {
@@ -345,8 +355,8 @@ const g3t2u2: Record<Level, Tpl[]> = {
       return q("M", `${a} ÷ ${b}의 몫과 나머지를 구하세요.`, `몫 ${qn}, 나머지 ${rem}`, [`몫 ${qn + 1}, 나머지 ${rem}`, `몫 ${qn}, 나머지 ${rem + b > a ? rem + 1 : rem + b}`, `몫 ${qn - 1}, 나머지 ${rem + b}`, `몫 ${qn}, 나머지 ${(rem % (b - 1)) + 1 === rem ? rem + 1 : (rem % (b - 1)) + 1}`], `${b} × ${qn} = ${b * qn}이고 ${a} - ${b * qn} = ${rem}이에요. 나머지 ${rem}${eun(rem)} ${b}보다 작으므로 몫 ${qn}, 나머지 ${rem}입니다.`);
     },
     (r) => {
-      const b = int(r, 3, 8), c = int(r, 21, 99), a = b * c;
-      if (a > 999) return q("M", `${b * 50} ÷ ${b} = □`, 50, [5, 500, 49], `${b} × 50 = ${b * 50}이므로 ${b * 50} ÷ ${b} = 50입니다.`);
+      const [b, c] = until(r, (r) => [int(r, 3, 8), int(r, 21, 99)], ([b, c]) => b * c >= 100);
+      const a = b * c;
       return q("M", `${a} ÷ ${b} = □`, c, [c + 10, c - 1, c + 1, c * 10], `백의 자리부터 차례로 나누어요. ${b} × ${c} = ${a}이므로 ${a} ÷ ${b} = ${c}입니다.`);
     },
   ],
@@ -359,7 +369,7 @@ const g3t2u2: Record<Level, Tpl[]> = {
     (r) => {
       const b = int(r, 3, 9), qn = int(r, 8, 30), rem = int(r, 1, b - 1);
       const a = b * qn + rem;
-      return q("H", `어떤 수를 ${b}로 나누었더니 몫이 ${qn}이고 나머지가 ${rem}이었습니다. 어떤 수는 얼마인가요?`, a, [b * qn, a + b, b * qn - rem, a - 1], `나누는 수 × 몫 + 나머지 = 나누어지는 수예요. ${b} × ${qn} + ${rem} = ${a}입니다.`);
+      return q("H", `어떤 수를 ${b}로 나누었더니 몫이 ${qn}이고 나머지가 ${rem}${[2, 4, 5, 9].includes(rem % 10) ? "였" : "이었"}습니다. 어떤 수는 얼마인가요?`, a, [b * qn, a + b, b * qn - rem, a - 1], `나누는 수 × 몫 + 나머지 = 나누어지는 수예요. ${b} × ${qn} + ${rem} = ${a}입니다.`);
     },
     (r) => {
       const b = int(r, 3, 6), qn = int(r, 8, 16), rem = int(r, 1, b - 1);
@@ -489,38 +499,61 @@ const g3t2u5: Record<Level, Tpl[]> = {
 };
 
 const FRUITS = ["사과", "배", "귤", "포도", "딸기", "바나나"];
+const cowTotals = new Set<number>();
 const g3t2u6: Record<Level, Tpl[]> = {
   E: [
-    (r) => {
-      const vals = FRUITS.slice(0, 4).map(() => int(r, 3, 12));
-      if (new Set(vals).size < 4) vals[3] = Math.max(...vals) + 1;
-      const best = FRUITS[vals.indexOf(Math.max(...vals))];
-      const table = FRUITS.slice(0, 4).map((f, i) => `${f} ${vals[i]}명`).join(", ");
-      return q("E", `반 학생들이 좋아하는 과일을 조사한 표입니다.\n\n${table}\n\n가장 많은 학생이 좋아하는 과일은 무엇인가요?`, best, FRUITS.slice(0, 4).filter((f) => f !== best), `학생 수가 가장 큰 과일을 찾아요. 가장 많은 학생이 좋아하는 과일은 ${best}(${Math.max(...vals)}명)입니다.`);
-    },
+    (() => {
+      const next = turns(
+        { topic: "과일", names: FRUITS.slice(0, 4), ask: "most" },
+        { topic: "운동", names: ["축구", "야구", "농구", "피구"], ask: "least" },
+        { topic: "동물", names: ["강아지", "고양이", "토끼", "햄스터"], ask: "sum" },
+      );
+      return (r) => {
+        const { topic, names, ask } = next();
+        const vals = until(r, (r) => names.map(() => int(r, 3, 12)), (v) => new Set(v).size === 4);
+        const head = `반 학생들이 좋아하는 ${topic}을 조사한 표입니다.\n\n${names.map((f, i) => `${f} ${vals[i]}명`).join(", ")}\n\n`;
+        if (ask === "sum") {
+          const t = vals.reduce((a, b) => a + b, 0);
+          return q("E", `${head}조사한 학생은 모두 몇 명인가요?`, `${t}명`, [`${t - vals[3]}명`, `${Math.max(...vals)}명`, `${t + 10}명`], `표에 적힌 학생 수를 모두 더해요. ${vals.join(" + ")} = ${t}이므로 ${t}명입니다.`);
+        }
+        const word = ask === "most" ? "많은" : "적은";
+        const v = ask === "most" ? Math.max(...vals) : Math.min(...vals);
+        const best = names[vals.indexOf(v)];
+        return q("E", `${head}가장 ${word} 학생이 좋아하는 ${topic}은 무엇인가요?`, best, names.filter((f) => f !== best), `학생 수가 가장 ${word} ${topic}을 찾아요. 가장 ${word} 학생이 좋아하는 ${topic}은 ${best}(${v}명)입니다.`);
+      };
+    })(),
     (r) => {
       const big = int(r, 1, 5), small = int(r, 1, 9);
       return q("E", `그림그래프에서 큰 그림은 10명, 작은 그림은 1명을 나타냅니다. 큰 그림 ${big}개와 작은 그림 ${small}개는 몇 명인가요?`, `${big * 10 + small}명`, [`${big + small}명`, `${small * 10 + big}명`, `${big * 10}명`, `${big * 10 + small + 10}명`], `큰 그림 ${big}개는 ${big * 10}명, 작은 그림 ${small}개는 ${small}명이에요. 모두 ${big * 10 + small}명입니다.`);
     },
   ],
   M: [
-    (r) => {
-      const vals = [int(r, 4, 9), int(r, 4, 9), int(r, 4, 9)];
-      const x = int(r, 2, 9);
-      const total = vals[0] + vals[1] + vals[2] + x;
-      return q("M", `좋아하는 계절을 조사한 표입니다.\n\n봄 ${vals[0]}명, 여름 ${vals[1]}명, 가을 □명, 겨울 ${vals[2]}명, 합계 ${total}명\n\n가을을 좋아하는 학생은 몇 명인가요?`, `${x}명`, [`${x + 1}명`, `${total - vals[0] - vals[1]}명`, `${x + 2}명`, `${total}명`], `합계에서 나머지 계절의 학생 수를 빼요. ${total} - ${vals[0]} - ${vals[1]} - ${vals[2]} = ${x}이므로 ${x}명입니다.`);
-    },
-    (r) => {
-      const a = int(r, 12, 40), b = int(r, 12, 40);
-      if (a === b) return q("M", `그림그래프에서 큰 그림은 10권, 작은 그림은 1권을 나타냅니다. 큰 그림 2개와 작은 그림 3개는 몇 권인가요?`, "23권", ["5권", "32권", "20권"], "큰 그림 2개는 20권, 작은 그림 3개는 3권, 모두 23권입니다.");
-      return q("M", `마을별 학생 수를 조사했더니 가 마을은 ${a}명, 나 마을은 ${b}명이었습니다. 어느 마을 학생이 몇 명 더 많은가요?`, `${a > b ? "가" : "나"} 마을, ${Math.abs(a - b)}명`, [`${a > b ? "나" : "가"} 마을, ${Math.abs(a - b)}명`, `${a > b ? "가" : "나"} 마을, ${a + b}명`, `${a > b ? "가" : "나"} 마을, ${Math.abs(a - b) + 1}명`], `${Math.max(a, b)} - ${Math.min(a, b)} = ${Math.abs(a - b)}이므로 ${a > b ? "가" : "나"} 마을 학생이 ${Math.abs(a - b)}명 더 많아요.`);
-    },
+    (() => {
+      const next = turns(2, 0, 3, 1);
+      return (r) => {
+        const names = ["봄", "여름", "가을", "겨울"];
+        const hole = next();
+        const v = until(r, (r) => names.map(() => int(r, 3, 9)), (v) => new Set(v).size === 4);
+        const x = v[hole], known = v.filter((_, i) => i !== hole), total = v.reduce((a, b) => a + b, 0);
+        return q("M", `좋아하는 계절을 조사한 표입니다.\n\n${names.map((n, i) => `${n} ${i === hole ? "□" : v[i]}명`).join(", ")}, 합계 ${total}명\n\n${names[hole]}을 좋아하는 학생은 몇 명인가요?`, `${x}명`, [`${x + 1}명`, `${total - known[0] - known[1]}명`, `${x + 2}명`, `${total}명`], `합계에서 나머지 계절의 학생 수를 빼요. ${total} - ${known.join(" - ")} = ${x}이므로 ${x}명입니다.`);
+      };
+    })(),
+    (() => {
+      const next = turns(["가", "나"], ["나", "가"], ["가", "나"]);
+      return (r) => {
+        const [more, less] = next();
+        const [hi, lo] = until(r, (r) => [int(r, 18, 45), int(r, 12, 40)], ([h, l]) => h - l >= 3);
+        const a = more === "가" ? hi : lo, b = more === "가" ? lo : hi, d = hi - lo;
+        return q("M", `마을별 학생 수를 조사했더니 가 마을은 ${a}명, 나 마을은 ${b}명이었습니다. 어느 마을 학생이 몇 명 더 많은가요?`, `${more} 마을, ${d}명`, [`${less} 마을, ${d}명`, `${more} 마을, ${a + b}명`, `${more} 마을, ${d + 1}명`], `${hi} - ${lo} = ${d}이므로 ${more} 마을 학생이 ${d}명 더 많아요.`);
+      };
+    })(),
   ],
   H: [
     (r) => {
-      const v = [int(r, 21, 45), int(r, 21, 45), int(r, 21, 45)];
-      if ((v[0] + v[1] + v[2]) % 10 === 0) v[2] += 3; // 작은 그림 0개가 되지 않게
+      // 작은 그림이 0개가 되거나 앞에서 낸 합과 같아지지 않게
+      const v = until(r, (r) => [int(r, 21, 45), int(r, 21, 45), int(r, 21, 45)], (v) => { const t = v[0] + v[1] + v[2]; return t % 10 !== 0 && new Set(v).size === 3 && !cowTotals.has(t); });
       const t = v[0] + v[1] + v[2];
+      cowTotals.add(t);
       const big = Math.floor(t / 10), small = t % 10;
       return q("H", `세 마을에서 기르는 소의 수가 각각 ${v[0]}마리, ${v[1]}마리, ${v[2]}마리입니다. 세 마을의 소를 모두 그림그래프로 나타낼 때, 큰 그림이 10마리, 작은 그림이 1마리라면 큰 그림과 작은 그림은 각각 몇 개를 그려야 하나요?`, `큰 그림 ${big}개, 작은 그림 ${small}개`, [`큰 그림 ${small}개, 작은 그림 ${big}개`, `큰 그림 ${big - 1}개, 작은 그림 ${small + 10}개`, `큰 그림 ${big + 1}개, 작은 그림 ${small}개`], `소는 모두 ${v[0]} + ${v[1]} + ${v[2]} = ${t}(마리)예요. ${t} = 10 × ${big} + ${small}이므로 큰 그림 ${big}개, 작은 그림 ${small}개를 그려요.`);
     },
@@ -659,7 +692,7 @@ const g4t1u3: Record<Level, Tpl[]> = {
       const b = int(r, 12, 35), qn = int(r, 11, 28), rem = int(r, 1, b - 1);
       const a = b * qn + rem;
       if (a > 999) return q("H", `어떤 수를 25로 나누었더니 몫이 13, 나머지가 7이었습니다. 어떤 수는 얼마인가요?`, 332, [325, 357, 318], "25 × 13 + 7 = 332이므로 어떤 수는 332입니다.");
-      return q("H", `어떤 수를 ${b}로 나누었더니 몫이 ${qn}, 나머지가 ${rem}이었습니다. 어떤 수는 얼마인가요?`, a, [b * qn, a + b, b * qn - rem, a + 10], `나누는 수 × 몫 + 나머지 = 어떤 수예요. ${b} × ${qn} + ${rem} = ${a}입니다.`);
+      return q("H", `어떤 수를 ${b}로 나누었더니 몫이 ${qn}, 나머지가 ${rem}${[2, 4, 5, 9].includes(rem % 10) ? "였" : "이었"}습니다. 어떤 수는 얼마인가요?`, a, [b * qn, a + b, b * qn - rem, a + 10], `나누는 수 × 몫 + 나머지 = 어떤 수예요. ${b} × ${qn} + ${rem} = ${a}입니다.`);
     },
     (r) => {
       const price = int(r, 15, 45) * 10, n = int(r, 12, 35);
@@ -968,47 +1001,77 @@ const g4t2u4: Record<Level, Tpl[]> = {
   ],
 };
 
+const warmest = turns(0, 3, 1, 2); // 가장 많이 오른 구간이 한곳에 몰리지 않게
+const sunflowers = new Set<number>();
 const g4t2u5: Record<Level, Tpl[]> = {
   E: [
+    ...(["up", "down", "peak"] as const).map((kind): Tpl => (r) => {
+      const inc = () => int(r, 1, 4);
+      const t = [kind === "down" ? int(r, 18, 22) : int(r, 5, 9), 0, 0, 0, 0];
+      for (let i = 1; i < 5; i++) t[i] = t[i - 1] + (kind === "up" || (kind === "peak" && i < 3) ? inc() : -int(r, 1, kind === "peak" ? 2 : 4));
+      const [what, times] = {
+        up: ["교실의 온도", ["오전 9시", "10시", "11시", "낮 12시", "오후 1시"]],
+        down: ["운동장의 기온", ["오후 3시", "오후 4시", "오후 5시", "오후 6시", "오후 7시"]],
+        peak: ["마당의 기온", ["낮 12시", "오후 1시", "오후 2시", "오후 3시", "오후 4시"]],
+      }[kind] as [string, string[]];
+      const [a, why] = {
+        up: ["계속 올라갔다", "꺾은선이 오른쪽 위로 계속 올라가요."],
+        down: ["계속 내려갔다", "꺾은선이 오른쪽 아래로 계속 내려가요."],
+        peak: ["올라갔다가 내려갔다", `오후 2시까지 올라가다가 그 뒤로 내려가요.`],
+      }[kind];
+      const word = what.endsWith("온도") ? "온도는" : "기온은";
+      return q("E", `어느 날 ${what}${what.endsWith("온도") ? "를" : "을"} 1시간마다 재어 꺾은선그래프로 나타냈습니다.\n\n${times.map((x, i) => `${x} ${t[i]}도`).join(", ")}\n\n${word} 시간이 지날수록 어떻게 변했나요?`, a, ["계속 올라갔다", "계속 내려갔다", "변하지 않았다", "올라갔다가 내려갔다"], `${t.join("도 → ")}도로 변했어요. ${why}`);
+    }),
     (r) => {
-      const t = [int(r, 5, 9), 0, 0, 0, 0];
-      for (let i = 1; i < 5; i++) t[i] = t[i - 1] + int(r, 1, 4);
-      return q("E", `어느 날 교실의 온도를 1시간마다 재어 꺾은선그래프로 나타냈습니다.\n\n오전 9시 ${t[0]}도, 10시 ${t[1]}도, 11시 ${t[2]}도, 낮 12시 ${t[3]}도, 오후 1시 ${t[4]}도\n\n온도는 시간이 지날수록 어떻게 변했나요?`, "계속 올라갔다", ["계속 내려갔다", "변하지 않았다", "올라갔다가 내려갔다"], `${t.join("도 → ")}도로 온도가 계속 올라갔어요. 꺾은선이 오른쪽 위로 계속 올라가요.`);
+      const t = [int(r, 6, 9), 0, 0, 0, 0];
+      const ch = [int(r, 2, 4), int(r, 1, 3), int(r, 2, 4), -int(r, 2, 4)];
+      for (let i = 1; i < 5; i++) t[i] = t[i - 1] + ch[i - 1];
+      const times = ["오전 11시", "낮 12시", "오후 1시", "오후 2시", "오후 3시"];
+      return q("E", `어느 날 온실의 온도를 1시간마다 재어 꺾은선그래프로 나타냈습니다.\n\n${times.map((x, i) => `${x} ${t[i]}도`).join(", ")}\n\n온도가 가장 높은 때는 언제인가요?`, times[3], [times[4], times[2], times[0]], `점이 가장 높이 찍힌 때를 찾아요. 오후 2시에 ${t[3]}도로 가장 높아요.`);
     },
+    () => q("E", "꺾은선그래프에서 세로 눈금 5칸이 10도를 나타냅니다. 세로 눈금 한 칸은 몇 도를 나타내나요?", "2도", ["5도", "10도", "50도"], "5칸이 10도이므로 한 칸은 10 ÷ 5 = 2, 2도를 나타내요."),
+    () => q("E", "다음 중 꺾은선그래프로 나타내기에 가장 알맞은 것은 무엇인가요?", "하루 동안 교실의 온도 변화", ["우리 반 학생들이 좋아하는 과일", "마을별 학생 수", "학급 문고의 종류별 책 수"], "꺾은선그래프는 시간에 따라 변하는 모습을 나타내기에 알맞아요. 종류별로 수를 비교할 때는 막대그래프가 알맞아요."),
   ],
   M: [
     (r) => {
       const t = [int(r, 4, 9), 0, 0, 0, 0];
       const inc = [int(r, 1, 3), int(r, 1, 3), int(r, 1, 3), int(r, 1, 3)];
-      const big = int(r, 0, 3);
+      const big = warmest();
       inc[big] = 6;
       for (let i = 1; i < 5; i++) t[i] = t[i - 1] + inc[i - 1];
       const labels = ["오전 9시", "오전 10시", "오전 11시", "낮 12시", "오후 1시"];
       return q("M", `운동장의 기온을 조사한 꺾은선그래프의 내용입니다.\n\n${labels.map((l, i) => `${l} ${t[i]}도`).join(", ")}\n\n기온이 가장 많이 오른 때는 언제와 언제 사이인가요?`, `${labels[big]}와 ${labels[big + 1]} 사이`, [0, 1, 2, 3].filter((i) => i !== big).map((i) => `${labels[i]}와 ${labels[i + 1]} 사이`), `각 구간의 변화를 계산하면 ${inc.join("도, ")}도예요. ${labels[big]}와 ${labels[big + 1]} 사이에 6도로 가장 많이 올랐어요. 꺾은선이 가장 많이 기울어진 곳이에요.`);
     },
     (r) => {
-      const a = int(r, 3, 15) * 2, b = a + int(r, 2, 6) * 2;
+      const [a, b] = until(r, (r) => { const a = int(r, 3, 15) * 2; return [a, a + int(r, 2, 6) * 2]; }, ([a, b]) => !sunflowers.has(a + b));
+      sunflowers.add(a + b);
       const mid = (a + b) / 2;
       return q("M", `해바라기의 키를 매주 월요일에 재어 꺾은선그래프로 나타냈습니다. 첫째 주 월요일에 ${a}cm, 둘째 주 월요일에 ${b}cm였다면, 그 사이 목요일쯤의 키는 약 몇 cm였다고 예상할 수 있나요?`, `약 ${mid}cm`, [`약 ${a}cm`, `약 ${b}cm`, `약 ${a + b}cm`, `약 ${mid + 2}cm`], `목요일은 두 월요일의 중간쯤이에요. 꺾은선에서 두 점의 가운데 값을 읽으면 (${a} + ${b}) ÷ 2 = ${mid}, 약 ${mid}cm입니다.`);
     },
   ],
   H: [
-    (r) => {
-      const v = [int(r, 120, 160), 0, 0, 0];
-      const ch = [int(r, -15, 25), int(r, -15, 25), int(r, -15, 25)];
-      for (let i = 1; i < 4; i++) v[i] = v[i - 1] + ch[i - 1];
-      const diff = v[3] - v[0];
-      if (diff === 0) v[3] += 7;
-      const d2 = v[3] - v[0];
-      return q("H", `어느 가게의 월별 아이스크림 판매량을 꺾은선그래프로 나타냈습니다.\n\n3월 ${v[0]}개, 4월 ${v[1]}개, 5월 ${v[2]}개, 6월 ${v[3]}개\n\n3월과 6월의 판매량은 몇 개 차이가 나나요?`, `${Math.abs(d2)}개`, [`${Math.abs(d2) + 10}개`, `${v[3]}개`, `${Math.abs(v[2] - v[0]) === Math.abs(d2) ? Math.abs(d2) + 5 : Math.abs(v[2] - v[0])}개`, `${Math.abs(d2) + 1}개`], `${Math.max(v[0], v[3])} - ${Math.min(v[0], v[3])} = ${Math.abs(d2)}이므로 ${Math.abs(d2)}개 차이가 나요.`);
-    },
-    (r) => {
-      const v = [int(r, 20, 35), 0, 0, 0, 0];
-      const days = ["월요일", "화요일", "수요일", "목요일", "금요일"];
-      const ch = [int(r, 2, 6), -int(r, 2, 6), int(r, 2, 6), int(r, 7, 9)];
-      for (let i = 1; i < 5; i++) v[i] = v[i - 1] + ch[i - 1];
-      return q("H", `도서관을 찾은 학생 수를 요일별로 조사하여 꺾은선그래프로 나타냈습니다.\n\n${days.map((d, i) => `${d} ${v[i]}명`).join(", ")}\n\n전날보다 학생 수가 줄어든 요일은 언제인가요?`, "수요일", ["화요일", "목요일", "금요일"], `화요일 ${v[1]}명에서 수요일 ${v[2]}명으로 ${-ch[1]}명 줄었어요. 나머지 요일은 모두 전날보다 늘었어요.`);
-    },
+    (() => {
+      const next = turns("ends", "range");
+      return (r) => {
+        const months = ["3월", "4월", "5월", "6월"];
+        const ask = next();
+        const v = until(r, (r) => { const v = [int(r, 120, 160)]; for (let i = 1; i < 4; i++) v.push(v[i - 1] + int(r, -15, 25)); return v; }, (v) => new Set(v).size === 4 && Math.abs(v[3] - v[0]) >= 5 && Math.max(...v) - Math.min(...v) !== Math.abs(v[3] - v[0]));
+        const hi = Math.max(...v), lo = Math.min(...v), ends = Math.abs(v[3] - v[0]), range = hi - lo;
+        const head = `어느 가게의 월별 아이스크림 판매량을 꺾은선그래프로 나타냈습니다.\n\n${months.map((m, i) => `${m} ${v[i]}개`).join(", ")}\n\n`;
+        if (ask === "ends") return q("H", `${head}3월과 6월의 판매량은 몇 개 차이가 나나요?`, `${ends}개`, [`${range}개`, `${v[3]}개`, `${ends + 10}개`], `${Math.max(v[0], v[3])} - ${Math.min(v[0], v[3])} = ${ends}이므로 ${ends}개 차이가 나요.`);
+        return q("H", `${head}가장 많이 판 달과 가장 적게 판 달의 판매량은 몇 개 차이가 나나요?`, `${range}개`, [`${ends}개`, `${hi}개`, `${range + 10}개`], `가장 많이 판 달은 ${months[v.indexOf(hi)]}(${hi}개), 가장 적게 판 달은 ${months[v.indexOf(lo)]}(${lo}개)이에요. ${hi} - ${lo} = ${range}이므로 ${range}개 차이가 나요.`);
+      };
+    })(),
+    (() => {
+      const next = turns(2, 4, 3);
+      return (r) => {
+        const days = ["월요일", "화요일", "수요일", "목요일", "금요일"];
+        const k = next();
+        const v = [int(r, 21, 35)];
+        for (let i = 1; i < 5; i++) v.push(v[i - 1] + (i === k ? -int(r, 2, 6) : int(r, 2, 7)));
+        return q("H", `도서관을 찾은 학생 수를 요일별로 조사하여 꺾은선그래프로 나타냈습니다.\n\n${days.map((d, i) => `${d} ${v[i]}명`).join(", ")}\n\n전날보다 학생 수가 줄어든 요일은 언제인가요?`, days[k], days.slice(1).filter((d) => d !== days[k]), `${days[k - 1]} ${v[k - 1]}명에서 ${days[k]} ${v[k]}명으로 ${v[k - 1] - v[k]}명 줄었어요. 나머지 요일은 모두 전날보다 늘었어요.`);
+      };
+    })(),
   ],
 };
 
