@@ -11,7 +11,8 @@ import {
   type PracticeHistoryEntry,
   type PracticeRecord,
 } from "../practice-records";
-import { dayKey } from "@/lib/practice-stamps";
+import { dayKey, STAMP_CLEAR, streakDays } from "@/lib/practice-stamps";
+import StampBoard from "./StampBoard";
 
 export type UnitMeta = { subject: string; grade: number; term: number; order: number; name: string };
 export type Group = { subject: string; grade: number; slug: string; total: number };
@@ -50,6 +51,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
 
   const avgBest = done.length ? Math.round(done.reduce((n, d) => n + d.rec.best, 0) / done.length) : 0;
   const perfect = done.filter((d) => d.rec.best === 100).length;
+  const cleared = done.filter((d) => d.rec.best >= STAMP_CLEAR).length;
   const totalTries = done.reduce((n, d) => n + d.rec.tries, 0);
 
   // 최근 7일 — 오늘 포함, 공부한 날 표시
@@ -79,6 +81,9 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
     .sort((a, b) => a.rec.best - b.rec.best)
     .slice(0, 5);
 
+  const streak = streakDays([...history.map((h) => h.at), ...done.map((d) => d.rec.at)]);
+  const latest = [...done].sort((a, b) => b.rec.at.localeCompare(a.rec.at))[0]?.key ?? "";
+
   const recent = [...history].reverse().filter((h) => units[h.k]).slice(0, 10);
 
   async function shareSummary() {
@@ -86,6 +91,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
       "📒 단평GO 공부 기록",
       `푼 단원 ${done.length}개 · 평균 최고 점수 ${avgBest}점 · 만점 ${perfect}단원`,
       `최근 7일 중 ${studyDays}일 공부했어요`,
+      `도장: 정복 ${cleared}개 (그중 만점 ${perfect}개)`,
       ...progress.map((g) => `- ${g.subject} ${g.grade}학년: ${g.count}/${g.total}단원, 평균 ${g.avg}점`),
       review.length ? `다시 보면 좋은 단원: ${review.map((r) => r.unit.name).join(", ")}` : "70점 아래 단원이 없어요 👍",
     ];
@@ -180,6 +186,8 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
               </ol>
             </div>
           </section>
+
+          <StampBoard units={units} groups={groups} records={records} streak={streak} first={latest} />
 
           <section className="mt-8">
             <h2 className="font-display text-xl font-bold">과목별 진도</h2>
