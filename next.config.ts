@@ -9,10 +9,6 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: projectRoot,
   // 로그인·가입은 우리 화면(/sign-in, /sign-up — 가입 시 약관 동의)에서 한다.
   // 사용자가 직접 치는 흔한 주소는 로그인 화면으로 보낸다(404 방지).
-  // 버전이 폴더 이름에 들어 있어 오래 저장해도 된다 (공부 관상용 약 14MB)
-  async headers() {
-    return [{ source: "/vendor/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
-  },
   async redirects() {
     return [
       // 예전 주소 → 대표 주소. 프리뷰(*.vercel.app)는 host 가 달라 해당 없음.
