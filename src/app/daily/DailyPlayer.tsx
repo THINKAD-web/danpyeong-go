@@ -3,12 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { savePracticeWrong } from "@/app/practice/practice-records";
-import { AppIcon } from "@/components/AppIcons";
 import { Emoji3D } from "@/components/Emoji3D";
-import { FigureStem } from "@/components/QuestionFigure";
-import { ReportQuestion } from "@/components/ReportQuestion";
+import { SolveScreen } from "@/components/SolveScreen";
 import type { DailyItem } from "@/lib/daily";
 import { dailyId, readDaily, saveDailyDone, saveDailyGrade, type DailyData } from "@/lib/daily-records";
 import { kstDay } from "@/lib/kst";
@@ -17,7 +15,6 @@ import { drawPracticeResultCard } from "@/lib/result-card";
 import { resultTier } from "@/lib/result-tier";
 import { shareImage } from "@/lib/share-image";
 
-const MARK = ["①", "②", "③", "④"];
 const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 const primary = "card min-h-[56px] w-full bg-brand px-5 text-lg font-bold text-white";
 const plain = "card flex min-h-[52px] w-full items-center justify-center bg-white px-5 font-bold";
@@ -67,12 +64,8 @@ export default function DailyPlayer({ day, sets }: { day: string; sets: Record<s
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<string[]>([]);
   const [shareMsg, setShareMsg] = useState("");
-  const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => setData(readDaily()), []);
-  useEffect(() => {
-    scroller.current?.scrollTo(0, 0); // 최신 크롬은 Promise 를 돌려주므로 effect 의 반환값이 되지 않게 중괄호로 감싼다
-  }, [idx, phase]);
   // 켜 둔 채 자정이 지나면 새 문제를 받아 온다 (풀던 중이면 끝난 뒤에)
   useEffect(() => {
     const refresh = () => phase === "home" && !document.hidden && kstDay() !== day && router.refresh();
@@ -135,41 +128,15 @@ export default function DailyPlayer({ day, sets }: { day: string; sets: Record<s
 
   if (phase === "solve" && q)
     return (
-      <div ref={scroller} className="fixed inset-0 z-50 overflow-y-auto bg-app">
-        <div className="mx-auto max-w-2xl px-4 pb-10">
-          <div className="safe-top sticky top-0 z-10 -mx-4 bg-app px-4">
-            <div className="flex h-14 items-center gap-2">
-              <button type="button" aria-label="그만 풀기" onClick={() => setPhase("home")} className="app-press -ml-3 flex h-11 w-11 shrink-0 items-center justify-center"><AppIcon name="close" /></button>
-              <div className="h-3 flex-1 overflow-hidden rounded-full bg-ink/10" aria-hidden><div className="h-full rounded-full bg-brand transition-all duration-300" style={{ width: `${((idx + (answered ? 1 : 0)) / items.length) * 100}%` }} /></div>
-              <span className="ml-1 shrink-0 text-sm font-bold tabular-nums text-ink/70">{idx + 1} / {items.length}</span>
-            </div>
-          </div>
-          <p className="mt-2 text-sm font-bold text-brand">{playDay < day && `${korean(playDay)} 문제 · `}{q.label}</p>
-          <FigureStem as="h1" id={q.id} stem={q.stem} className="mt-2 whitespace-pre-line text-xl font-bold leading-relaxed" />
-          <ul className="mt-6 space-y-3">
-            {q.choices.map((c, i) => {
-              const tone = !answered ? "border-ink/20 bg-white hover:border-brand" : c === q.answer ? "border-green-600 bg-green-50 text-green-800" : c === answered ? "border-coral bg-coral/10 text-[#b3261e]" : "border-ink/10 bg-white text-ink/50";
-              return (
-                <li key={c}>
-                  <button type="button" data-choice disabled={!!answered} onClick={() => setPicked([...picked, c])} className={`min-h-[60px] w-full rounded-2xl border-2 px-4 py-2.5 text-left font-bold transition active:scale-[0.98] ${tone}`}>
-                    <span className="mr-2">{MARK[i]}</span>{c}{answered && c === q.answer && <span className="ml-2">✓</span>}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          {answered && (
-            <div className="mt-5">
-              <div aria-live="polite" className={`rounded-2xl p-4 ${answered === q.answer ? "bg-mint/25" : "bg-coral/15"}`}>
-                <p className="text-lg font-bold">{answered === q.answer ? "정답이에요!" : `아쉬워요. 정답은 「${q.answer}」예요.`}</p>
-                <p className="mt-1 whitespace-pre-line leading-relaxed text-ink/80">{q.explanation}</p>
-                <ReportQuestion itemId={q.id} />
-              </div>
-              <button type="button" onClick={next} className={`${primary} mt-4`}>{idx + 1 < items.length ? "다음 문제" : "결과 보기"}</button>
-            </div>
-          )}
-        </div>
-      </div>
+      <SolveScreen
+        items={items}
+        idx={idx}
+        answered={answered}
+        label={`${playDay < day ? `${korean(playDay)} 문제 · ` : ""}${q.label}`}
+        onClose={() => setPhase("home")}
+        onPick={(c) => setPicked([...picked, c])}
+        onNext={next}
+      />
     );
 
   if (phase === "result") {

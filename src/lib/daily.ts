@@ -29,7 +29,7 @@ export function dailySet(grade: number, day: string): DailyItem[] {
           getUnitItems(subject, grade, u.term, u.order).map((item) => ({
             ...item,
             unitKey: `${SUBJECT_SLUG[subject]}/${grade}/${u.term}-${u.order}`,
-            label: `${subject} · ${u.name}`,
+            label: `${subject} · ${u.name.replace(/ \([^)]*\)$/, "")}`, // 영어 단원 이름의 괄호 속 표현이 정답일 때가 있어 뺀다
           }))
         );
       // 순서를 한 번 섞어 두고 날마다 n개씩 이어서 꺼낸다 → 다 돌기 전에는 겹치지 않는다

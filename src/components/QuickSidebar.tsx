@@ -17,6 +17,7 @@ const SECTIONS: { title: string; items: { href: string; label: string; icon: App
     items: [
       { href: "/daily", label: "오늘의 5문제", icon: "calendar" },
       { href: "/practice", label: "공개 문제 풀기", icon: "book" },
+      { href: "/review", label: "지난 학년 총정리", icon: "clipboard" },
       { href: "/escape", label: "방탈출 게임", icon: "key" },
       { href: "/play", label: "코드로 응시", icon: "pencil" },
       { href: "/practice/records", label: "내 공부 기록", icon: "chart" },

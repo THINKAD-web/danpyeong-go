@@ -111,6 +111,14 @@ export default function MobileHome({
             </Link>
           ))}
         </div>
+        <Link href="/review" className="app-press mt-3 flex items-center gap-4 rounded-2xl bg-mint/20 p-4">
+          <Emoji3D e="🎒" className="h-16 w-16 drop-shadow" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-bold">지난 학년 총정리</span>
+            <span className="block text-sm text-ink/80">새 학년 전에 20문제로 약한 단원 찾기</span>
+          </span>
+          <AppIcon name="next" className="h-5 w-5" />
+        </Link>
       </section>
 
       <Link

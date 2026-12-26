@@ -5,6 +5,7 @@ import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import { useEffect, useState } from "react";
 import { AppIcon } from "@/components/AppIcons";
+import { Emoji3D } from "@/components/Emoji3D";
 import { SUBJECT_NAMES, type SubjectName } from "@/lib/curriculum";
 import type { UnitSummary } from "@/lib/practice-types";
 import { readPracticeRecords, type PracticeRecord } from "./practice-records";
@@ -234,6 +235,15 @@ export default function PracticeHome({
           </section>
         );
       })}
+
+      <Link href={`/review/${slugs[subject]}/${grade}`} className="app-press mt-5 flex items-center gap-4 rounded-2xl bg-mint/20 p-4 md:mt-8">
+        <Emoji3D e="🎒" className="h-14 w-14 drop-shadow" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold">{grade}학년 {subject} 총정리</span>
+          <span className="block text-sm text-ink/80">1·2학기 모든 단원을 20문제로 확인해요</span>
+        </span>
+        <AppIcon name="next" className="h-5 w-5" />
+      </Link>
 
       <section className="card mt-10 hidden md:grid items-center gap-5 overflow-hidden border-2 border-brand/30 bg-brand/5 p-6 text-center sm:grid-cols-[180px_1fr] sm:text-left">
         <Image
