@@ -185,6 +185,10 @@ export default function ReviewPlayer({ setKey, grade, subject, rounds }: { setKe
           );
         })}
       </ol>
+      <p className="mt-4 flex flex-wrap items-center gap-x-4 text-sm font-bold text-brand">
+        <span className="flex items-center gap-2 text-ink"><AppIcon name="print" className="h-5 w-5" /> 종이로 인쇄하기</span>
+        {rounds.map((_, i) => <Link key={i} href={`/print/${setKey}/review-${i + 1}`} prefetch={false} className="flex min-h-[44px] items-center underline underline-offset-4">{i + 1}회</Link>)}
+      </p>
       <p className="mt-4 text-center text-sm text-ink/70">풀다가 나가도 이어서 풀 수 있어요.<br />기록은 이 기기에만 남아요.</p>
     </>
   );

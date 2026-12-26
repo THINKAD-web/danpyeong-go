@@ -248,6 +248,9 @@ export default function PracticePlayer({
           <p className="text-xs text-ink/50">
             답을 고르면 바로 정답과 해설을 보여 줘요. 점수와 기록은 이 기기에만 남고, 선생님께 전송되지 않아요.
           </p>
+          <Link href={`/print/${unitKey}`} prefetch={false} className="flex min-h-[44px] items-center gap-2 text-sm font-bold text-brand">
+            <AppIcon name="print" className="h-5 w-5" /> 종이로 인쇄하기
+          </Link>
         </section>
       )}
 

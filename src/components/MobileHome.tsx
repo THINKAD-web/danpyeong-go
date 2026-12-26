@@ -15,6 +15,7 @@ const SUBJECTS = [
 ];
 
 const MENU = [
+  { href: "/print", label: "인쇄용 학습지", note: "A4 · 정답지 포함" },
   { href: "/demo", label: "샘플 문항 보기", note: "가입 없이" },
   { href: "/pricing", label: "멤버십 안내", note: "베타 기간 무료" },
 ];
