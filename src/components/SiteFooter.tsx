@@ -10,6 +10,7 @@ export const COMPANY = {
   address: "서울특별시 성동구 뚝섬로17가길 48 성수에이원지식산업센터 1102호",
   phone: "02-515-2772",
   email: "mannote@tkad.co.kr",
+  site: "https://company.tkad.co.kr",
 } as const;
 
 const BIZ_CHECK_URL = `https://www.ftc.go.kr/bizCommPop.do?wrkr_no=${COMPANY.bizNo.replace(/-/g, "")}`;
@@ -43,7 +44,9 @@ export default function SiteFooter() {
 
         <address className="mt-6 space-y-1 border-t border-dashed border-ink/15 pt-5 text-xs not-italic leading-relaxed">
           <p>
-            <span className="font-bold text-ink/70">{COMPANY.name}</span>
+            <a href={COMPANY.site} target="_blank" rel="noopener" className="font-bold text-ink/70 underline underline-offset-2 hover:text-brand">
+              {COMPANY.name}
+            </a>
             <span className="mx-2 text-ink/20">|</span>대표 {COMPANY.ceo}
             <span className="mx-2 text-ink/20">|</span>사업자등록번호 {COMPANY.bizNo}{" "}
             <a href={BIZ_CHECK_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand">
