@@ -9,7 +9,9 @@ import { countEscape, readProgress, saveEscapeRecord, writeProgress, type Escape
 import { playSound, setSound, soundOn } from "@/lib/escape/sound";
 import type { EscapeGame, EscapePools, MissedQuestion } from "@/lib/escape/types";
 import Backdrop from "../Backdrop";
+import { shareImage } from "@/lib/share-image";
 import { drawCertificate } from "./certificate";
+import EventTicket from "./EventTicket";
 import { DoorsRoom, Keypad, LockRoom, MatchRoom, OrderRoom, WordRoom } from "./rooms";
 
 type Phase = "intro" | "enter" | "play" | "cleared" | "final" | "escaped";
@@ -106,19 +108,9 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
   async function share() {
     try {
       const file = await drawCertificate(game, starsFor(helps), sec);
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text: `${game.title} 탈출 성공! danpyeonggo.kr/escape` });
-        return;
-      }
-      const url = URL.createObjectURL(file);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = file.name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      setShareMsg("인증서 그림을 저장했어요.");
-    } catch (e) {
-      if (e instanceof DOMException && e.name === "AbortError") return;
+      const how = await shareImage(file, `${game.title} 탈출 성공! danpyeonggo.kr/escape`);
+      if (how === "saved") setShareMsg("인증서 그림을 저장했어요.");
+    } catch {
       setShareMsg("인증서를 만들지 못했어요. 화면을 캡처해 주세요.");
     }
   }
@@ -246,6 +238,7 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
             <p className="text-2xl font-bold text-sun">{STAR_TITLES[stars]}</p>
             <p className="font-bold">걸린 시간 {formatTime(sec)} · 힌트와 오답 {helps}번</p>
             <div className="text-left"><Say game={game}>{game.ending}</Say></div>
+            <EventTicket gameId={game.id} />
             {missed.length > 0 && (
               <details className="rounded-2xl bg-white text-left text-ink shadow-xl">
                 <summary className="flex min-h-[56px] cursor-pointer items-center gap-2 px-4 font-bold"><Emoji3D e="💡" className="h-8 w-8" />틀린 문제 다시 보기 ({missed.length}개)</summary>

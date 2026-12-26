@@ -4,8 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AppIcon } from "@/components/AppIcons";
+import { FigureStem } from "@/components/QuestionFigure";
+import { ReportQuestion } from "@/components/ReportQuestion";
 import { LEVEL_LABEL, type Level, type PracticeItem } from "@/lib/practice-types";
-import { savePracticeRecord } from "../../../practice-records";
+import { drawPracticeResultCard } from "@/lib/result-card";
+import { resultTier } from "@/lib/result-tier";
+import { shareImage } from "@/lib/share-image";
+import { readPracticeWrong, savePracticeRecord, savePracticeWrong } from "../../../practice-records";
 
 type LevelFilter = "ALL" | Level;
 type Card = { item: PracticeItem; choices: string[] };
@@ -13,13 +18,6 @@ type Phase = "setup" | "solve" | "result";
 
 const CHOICE_MARK = ["①", "②", "③", "④"];
 const LEVEL_TONE: Record<Level, string> = { E: "bg-mint/40", M: "bg-sun/40", H: "bg-coral/20" };
-
-// 결과 화면 일러스트 — 젠스파크 생성(2026-12-23). 점수대별로 다른 그림과 응원 문구를 보여 준다.
-function resultTier(score: number) {
-  if (score === 100) return { img: "/images/result/perfect.jpg", alt: "트로피와 축하 꽃가루 일러스트", title: "만점이에요! 🏆", msg: "모두 맞혔어요. 더 어려운 난이도나 다른 단원에 도전해 보세요." };
-  if (score >= 70) return { img: "/images/result/good.jpg", alt: "엄지를 든 연필과 별 메달 일러스트", title: "아주 잘했어요! ⭐", msg: "조금만 더 하면 만점이에요. 틀린 문제의 해설을 읽고 다시 풀어 보세요." };
-  return { img: "/images/result/retry.jpg", alt: "연필과 공책, 응원하는 일러스트", title: "좋은 연습이었어요! 🌱", msg: "틀린 문제는 실력이 자라는 자리예요. 해설을 읽고 틀린 문제만 다시 풀어 봐요." };
-}
 
 const CHEERS = ["정답이에요!", "좋아요, 맞았어요!", "딩동댕! 정답!", "멋져요, 정답이에요!"];
 
@@ -62,6 +60,9 @@ export default function PracticePlayer({
   const [recent, setRecent] = useState<Set<string>>(new Set());
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
+  // 틀린 문제만 다시 푸는 회차 — 단원 점수에 넣지 않는다
+  const [retry, setRetry] = useState(false);
+  const [shareMsg, setShareMsg] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
 
   const counts: Record<LevelFilter, number> = {
@@ -77,7 +78,17 @@ export default function PracticePlayer({
     if (phase !== "setup") topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [phase, idx]);
 
-  function begin(next: Card[]) {
+  // 공부 기록 화면의 '틀린 문제 다시 풀기'로 들어온 경우. 문제가 바뀌어 남은 것이 없으면 평소 화면 그대로
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("retry") !== "wrong") return;
+    const ids = new Set(readPracticeWrong()[unitKey]);
+    const wrong = items.filter((i) => ids.has(i.id));
+    if (wrong.length) begin(toCards(shuffle(wrong)), true);
+  }, [unitKey, items]);
+
+  function begin(next: Card[], isRetry: boolean) {
+    setRetry(isRetry);
+    setShareMsg("");
     setCards(next);
     setIdx(0);
     setPicked({});
@@ -92,12 +103,12 @@ export default function PracticePlayer({
     const seen = shuffle(pool.filter((i) => recent.has(i.id)));
     const chosen = [...fresh, ...seen].slice(0, Math.min(size, pool.length));
     setRecent(new Set(chosen.map((i) => i.id)));
-    begin(toCards(chosen));
+    begin(toCards(chosen), false);
   }
 
   function retryWrong() {
     const wrong = cards.filter((c) => picked[c.item.id] !== c.item.answer).map((c) => c.item);
-    begin(toCards(shuffle(wrong)));
+    begin(toCards(shuffle(wrong)), true);
   }
 
   const card = cards[idx];
@@ -111,8 +122,20 @@ export default function PracticePlayer({
     if (idx + 1 < cards.length) {
       setIdx(idx + 1);
     } else {
-      savePracticeRecord(unitKey, score, correctCount, cards.length);
+      const right = (c: Card) => picked[c.item.id] === c.item.answer;
+      savePracticeRecord(unitKey, score, correctCount, cards.length, retry);
+      savePracticeWrong(unitKey, cards.filter(right).map((c) => c.item.id), cards.filter((c) => !right(c)).map((c) => c.item.id));
       setPhase("result");
+    }
+  }
+
+  async function shareCard() {
+    try {
+      const file = await drawPracticeResultCard({ label, title, score, correct: correctCount, count: cards.length, image: resultTier(score).img });
+      const how = await shareImage(file, `${label} 「${title}」 ${score}점! danpyeonggo.kr/practice`);
+      setShareMsg(how === "saved" ? "결과 카드를 저장했어요. 카톡에 사진을 첨부해 보내세요." : "");
+    } catch {
+      setShareMsg("카드를 만들지 못했어요. 화면을 캡처해 주세요.");
     }
   }
 
@@ -251,10 +274,9 @@ export default function PracticePlayer({
             <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-bold ${LEVEL_TONE[card.item.level]}`}>
               {LEVEL_LABEL[card.item.level]}
             </span>
-            <p className="mt-2 whitespace-pre-line text-xl font-bold leading-relaxed md:text-base md:leading-relaxed">
+            <FigureStem id={card.item.id} stem={card.item.stem} className="mt-2 whitespace-pre-line text-xl font-bold leading-relaxed md:text-base md:leading-relaxed">
               <span className="mr-1 hidden font-display text-xl text-brand md:inline">{idx + 1}.</span>
-              {card.item.stem}
-            </p>
+            </FigureStem>
             <ul className="mt-6 space-y-3 md:mt-4 md:space-y-2">
               {card.choices.map((c, i) => {
                 const isAnswer = c === card.item.answer;
@@ -300,6 +322,7 @@ export default function PracticePlayer({
                     : `❌ 아쉬워요. 정답은 「${card.item.answer}」예요.`}
                 </p>
                 <p className="mt-1 whitespace-pre-line leading-relaxed text-ink/80">{card.item.explanation}</p>
+                <ReportQuestion itemId={card.item.id} />
               </div>
             )}
           </article>
@@ -330,6 +353,7 @@ export default function PracticePlayer({
                     </p>
                     {!isRight && <p className="mt-0.5 font-bold">정답: {card.item.answer}</p>}
                     <p className="mt-1 whitespace-pre-line leading-relaxed text-ink/80">{card.item.explanation}</p>
+                    <ReportQuestion itemId={card.item.id} />
                   </div>
                   <button type="button" onClick={next} className="card mt-4 min-h-[56px] w-full bg-brand text-lg font-bold text-white">
                     {idx + 1 < cards.length ? "다음 문제" : "결과 보기"}
@@ -354,15 +378,17 @@ export default function PracticePlayer({
                   height={560}
                   className="result-pop mx-auto h-40 w-40 rounded-2xl sm:h-48 sm:w-48"
                 />
-                <p className="font-display mt-3 text-2xl font-bold">{tier.title}</p>
+                <p className="font-display mt-3 text-2xl font-bold">{retry && wrongCount === 0 ? "틀린 문제를 모두 풀었어요! 🏆" : tier.title}</p>
                 <p className="mt-1 text-sm font-bold text-ink/60">
-                  {cards.length}문항 중 {correctCount}문항 맞혔어요
+                  {retry && "다시 푼 "}{cards.length}문항 중 {correctCount}문항 맞혔어요
                 </p>
-                <p className="font-display mt-1 text-5xl font-bold text-brand">{score}점</p>
+                {!retry && <p className="font-display mt-1 text-5xl font-bold text-brand">{score}점</p>}
                 {bestStreak >= 3 && (
                   <p className="mt-2 inline-block rounded-full bg-sun/50 px-3 py-1 text-xs font-bold">🔥 최고 {bestStreak}문제 연속 정답</p>
                 )}
-                <p className="mt-2 text-sm text-ink/60">{tier.msg}</p>
+                <p className="mt-2 text-sm text-ink/60">
+                  {retry ? "다시 푼 문제는 단원 점수에 넣지 않아요. '다른 문제로 다시 풀기'로 점수를 올려 보세요." : tier.msg}
+                </p>
               </div>
             );
           })()}
@@ -388,6 +414,12 @@ export default function PracticePlayer({
               다른 단원 고르기
             </Link>
           </div>
+          {!retry && (
+            <button type="button" onClick={shareCard} className="card mt-2 min-h-[52px] w-full bg-white px-4 font-bold">
+              🖼️ 결과 카드 보내기
+            </button>
+          )}
+          {shareMsg && <p role="status" className="mt-2 text-center text-sm font-bold">{shareMsg}</p>}
           <p className="mt-3 text-center">
             <Link href="/practice/records" className="text-sm font-bold text-brand underline underline-offset-4">
               📒 내 공부 기록 보기
@@ -404,10 +436,9 @@ export default function PracticePlayer({
                   className={`card p-4 ${ok ? "border-green-600" : "border-coral"}`}
                   style={{ borderLeftWidth: 4 }}
                 >
-                  <p className="whitespace-pre-line text-sm font-bold leading-relaxed">
+                  <FigureStem small id={c.item.id} stem={c.item.stem} className="whitespace-pre-line text-sm font-bold leading-relaxed">
                     <span className="mr-1 text-brand">{i + 1}.</span>
-                    {c.item.stem}
-                  </p>
+                  </FigureStem>
                   <p className={`mt-2 text-sm font-bold ${ok ? "text-green-700" : "text-coral"}`}>
                     {ok ? "⭕ 맞았어요" : `❌ 내 답: ${picked[c.item.id] ?? "-"}`}
                     {!ok && <span className="ml-2 text-green-700">정답: {c.item.answer}</span>}
@@ -415,6 +446,7 @@ export default function PracticePlayer({
                   <p data-explanation className="mt-1 whitespace-pre-line text-sm text-ink/70">
                     {c.item.explanation}
                   </p>
+                  <ReportQuestion itemId={c.item.id} />
                 </li>
               );
             })}

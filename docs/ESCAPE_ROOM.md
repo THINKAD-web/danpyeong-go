@@ -1,6 +1,6 @@
 # 방탈출 게임 운영
 
-- 주소: `/escape` (목록), `/escape/{id}` (게임). 가입·DB·개인정보 없음. 기록은 기기(localStorage)에만 저장.
+- 주소: `/escape` (목록), `/escape/{id}` (게임). 가입·개인정보 없음. 기록은 기기(localStorage)에만 저장하고, 서버에는 이용 횟수만 센다. 이벤트 응모는 `docs/EVENT.md`.
 - 내용: `src/lib/escape/games.ts` 한 파일. 문제는 공개 문제(`practice-bank`)에서 짧은 것을 자동으로 골라 매번 바꾼다.
 
 ## 새 편 추가

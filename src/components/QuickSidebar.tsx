@@ -15,6 +15,7 @@ const SECTIONS: { title: string; items: { href: string; label: string; icon: App
   {
     title: "학생",
     items: [
+      { href: "/daily", label: "오늘의 5문제", icon: "calendar" },
       { href: "/practice", label: "공개 문제 풀기", icon: "book" },
       { href: "/escape", label: "방탈출 게임", icon: "key" },
       { href: "/play", label: "코드로 응시", icon: "pencil" },

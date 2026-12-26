@@ -3,7 +3,7 @@ import { allPracticeParams, getUnitItems, subjectFromSlug } from "@/lib/practice
 import { ESCAPE_GAMES, isOpen } from "@/lib/escape/games";
 import { SITE_URL } from "@/lib/site";
 
-const PAGES = ["/", "/practice", "/escape", "/play", "/demo", "/pricing", "/terms", "/privacy", "/refund"];
+const PAGES = ["/", "/daily", "/practice", "/escape", "/play", "/demo", "/pricing", "/terms", "/privacy", "/refund"];
 
 // 방탈출 새 편이 공개되면 목록에 들어가도록 다시 만든다
 export const revalidate = 3600;

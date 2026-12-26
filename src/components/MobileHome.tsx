@@ -31,7 +31,7 @@ export default function MobileHome({
 }) {
   const [last, setLast] = useState<PracticeHistoryEntry | null>(null);
   useEffect(() => {
-    setLast([...readPracticeHistory()].reverse().find((h) => unitNames[h.k]) ?? null);
+    setLast([...readPracticeHistory()].reverse().find((h) => unitNames[h.k] && !h.r) ?? null);
   }, [unitNames]);
 
   return (
@@ -65,6 +65,15 @@ export default function MobileHome({
           <AppIcon name="next" className="h-5 w-5" />
         </Link>
       </div>
+
+      <Link href="/daily" className="app-press flex items-center gap-4 rounded-2xl bg-sun/30 p-4">
+        <Emoji3D e="📅" className="h-16 w-16 drop-shadow" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-lg font-bold">오늘의 5문제</span>
+          <span className="block text-sm text-ink/80">하루 5분, 매일 새로운 문제예요</span>
+        </span>
+        <AppIcon name="next" className="h-5 w-5" />
+      </Link>
 
       {last && (
         <section>

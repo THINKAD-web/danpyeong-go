@@ -7,18 +7,18 @@ import {
   clearPracticeRecords,
   readPracticeHistory,
   readPracticeRecords,
+  readPracticeWrong,
   type PracticeHistoryEntry,
   type PracticeRecord,
 } from "../practice-records";
+import { readDaily } from "@/lib/daily-records";
+import { dayKey, STAMP_CLEAR, streakDays } from "@/lib/practice-stamps";
+import StampBoard from "./StampBoard";
 
 export type UnitMeta = { subject: string; grade: number; term: number; order: number; name: string };
-type Group = { subject: string; grade: number; slug: string; total: number };
+export type Group = { subject: string; grade: number; slug: string; total: number };
 
 const WEEKDAY = ["일", "월", "화", "수", "목", "금", "토"];
-
-function dayKey(d: Date): string {
-  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-}
 
 function shortDate(iso: string): string {
   const d = new Date(iso);
@@ -33,12 +33,16 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
   const [loaded, setLoaded] = useState(false);
   const [records, setRecords] = useState<Record<string, PracticeRecord>>({});
   const [history, setHistory] = useState<PracticeHistoryEntry[]>([]);
+  const [daily, setDaily] = useState<string[]>([]); // 오늘의 5문제를 푼 시각
+  const [wrong, setWrong] = useState<Record<string, string[]>>({});
   const [confirmClear, setConfirmClear] = useState(false);
   const [shareMsg, setShareMsg] = useState("");
 
   useEffect(() => {
     setRecords(readPracticeRecords());
     setHistory(readPracticeHistory());
+    setWrong(readPracticeWrong());
+    setDaily(Object.values(readDaily().days).map((d) => d.at));
     setLoaded(true);
   }, []);
 
@@ -50,6 +54,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
 
   const avgBest = done.length ? Math.round(done.reduce((n, d) => n + d.rec.best, 0) / done.length) : 0;
   const perfect = done.filter((d) => d.rec.best === 100).length;
+  const cleared = done.filter((d) => d.rec.best >= STAMP_CLEAR).length;
   const totalTries = done.reduce((n, d) => n + d.rec.tries, 0);
 
   // 최근 7일 — 오늘 포함, 공부한 날 표시
@@ -58,12 +63,13 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
     for (const h of history) studied.set(dayKey(new Date(h.at)), (studied.get(dayKey(new Date(h.at))) ?? 0) + 1);
     // 기록만 있고 히스토리가 없는 옛 기록도 마지막 날짜는 반영
     for (const d of done) if (!history.some((h) => h.k === d.key)) studied.set(dayKey(new Date(d.rec.at)), (studied.get(dayKey(new Date(d.rec.at))) ?? 0) + 1);
+    for (const at of daily) studied.set(dayKey(new Date(at)), (studied.get(dayKey(new Date(at))) ?? 0) + 1);
     const today = new Date();
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (6 - i));
       return { label: WEEKDAY[d.getDay()], date: d.getDate(), count: studied.get(dayKey(d)) ?? 0, today: i === 6 };
     });
-  }, [history, done]);
+  }, [history, done, daily]);
   const studyDays = week.filter((d) => d.count > 0).length;
 
   const progress = groups
@@ -79,6 +85,9 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
     .sort((a, b) => a.rec.best - b.rec.best)
     .slice(0, 5);
 
+  const streak = streakDays([...daily, ...history.map((h) => h.at), ...done.map((d) => d.rec.at)]);
+  const latest = [...done].sort((a, b) => b.rec.at.localeCompare(a.rec.at))[0]?.key ?? "";
+
   const recent = [...history].reverse().filter((h) => units[h.k]).slice(0, 10);
 
   async function shareSummary() {
@@ -86,6 +95,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
       "📒 단평GO 공부 기록",
       `푼 단원 ${done.length}개 · 평균 최고 점수 ${avgBest}점 · 만점 ${perfect}단원`,
       `최근 7일 중 ${studyDays}일 공부했어요`,
+      `도장: 정복 ${cleared}개 (그중 만점 ${perfect}개)`,
       ...progress.map((g) => `- ${g.subject} ${g.grade}학년: ${g.count}/${g.total}단원, 평균 ${g.avg}점`),
       review.length ? `다시 보면 좋은 단원: ${review.map((r) => r.unit.name).join(", ")}` : "70점 아래 단원이 없어요 👍",
     ];
@@ -107,6 +117,8 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
     clearPracticeRecords();
     setRecords({});
     setHistory([]);
+    setWrong({});
+    setDaily([]);
     setConfirmClear(false);
     setShareMsg("");
   }
@@ -180,6 +192,8 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
             </div>
           </section>
 
+          <StampBoard units={units} groups={groups} records={records} streak={streak} first={latest} />
+
           <section className="mt-8">
             <h2 className="font-display text-xl font-bold">과목별 진도</h2>
             <ul className="mt-3 space-y-3">
@@ -225,6 +239,11 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
                         최고 {r.rec.best}점 · 다시 풀기
                       </span>
                     </Link>
+                    {wrong[r.key] && (
+                      <Link href={`/practice/${r.key}?retry=wrong`} className="mt-1 flex min-h-[44px] items-center justify-end gap-1 px-2 text-sm font-bold text-brand underline underline-offset-4">
+                        틀린 문제만 다시 풀기 ({wrong[r.key].length})
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -244,7 +263,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
                       </Link>
                     </span>
                     <span className="shrink-0 text-right">
-                      <span className={`block font-display text-lg font-bold ${h.s >= 70 ? "text-brand" : "text-coral"}`}>{h.s}점</span>
+                      <span className={`block font-display text-lg font-bold ${h.r || h.s >= 70 ? "text-brand" : "text-coral"}`}>{h.r ? "오답 복습" : `${h.s}점`}</span>
                       {h.n > 0 && (
                         <span className="block text-[11px] text-ink/50">
                           {h.n}문항 중 {h.c}개
@@ -272,30 +291,32 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
             )}
           </section>
 
-          <div className="mt-8 text-center">
-            {confirmClear ? (
-              <div className="card inline-flex flex-col items-center gap-3 p-4 sm:flex-row">
-                <span className="text-sm font-bold">이 기기의 공부 기록을 모두 지울까요? 되돌릴 수 없어요.</span>
-                <span className="flex gap-2">
-                  <button type="button" onClick={clearAll} className="card min-h-[44px] bg-coral px-4 text-sm font-bold text-white">
-                    기록 지우기
-                  </button>
-                  <button type="button" onClick={() => setConfirmClear(false)} className="card min-h-[44px] bg-white px-4 text-sm font-bold">
-                    그대로 두기
-                  </button>
-                </span>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setConfirmClear(true)}
-                className="text-xs font-bold text-ink/40 underline underline-offset-4 hover:text-coral"
-              >
-                이 기기의 기록 지우기
-              </button>
-            )}
-          </div>
         </>
+      )}
+      {(done.length > 0 || daily.length > 0) && (
+        <div className="mt-8 text-center">
+          {confirmClear ? (
+            <div className="card inline-flex flex-col items-center gap-3 p-4 sm:flex-row">
+              <span className="text-sm font-bold">이 기기의 공부 기록을 모두 지울까요? 되돌릴 수 없어요.</span>
+              <span className="flex gap-2">
+                <button type="button" onClick={clearAll} className="card min-h-[44px] bg-coral px-4 text-sm font-bold text-white">
+                  기록 지우기
+                </button>
+                <button type="button" onClick={() => setConfirmClear(false)} className="card min-h-[44px] bg-white px-4 text-sm font-bold">
+                  그대로 두기
+                </button>
+              </span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmClear(true)}
+              className="text-xs font-bold text-ink/40 underline underline-offset-4 hover:text-coral"
+            >
+              이 기기의 기록 지우기
+            </button>
+          )}
+        </div>
       )}
     </main>
     <div className="hidden md:block">
