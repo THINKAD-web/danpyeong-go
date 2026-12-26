@@ -12,8 +12,11 @@ export function QuestionFigure({ figure, small }: { figure: Figure | null; small
       <table className={`mt-4 w-full max-w-md table-fixed border-collapse bg-white text-center ${small ? "text-sm" : "text-base"}`}>
         <caption className="sr-only">{figure.name}</caption>
         <tbody>
-          <tr>{["항목", ...figure.head].map((h) => <th key={h} scope="col" className="break-keep border border-ink/40 bg-brand/10 px-0.5 py-2.5 font-bold">{h}</th>)}</tr>
-          <tr><th scope="row" className="break-keep border border-ink/40 bg-brand/10 px-0.5 py-2.5 font-bold">수(명)</th>{figure.row.map((v, i) => <td key={i} className="border border-ink/40 px-0.5 py-2.5 font-bold">{v}</td>)}</tr>
+          {figure.rows.map((row, r) => (
+            <tr key={r}>
+              {row.map((v, i) => (i === 0 || (r === 0 && row[0] === "항목") ? <th key={i} scope={i ? "col" : "row"} className="break-keep border border-ink/40 bg-brand/10 px-0.5 py-2.5 font-bold">{v}</th> : <td key={i} className="border border-ink/40 px-0.5 py-2.5 font-bold">{v}</td>))}
+            </tr>
+          ))}
         </tbody>
       </table>
     );
@@ -25,7 +28,7 @@ export function QuestionFigure({ figure, small }: { figure: Figure | null; small
             return <text key={i} x={s.at[0]} y={s.at[1]} fontSize={s.size} fontWeight={700} fill={COLOR[s.tone ?? "ink"]} textAnchor="middle" dominantBaseline="central">{s.s}</text>;
           if (s.t === "circle") return <circle key={i} cx={s.c[0]} cy={s.c[1]} r={s.r} fill={s.fill ? COLOR[s.fill] : "none"} stroke={COLOR[s.tone ?? "ink"]} strokeWidth={s.w ?? 2} />;
           if (s.t === "poly") return <polygon key={i} points={pts(s.p)} fill={s.fill ? COLOR[s.fill] : "none"} stroke={COLOR[s.tone ?? "ink"]} strokeWidth={2} strokeLinejoin="round" />;
-          return <polyline key={i} points={pts(s.p)} fill="none" stroke={COLOR[s.tone ?? "ink"]} strokeWidth={s.w ?? 2} strokeLinecap="round" strokeLinejoin="round" />;
+          return <polyline key={i} points={pts(s.p)} fill="none" stroke={COLOR[s.tone ?? "ink"]} strokeWidth={s.w ?? 2} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={s.dash ? "6 5" : undefined} />;
         })}
       </svg>
     </div>

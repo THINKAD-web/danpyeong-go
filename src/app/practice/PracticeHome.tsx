@@ -166,7 +166,8 @@ export default function PracticeHome({
 
       {[1, 2].map((term) => {
         const list = units.filter((u) => u.term === term);
-        if (list.length === 0) return null;
+        if (list.length === 0)
+          return units.length > 0 && <p key={term} className="mt-5 rounded-2xl bg-white p-4 text-center text-sm text-ink/70">{grade}학년 {term}학기 {subject} 문제는 준비하고 있어요.</p>;
         return (
           <section key={term} className="mt-5 md:mt-8">
             <h2 className="text-lg font-bold md:font-display md:text-xl">

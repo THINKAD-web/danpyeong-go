@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/page-meta";
-import { CURRICULUM } from "@/lib/curriculum";
-import { allPracticeParams, getUnitItems, subjectFromSlug } from "@/lib/practice-bank";
+import { allPracticeParams, getUnitItems, PRACTICE_UNITS, subjectFromSlug } from "@/lib/practice-bank";
 import PracticePlayer from "./PracticePlayer";
 
 type Params = { subject: string; grade: string; unit: string };
@@ -18,7 +17,7 @@ function resolve(p: Params) {
   const grade = Number(p.grade);
   const [term, order] = p.unit.split("-").map(Number);
   if (!subject) return null;
-  const unit = CURRICULUM[subject][grade]?.find((u) => u.term === term && u.order === order);
+  const unit = PRACTICE_UNITS[subject][grade]?.find((u) => u.term === term && u.order === order);
   if (!unit) return null;
   return { subject, grade, unit };
 }

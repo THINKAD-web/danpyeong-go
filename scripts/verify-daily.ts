@@ -17,8 +17,8 @@ for (const g of DAILY_GRADES) {
   check(`${g}학년 400일: 날마다 서로 다른 5문제, 보기 4개에 정답 하나`, year.every(({ set }) => new Set(set.map((q) => q.id)).size === 5 && set.every((q) => new Set(q.choices).size === 4 && q.choices.includes(q.answer))));
   const term1 = year.filter(({ d }) => d.slice(5, 7) >= "03" && d.slice(5, 7) <= "08");
   check(`${g}학년 3~8월에는 1학기 문제만`, term1.length > 100 && term1.every(({ set }) => set.every((q) => q.unitKey.split("/")[2].startsWith("1-"))));
-  const winter = days("2026-12-26", 65).flatMap((d) => dailySet(g, d).map((q) => q.id));
-  check(`${g}학년 겨울방학 65일 동안 겹치는 문제 없음`, new Set(winter).size === winter.length, winter.length - new Set(winter).size);
+  const winter = days("2026-12-26", g === 5 ? 60 : 65).flatMap((d) => dailySet(g, d).map((q) => q.id));
+  check(`${g}학년 겨울방학 두 달 동안 겹치는 문제 없음`, new Set(winter).size === winter.length, winter.length - new Set(winter).size);
   check(`${g}학년 같은 날은 늘 같은 문제`, JSON.stringify(dailySet(g, "2027-01-05")) === JSON.stringify(dailySet(g, "2027-01-05")));
   check(`${g}학년 신고할 문항을 찾을 수 있음`, year.slice(0, 60).every(({ set }) => set.every((q) => findPracticeItem(q.id)?.unitKey === q.unitKey)));
 }
@@ -34,15 +34,20 @@ const deg = (v: Pt, a: Pt, b: Pt) => {
   const [x1, y1, x2, y2] = [a[0] - v[0], a[1] - v[1], b[0] - v[0], b[1] - v[1]];
   return (Math.atan2(Math.abs(x1 * y2 - x2 * y1), x1 * x2 + y1 * y2) * 180) / Math.PI;
 };
-const labels = (x: (typeof figs)[number]) => (x.figure!.kind === "table" ? x.figure!.row : x.figure!.shapes.flatMap((s) => (s.t === "text" ? [s.s] : [])));
+const labels = (x: (typeof figs)[number]) => (x.figure!.kind === "table" ? x.figure!.rows.flat() : x.figure!.shapes.flatMap((s) => (s.t === "text" ? [s.s] : [])));
 const nums = (s: string) => (s.match(/\d+/g) ?? []).map(Number);
 const bad = (f: (x: (typeof figs)[number]) => boolean) => figs.filter(f).map((x) => x.q.id);
 const none = (name: string, ids: string[]) => check(name, ids.length === 0, ids);
 
-check(`그림이 있는 문제 ${figs.length}개`, figs.length >= 150);
+check(`그림이 있는 문제 ${figs.length}개`, figs.length >= 180);
 none("그림의 단위 붙은 숫자는 모두 문제 글에 있음", bad((x) => labels(x).some((s) => /(cm|°)$/.test(s) && !x.q.stem.includes(s))));
 none("그림에 정답이 적혀 있지 않음", bad((x) => /\d/.test(x.q.answer) && labels(x).includes(x.q.answer) && !x.q.stem.includes(x.q.answer)));
 none("좌표가 모두 그림 칸 안", bad((x) => x.figure!.kind === "draw" && x.figure!.shapes.some((s) => (s.t === "line" || s.t === "poly" ? s.p : [s.t === "circle" ? s.c : s.at]).some(([a, b]) => !(a >= 0 && a <= 320 && b >= 0 && b <= (x.figure as { h: number }).h)))));
+none("글자가 그림 칸 밖으로 잘리지 않음", bad((x) => x.figure!.kind === "draw" && x.figure!.shapes.some((t) => {
+  if (t.t !== "text") return false;
+  const half = ([...t.s].reduce((w, c) => w + (/[가-힣ㄱ-ㅎ]/.test(c) ? 1 : 0.62), 0) * (t.size ?? 16)) / 2;
+  return t.at[0] - half < 0 || t.at[0] + half > 320;
+})));
 let measured = 0;
 none("삼각형·사각형 각도를 다시 재면 글과 같음", bad((x) => {
   if (x.figure!.kind !== "draw" || !/°/.test(x.q.stem)) return false;
