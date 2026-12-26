@@ -9,6 +9,7 @@ import { countEscape, readProgress, saveEscapeRecord, writeProgress, type Escape
 import { playSound, setSound, soundOn } from "@/lib/escape/sound";
 import type { EscapeGame, EscapePools, MissedQuestion } from "@/lib/escape/types";
 import Backdrop from "../Backdrop";
+import { shareImage } from "@/lib/share-image";
 import { drawCertificate } from "./certificate";
 import EventTicket from "./EventTicket";
 import { DoorsRoom, Keypad, LockRoom, MatchRoom, OrderRoom, WordRoom } from "./rooms";
@@ -107,19 +108,9 @@ export default function EscapePlayer({ game, pools }: { game: EscapeGame; pools:
   async function share() {
     try {
       const file = await drawCertificate(game, starsFor(helps), sec);
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text: `${game.title} 탈출 성공! danpyeonggo.kr/escape` });
-        return;
-      }
-      const url = URL.createObjectURL(file);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = file.name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      setShareMsg("인증서 그림을 저장했어요.");
-    } catch (e) {
-      if (e instanceof DOMException && e.name === "AbortError") return;
+      const how = await shareImage(file, `${game.title} 탈출 성공! danpyeonggo.kr/escape`);
+      if (how === "saved") setShareMsg("인증서 그림을 저장했어요.");
+    } catch {
       setShareMsg("인증서를 만들지 못했어요. 화면을 캡처해 주세요.");
     }
   }

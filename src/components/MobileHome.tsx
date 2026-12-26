@@ -31,7 +31,7 @@ export default function MobileHome({
 }) {
   const [last, setLast] = useState<PracticeHistoryEntry | null>(null);
   useEffect(() => {
-    setLast([...readPracticeHistory()].reverse().find((h) => unitNames[h.k]) ?? null);
+    setLast([...readPracticeHistory()].reverse().find((h) => unitNames[h.k] && !h.r) ?? null);
   }, [unitNames]);
 
   return (

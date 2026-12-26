@@ -7,18 +7,16 @@ import {
   clearPracticeRecords,
   readPracticeHistory,
   readPracticeRecords,
+  readPracticeWrong,
   type PracticeHistoryEntry,
   type PracticeRecord,
 } from "../practice-records";
+import { dayKey } from "@/lib/practice-stamps";
 
 export type UnitMeta = { subject: string; grade: number; term: number; order: number; name: string };
-type Group = { subject: string; grade: number; slug: string; total: number };
+export type Group = { subject: string; grade: number; slug: string; total: number };
 
 const WEEKDAY = ["일", "월", "화", "수", "목", "금", "토"];
-
-function dayKey(d: Date): string {
-  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-}
 
 function shortDate(iso: string): string {
   const d = new Date(iso);
@@ -33,12 +31,14 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
   const [loaded, setLoaded] = useState(false);
   const [records, setRecords] = useState<Record<string, PracticeRecord>>({});
   const [history, setHistory] = useState<PracticeHistoryEntry[]>([]);
+  const [wrong, setWrong] = useState<Record<string, string[]>>({});
   const [confirmClear, setConfirmClear] = useState(false);
   const [shareMsg, setShareMsg] = useState("");
 
   useEffect(() => {
     setRecords(readPracticeRecords());
     setHistory(readPracticeHistory());
+    setWrong(readPracticeWrong());
     setLoaded(true);
   }, []);
 
@@ -107,6 +107,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
     clearPracticeRecords();
     setRecords({});
     setHistory([]);
+    setWrong({});
     setConfirmClear(false);
     setShareMsg("");
   }
@@ -225,6 +226,11 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
                         최고 {r.rec.best}점 · 다시 풀기
                       </span>
                     </Link>
+                    {wrong[r.key] && (
+                      <Link href={`/practice/${r.key}?retry=wrong`} className="mt-1 flex min-h-[44px] items-center justify-end gap-1 px-2 text-sm font-bold text-brand underline underline-offset-4">
+                        틀린 문제만 다시 풀기 ({wrong[r.key].length})
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -244,7 +250,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
                       </Link>
                     </span>
                     <span className="shrink-0 text-right">
-                      <span className={`block font-display text-lg font-bold ${h.s >= 70 ? "text-brand" : "text-coral"}`}>{h.s}점</span>
+                      <span className={`block font-display text-lg font-bold ${h.r || h.s >= 70 ? "text-brand" : "text-coral"}`}>{h.r ? "오답 복습" : `${h.s}점`}</span>
                       {h.n > 0 && (
                         <span className="block text-[11px] text-ink/50">
                           {h.n}문항 중 {h.c}개
