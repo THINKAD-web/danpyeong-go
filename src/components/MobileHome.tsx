@@ -117,6 +117,15 @@ export default function MobileHome({
         <AppIcon name="next" className="h-5 w-5" />
       </Link>
 
+      <Link href="/face" className="app-press flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[0_2px_12px_rgba(26,26,46,0.08)]">
+        <Emoji3D e="🦉" className="h-14 w-14" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold">재미로 보는 공부 관상</span>
+          <span className="block text-sm text-ink/70">나는 어떤 공부 캐릭터일까?</span>
+        </span>
+        <AppIcon name="next" className="h-5 w-5" />
+      </Link>
+
       <section>
         <h2 className="text-lg font-bold">선생님은 이렇게 써요</h2>
         <ul className="no-scrollbar -mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3" style={{ scrollPaddingInline: "1rem" }}>

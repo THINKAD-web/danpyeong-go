@@ -204,6 +204,9 @@ export default async function Home() {
           </span>
           <span className="shrink-0 font-bold text-sun">탈출하러 가기 →</span>
         </Link>
+        <Link href="/face" className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-bold text-brand underline underline-offset-4">
+          <Emoji3D e="🦉" className="h-8 w-8" /> 나는 어떤 공부 캐릭터일까? 재미로 보는 공부 관상
+        </Link>
 
         <div className="mt-8 flex justify-center">
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-mint/30 px-4 py-1.5 text-sm font-bold">
