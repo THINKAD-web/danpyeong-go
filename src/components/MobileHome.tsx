@@ -9,7 +9,7 @@ import { Emoji3D } from "./Emoji3D";
 import { InstallBanner } from "./InstallBanner";
 
 const SUBJECTS = [
-  { slug: "math", name: "수학", grades: "3~5학년", img: "/images/subjects/math.jpg" },
+  { slug: "math", name: "수학", grades: "3~6학년", img: "/images/subjects/math.jpg" },
   { slug: "korean", name: "국어", grades: "3~6학년", img: "/images/subjects/korean.jpg" },
   { slug: "english", name: "영어", grades: "3~6학년", img: "/images/subjects/english.jpg" },
 ];

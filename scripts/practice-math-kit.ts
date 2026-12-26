@@ -90,6 +90,15 @@ export const nameGa = (n: string) => ((n.charCodeAt(n.length - 1) - 0xac00) % 28
 export const nameUi = (n: string) => ((n.charCodeAt(n.length - 1) - 0xac00) % 28 ? `${n}이의` : `${n}의`);
 export const shuffled = <T,>(r: Rng, arr: readonly T[]): T[] => arr.map((x) => [r(), x] as const).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
 
+/** 같은 틀이 다시 쓰일 때 다른 상황이 나오도록 차례로 돌려 준다 */
+export const turns = <T,>(...list: T[]) => { let i = 0; return () => list[i++ % list.length]; };
+/** n ÷ 10^s 를 소수로 (끝의 0 은 쓰지 않는다) */
+export const D = (n: number, s: number) => (s ? (n / 10 ** s).toFixed(s).replace(/\.?0+$/, "") : String(n));
+/** 기약인 진분수 */
+export const proper = (r: Rng, lo: number, hi: number) => until(r, (r) => { const d = int(r, lo, hi); return [int(r, 1, d - 1), d]; }, ([n, d]) => gcd(n, d) === 1);
+/** 약분하기 전 분수가 기약분수와 다르면 약분 과정을 덧붙인다 */
+export const step = (n: number, d: number) => (low(n, d) === `${n}/${d}` ? "" : ` = ${low(n, d)}`);
+
 export type UnitDef = { tpl: Record<Level, Tpl[]>; fixed?: Item[]; extra?: Item[] };
 export const TARGET: Record<Level, number> = { E: 6, M: 7, H: 7 };
 

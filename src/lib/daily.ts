@@ -7,12 +7,11 @@ import type { PracticeItem } from "./practice-types";
 export const DAILY_GRADES = [3, 4, 5, 6] as const;
 export type DailyItem = PracticeItem & { unitKey: string; label: string; choices: string[] };
 
-// 6학년은 공개 문제에 수학이 아직 없다
 const MIX: Record<number, [SubjectName, number][]> = {
   3: [["수학", 2], ["국어", 2], ["영어", 1]],
   4: [["수학", 2], ["국어", 2], ["영어", 1]],
   5: [["수학", 2], ["국어", 2], ["영어", 1]],
-  6: [["국어", 3], ["영어", 2]],
+  6: [["수학", 2], ["국어", 2], ["영어", 1]],
 };
 const LEVEL_ORDER = { E: 0, M: 1, H: 2 };
 const hash = (s: string) => [...s].reduce((h, c) => Math.imul(h ^ c.codePointAt(0)!, 16777619), 2166136261) >>> 0;
