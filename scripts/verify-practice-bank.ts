@@ -15,9 +15,9 @@
  */
 import { fixNumberJosa } from "./number-josa";
 import { assembleMCQ, validateQuestion } from "../src/lib/ai-shared";
-import { CURRICULUM, SUBJECT_NAMES, type SubjectName } from "../src/lib/curriculum";
+import { SUBJECT_NAMES, type SubjectName } from "../src/lib/curriculum";
 import { normalizeAnswer } from "../src/lib/grading";
-import { PRACTICE_SOURCES, sanitizeStem, getPracticeIndex, practiceTotal, type RawPracticeItem } from "../src/lib/practice-bank";
+import { PRACTICE_SOURCES, PRACTICE_UNITS, sanitizeStem, getPracticeIndex, practiceTotal, type RawPracticeItem } from "../src/lib/practice-bank";
 
 const argv = process.argv.slice(2);
 const MIN = Number(argv.find((a) => a.startsWith("--min="))?.slice(6) ?? 8);
@@ -54,7 +54,7 @@ const MATH_OUT_OF_SCOPE = /넓이|비율|백분율|%|평균|약분|통분|비례
 
 function checkMath(where: string, grade: number, q: RawPracticeItem) {
   const text = `${q.s} ${q.a} ${q.d.join(" ")}`;
-  if (MATH_OUT_OF_SCOPE.test(q.s + q.a + q.d.join(""))) errors.push(`${where}: 3~4학년 범위 밖 개념 (${text.match(MATH_OUT_OF_SCOPE)?.[0]})`);
+  if (grade <= 4 && MATH_OUT_OF_SCOPE.test(q.s + q.a + q.d.join(""))) errors.push(`${where}: 3~4학년 범위 밖 개념 (${text.match(MATH_OUT_OF_SCOPE)?.[0]})`);
   if (grade === 3) {
     for (const m of text.matchAll(/(\d+)\s*\/\s*(\d+)/g)) {
       if (Number(m[2]) > 10) errors.push(`${where}: 3학년 분모 10 초과 (${m[0]})`);
@@ -92,7 +92,7 @@ let total = 0;
 for (const subject of SUBJECT_NAMES) {
   for (const [gradeKey, sources] of Object.entries(PRACTICE_SOURCES[subject])) {
     const grade = Number(gradeKey);
-    const units = CURRICULUM[subject as SubjectName][grade];
+    const units = PRACTICE_UNITS[subject as SubjectName][grade];
     for (const [src, file] of sources) {
       for (const [key, items] of Object.entries(file)) {
         const [term, order] = key.split("-").map(Number);
