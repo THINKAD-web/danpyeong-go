@@ -1,5 +1,5 @@
 /**
- * 공개 연습용 5학년 수학 문항 생성기 (1학기 6단원, 단원당 20문항) — AI·DB 사용 안 함
+ * 공개 연습용 5학년 수학 문항 생성기 (1·2학기 12단원, 단원당 20문항) — AI·DB 사용 안 함
  * 정답은 코드로 계산하고 오답은 자주 하는 실수로 만든다. 같은 시드라 다시 실행해도 결과가 같다.
  *
  * 실행: npx tsx scripts/generate-practice-math-5.ts   → src/data/practice/수학-5.json
@@ -7,26 +7,11 @@
  */
 import { writeFileSync } from "fs";
 import { join } from "path";
-import { buildUnit, frac, gwa, iga, int, type Item, type Level, NAMES, pick, q, type Rng, type UnitDef } from "./practice-math-kit";
+import { buildUnit, frac, gcd, gwa, iga, int, type Item, type Level, low, nameGa, NAMES, nameUi, pick, q, type Rng, type UnitDef, until } from "./practice-math-kit";
+import { TERM2 } from "./practice-math-5-2";
 
-const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 const lcm = (a: number, b: number) => (a * b) / gcd(a, b);
 const divisors = (n: number) => Array.from({ length: n }, (_, i) => i + 1).filter((k) => n % k === 0);
-/** 기약분수(대분수) */
-const low = (n: number, d: number) => frac(n / gcd(n, d), d / gcd(n, d));
-/** 조건에 맞는 수가 나올 때까지 다시 뽑는다 */
-function until<T>(r: Rng, make: (r: Rng) => T, ok: (v: T) => boolean): T {
-  for (let i = 0; i < 5000; i++) {
-    const v = make(r);
-    if (ok(v)) return v;
-  }
-  throw new Error("조건에 맞는 수를 찾지 못함");
-}
-/** 이름 뒤 주어 조사: 도윤이가 / 지호가 */
-const nameGa = (n: string) => ((n.charCodeAt(n.length - 1) - 0xac00) % 28 ? `${n}이가` : `${n}가`);
-/** 이름 + 네/의 앞: 도윤이의 / 지호의 */
-const nameUi = (n: string) => ((n.charCodeAt(n.length - 1) - 0xac00) % 28 ? `${n}이의` : `${n}의`);
-
 // ── 1. 자연수의 혼합 계산 ─────────────────────────────────
 const u1: Record<Level, ((r: Rng) => Item)[]> = {
   E: [
@@ -344,7 +329,7 @@ const u6: Record<Level, ((r: Rng) => Item)[]> = {
   ],
 };
 
-const UNITS: Record<string, UnitDef> = { "1-1": { tpl: u1, fixed: u1Fixed }, "1-2": { tpl: u2, fixed: u2Fixed }, "1-3": { tpl: u3 }, "1-4": { tpl: u4 }, "1-5": { tpl: u5 }, "1-6": { tpl: u6 } };
+const UNITS: Record<string, UnitDef> = { "1-1": { tpl: u1, fixed: u1Fixed }, "1-2": { tpl: u2, fixed: u2Fixed }, "1-3": { tpl: u3 }, "1-4": { tpl: u4 }, "1-5": { tpl: u5 }, "1-6": { tpl: u6 }, ...TERM2 };
 const data = Object.fromEntries(Object.entries(UNITS).map(([k, def]) => [k, buildUnit(5, k, def)]));
 writeFileSync(join(__dirname, "..", "src", "data", "practice", "수학-5.json"), JSON.stringify(data, null, 1) + "\n", "utf8");
 console.log(`[generate-practice-math-5] ${Object.entries(data).map(([k, v]) => `${k}: ${v.length}`).join(", ")}`);

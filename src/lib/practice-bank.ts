@@ -48,10 +48,13 @@ export type RawPracticeItem = { s: string; a: string; d: string[]; e: string; l?
 type RawFile = Record<string, RawPracticeItem[]>;
 
 // 5학년 수학은 공개 문제에만 있다. CURRICULUM 에 넣으면 선생님의 AI 출제·DB 단원까지 열리므로 여기서만 더한다.
-const MATH5_UNITS = ["자연수의 혼합 계산", "약수와 배수", "대응 관계", "약분과 통분", "분수의 덧셈과 뺄셈", "다각형의 둘레와 넓이"];
+const MATH5_UNITS = [
+  ["자연수의 혼합 계산", "약수와 배수", "대응 관계", "약분과 통분", "분수의 덧셈과 뺄셈", "다각형의 둘레와 넓이"],
+  ["수의 범위와 올림, 버림, 반올림", "분수의 곱셈", "합동과 대칭", "소수의 곱셈", "직육면체와 정육면체", "평균과 가능성"],
+];
 export const PRACTICE_UNITS: Record<SubjectName, Record<number, Pick<CurriculumUnit, "term" | "order" | "name">[]>> = {
   ...CURRICULUM,
-  수학: { ...CURRICULUM["수학"], 5: MATH5_UNITS.map((name, i) => ({ term: 1, order: i + 1, name })) },
+  수학: { ...CURRICULUM["수학"], 5: MATH5_UNITS.flatMap((names, t) => names.map((name, i) => ({ term: t + 1, order: i + 1, name }))) },
 };
 
 export const SUBJECT_SLUG: Record<SubjectName, string> = { 수학: "math", 국어: "korean", 영어: "english" };

@@ -14,7 +14,7 @@ export function QuestionFigure({ figure, small }: { figure: Figure | null; small
         <tbody>
           {figure.rows.map((row, r) => (
             <tr key={r}>
-              {row.map((v, i) => (i === 0 || (r === 0 && row[0] === "항목") ? <th key={i} scope={i ? "col" : "row"} className="break-keep border border-ink/40 bg-brand/10 px-0.5 py-2.5 font-bold">{v}</th> : <td key={i} className="border border-ink/40 px-0.5 py-2.5 font-bold">{v}</td>))}
+              {row.map((v, i) => (i === 0 || (r === 0 && row[0] !== "□") ? <th key={i} scope={i ? "col" : "row"} className="break-keep border border-ink/40 bg-brand/10 px-0.5 py-2.5 font-bold">{v}</th> : <td key={i} className="border border-ink/40 px-0.5 py-2.5 font-bold">{v}</td>))}
             </tr>
           ))}
         </tbody>

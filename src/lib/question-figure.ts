@@ -30,22 +30,22 @@ function fit(p: Pt[], h: number, pad = 34, padX = pad): Pt[] {
 }
 
 /** 꼭짓점 v 에서 a, b 쪽으로 벌어진 각의 호와 글자 */
-function angle(v: Pt, a: Pt, b: Pt, label: string): Shape[] {
+function angle(v: Pt, a: Pt, b: Pt, label: string, near = 37): Shape[] {
   const u = unit(v, a), w = unit(v, b);
   const half = Math.acos(Math.max(-1, Math.min(1, u[0] * w[0] + u[1] * w[1]))) / 2;
   const mid = unit([0, 0], add(u, w));
-  const r = 20;
+  const r = near < 37 ? 14 : 20;
   const from = Math.atan2(u[1], u[0]);
   let turn = Math.atan2(w[1], w[0]) - from;
   if (turn > Math.PI) turn -= 2 * Math.PI;
   if (turn < -Math.PI) turn += 2 * Math.PI;
   const arc = Array.from({ length: 13 }, (_, i): Pt => [v[0] + r * Math.cos(from + (turn * i) / 12), v[1] + r * Math.sin(from + (turn * i) / 12)]);
-  return [{ t: "line", p: arc, tone: "brand", w: 2 }, mark(add(v, mid, Math.min(70, Math.max(37, 15 / Math.sin(half)))), label, 15)];
+  return [{ t: "line", p: arc, tone: "brand", w: 2 }, mark(add(v, mid, Math.min(70, Math.max(near, 15 / Math.sin(half)))), label, 15)];
 }
 
-function polygon(name: string, raw: Pt[], opt: { angles?: (string | undefined)[]; sides?: (string | undefined)[]; h?: number } = {}): Figure {
+function polygon(name: string, raw: Pt[], opt: { angles?: (string | undefined)[]; sides?: (string | undefined)[]; h?: number; padX?: number } = {}): Figure {
   const h = opt.h ?? 210;
-  const p = fit(raw, h, 34, opt.sides ? 52 : 34); // 옆에 길이를 적을 자리
+  const p = fit(raw, h, 34, opt.padX ?? (opt.sides ? 52 : 34)); // 옆에 길이를 적을 자리
   const n = p.length;
   const c: Pt = [p.reduce((s, q) => s + q[0], 0) / n, p.reduce((s, q) => s + q[1], 0) / n];
   const shapes: Shape[] = [{ t: "poly", p, fill: "soft" }];
@@ -55,7 +55,7 @@ function polygon(name: string, raw: Pt[], opt: { angles?: (string | undefined)[]
     const a = p[i], b = p[(i + 1) % n], m: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], u = unit(a, b);
     let out: Pt = [-u[1], u[0]];
     if ((m[0] - c[0]) * out[0] + (m[1] - c[1]) * out[1] < 0) out = [-out[0], -out[1]];
-    shapes.push(mark(add(m, out, 14 + Math.abs(out[0]) * 14), s, 16));
+    shapes.push(mark(add(m, out, 14 + Math.abs(out[0]) * (s.length > 6 ? 26 : 14)), s, 16));
   });
   return draw(name, h, shapes);
 }
@@ -86,6 +86,85 @@ function upright(name: string, base: number, top: number, height: number, shift:
   ];
   if (topLabel) shapes.push(mark([(p[2][0] + p[3][0]) / 2, a[1] - 14], topLabel, 16));
   return draw(name, 200, shapes);
+}
+
+/** 합동인 두 삼각형. 세 변의 길이로 그리고, 오른쪽 것은 뒤집어 놓는다. 꼭짓점은 ㄱㄴㄷ ↔ ㄹㅁㅂ */
+function congruent(ab: number, bc: number, ca: number, label: { sides?: (string | undefined)[]; angles?: (string | undefined)[]; ask?: number; askAngle?: number }): Figure {
+  const x = (ab * ab + bc * bc - ca * ca) / (2 * bc), y = Math.sqrt(ab * ab - x * x); // ㄴ=(0,0), ㄷ=(bc,0), ㄱ=(x,-y)
+  const lo = Math.min(0, x), wide = Math.max(bc, x) - lo, k = Math.min((label.angles ? 112 : 98) / wide, 118 / y), base = 40 + y * k + (118 - y * k) / 2;
+  const left: Pt[] = [[x, -y], [0, 0], [bc, 0]].map(([a, b]): Pt => [80 + (a - lo - wide / 2) * k, base + b * k]);
+  const right = left.map(([a, b]): Pt => [W - a, b]);
+  const shapes: Shape[] = [];
+  [left, right].forEach((p, t) => {
+    const c: Pt = [(p[0][0] + p[1][0] + p[2][0]) / 3, (p[0][1] + p[1][1] + p[2][1]) / 3];
+    shapes.push({ t: "poly", p, fill: "soft" });
+    p.forEach((v, i) => {
+      shapes.push(text(add(v, unit(c, v), 13), (t ? "ㄹㅁㅂ" : "ㄱㄴㄷ")[i], 15));
+      const a = p[i], b = p[(i + 1) % 3], m: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], u = unit(a, b);
+      let out: Pt = [-u[1], u[0]];
+      if ((m[0] - c[0]) * out[0] + (m[1] - c[1]) * out[1] < 0) out = [-out[0], -out[1]];
+      const s = t ? (label.ask === i ? "?" : undefined) : label.sides?.[i];
+      if (s) shapes.push(mark(add(m, out, 11 + Math.abs(out[0]) * 12), s, 14));
+      const g = t ? (label.askAngle === i ? "?" : undefined) : label.angles?.[i];
+      if (g) shapes.push(...angle(v, p[(i + 2) % 3], p[(i + 1) % 3], g, 28));
+    });
+  });
+  return draw("합동인 두 도형", 196, shapes);
+}
+
+/** 가운데 세로 직선(대칭축)을 지나는 도형. p 는 화면 좌표, names 는 꼭짓점 이름 */
+function axial(name: string, h: number, p: Pt[], names: string, axis: [number, number], more: Shape[]): Figure {
+  const c: Pt = [p.reduce((s, v) => s + v[0], 0) / p.length, p.reduce((s, v) => s + v[1], 0) / p.length];
+  return draw(name, h, [
+    { t: "poly", p, fill: "soft" }, { t: "line", p: [[W / 2, axis[0]], [W / 2, axis[1]]], tone: "brand", dash: true },
+    ...p.map((v, i) => text(add(v, Math.abs(v[0] - W / 2) < 1 ? [14, v[1] < c[1] ? -8 : 10] : unit(c, v), Math.abs(v[0] - W / 2) < 1 ? 1 : 14), names[i], 15)), ...more,
+  ]);
+}
+
+/** 직육면체 겨냥도. 앞면 a × c, 비스듬한 깊이 b. labels = [가로, 세로, 높이] */
+function box(a: number, b: number, c: number, labels: (string | undefined)[], name = "직육면체"): Figure {
+  const k = Math.min(150 / (a + b * 0.5), 120 / (c + b * 0.4)), w = a * k, h = c * k, dx = b * 0.5 * k, dy = b * 0.4 * k;
+  const x = (W - w - dx) / 2, y = 20 + dy + h, H = y + 34;
+  const f = (px: number, py: number, back = 0): Pt => [x + px * w + back * dx, y - py * h - back * dy];
+  const hidden = f(0, 0, 1);
+  const shapes: Shape[] = [
+    { t: "poly", p: [f(0, 0), f(1, 0), f(1, 1), f(0, 1)], fill: "soft" },
+    { t: "poly", p: [f(0, 1), f(1, 1), f(1, 1, 1), f(0, 1, 1)], fill: "white" },
+    { t: "poly", p: [f(1, 0), f(1, 0, 1), f(1, 1, 1), f(1, 1)], fill: "white" },
+    ...[f(0, 0), f(1, 0, 1), f(0, 1, 1)].map((v): Shape => ({ t: "line", p: [hidden, v], w: 1.5, dash: true })),
+  ];
+  if (labels[0]) shapes.push(mark([x + w / 2, y + 17], labels[0], 16));
+  if (labels[1]) shapes.push(mark([x + w + dx / 2 + 25, y - dy / 2 + 11], labels[1], 16));
+  if (labels[2]) shapes.push(mark([x - 26, y - h / 2], labels[2], 16));
+  return draw(name, H, shapes);
+}
+
+/** 정육면체 전개도: 한 줄로 이은 네 면과 up 번째 면의 위쪽, down 번째 면의 아래쪽 면 */
+function net(up: number, down: number, names: string[] | null, side?: string): Figure {
+  const s = 54, x = (W - 4 * s) / 2, y = 10 + s;
+  const at: Pt[] = [...[0, 1, 2, 3].map((i): Pt => [x + i * s, y]), [x + up * s, y - s], [x + down * s, y + s]];
+  return draw("정육면체의 전개도", 3 * s + 20, [
+    ...at.map(([a, b]): Shape => ({ t: "poly", p: [[a, b], [a + s, b], [a + s, b + s], [a, b + s]], fill: "soft" })),
+    ...(names ? at.map(([a, b], i) => text([a + s / 2, b + s / 2], names[i], 17)) : []),
+    ...(side ? [mark([x - 24, y + s / 2], side, 15)] : []),
+  ]);
+}
+
+/** 똑같이 n 칸으로 나눈 회전판. 앞의 yellow 칸은 노란색, 나머지는 파란색 */
+function spinner(n: number, yellow: number): Figure {
+  const c: Pt = [W / 2, 90], step = 360 / n;
+  return draw("회전판", 180, [
+    ...Array.from({ length: n }, (_, i): Shape => ({ t: "poly", p: [c, ...Array.from({ length: 13 }, (_, j) => add(c, dir(90 - (i + j / 12) * step), 80))], fill: i < yellow ? "sun" : "brand" })),
+    { t: "circle", c, r: 5, fill: "ink" }, { t: "line", p: [c, add(c, dir(90), 50)], w: 5 },
+  ]);
+}
+
+function balls(yellow: number, blue: number): Figure {
+  const n = yellow + blue, row = Math.min(5, n), gap = 34, rows = Math.ceil(n / row), h = 74 + rows * gap;
+  return draw("공이 든 주머니", h, [
+    { t: "poly", p: [[122, 12], [198, 12], [190, 34], [254, 58], [254, h - 10], [66, h - 10], [66, 58], [130, 34]], fill: "white" }, { t: "line", p: [[130, 34], [190, 34]], w: 3, tone: "brand" },
+    ...Array.from({ length: n }, (_, i): Shape => ({ t: "circle", c: [W / 2 + ((i % row) - ((Math.floor(i / row) < rows - 1 ? row : n - row * (rows - 1)) - 1) / 2) * gap, 68 + Math.floor(i / row) * gap], r: 13, fill: i < yellow ? "sun" : "brand" })),
+  ]);
 }
 
 function clock(hour: number, min: number): Figure {
@@ -155,7 +234,12 @@ function people(big: number, small: number): Figure {
 const SIDES: Record<string, number> = { 사: 4, 오: 5, 육: 6, 칠: 7, 팔: 8, 구: 9, 십: 10 };
 const ARROW: Record<string, number> = { 위쪽: 90, 오른쪽: 0, 아래쪽: 270, 왼쪽: 180 };
 
-type Rule = [RegExp, (m: string[]) => Figure | null];
+/** "2와 1/2" · "3/4" · "4" → 수 */
+const mixed = (s: string) => {
+  const m = /^(?:(\d+)[과와] )?(\d+)\/(\d+)$/.exec(s);
+  return m ? +(m[1] ?? 0) + +m[2] / +m[3] : +s;
+};
+type Rule = [RegExp, (m: RegExpExecArray) => Figure | null];
 const RULES: Rule[] = [
   // 도형의 이름
   [/^두 점을 곧게 이은 선을/, () => draw("두 점을 이은 선", 90, [{ t: "line", p: [[80, 40], [240, 40]], w: 3 }, ...[80, 240].map((x): Shape => ({ t: "circle", c: [x, 40], r: 5, fill: "ink" })), text([80, 66], "ㄱ"), text([240, 66], "ㄴ")])],
@@ -194,6 +278,63 @@ const RULES: Rule[] = [
       { t: "line", p: [[x, c[1] - b], [x, c[1] + b]], w: 1.5 }, ...[-b, b].map((d): Shape => ({ t: "line", p: [[x - 6, c[1] + d], [x + 6, c[1] + d]], w: 1.5 })), mark([x + 28, c[1]], `${m[2]}cm`, 16),
     ]);
   }],
+  // 수의 범위 (5학년)
+  [/^수직선에서 (\d+)에 속이 (찬|빈) 점을, (\d+)에 속이 (찬|빈) 점을/, (m) => draw("수직선", 84, [
+    { t: "line", p: [[20, 36], [300, 36]], w: 1.5 }, { t: "line", p: [[290, 30], [300, 36], [290, 42]], w: 1.5 }, { t: "line", p: [[80, 36], [240, 36]], tone: "brand", w: 5 },
+    ...[[80, m[2]], [240, m[4]]].map(([x, f]): Shape => ({ t: "circle", c: [x as number, 36], r: 7, fill: f === "찬" ? "brand" : "white", tone: "brand", w: 3 })), text([80, 62], m[1], 16), text([240, 62], m[3], 16),
+  ])],
+  [/^가로가 ((?:\d+[과와] )?\d+\/\d+)m, 세로가 ((?:\d+[과와] )?\d+\/\d+)m인 직사각형의 넓이/, (m) => polygon("직사각형", rect(mixed(m[1]), mixed(m[2])), { sides: [`${m[1]}m`, `${m[2]}m`], h: 180, padX: 86 })],
+  [/^가로가 (\d+\.\d)cm, 세로가 (\d+\.\d)cm인 직사각형/, (m) => polygon("직사각형", rect(+m[1], +m[2]), { sides: [`${m[1]}cm`, `${m[2]}cm`], h: 180, padX: 62 })],
+  // 합동과 대칭
+  [/^삼각형 ㄱㄴㄷ과 삼각형 ㄹㅁㅂ은 서로 합동이고.*?입니다\. (.+)$/, (m) => {
+    const len = (s: string) => new RegExp(`변 ${s}이 (\\d+)cm`).exec(m[1])?.[1], ab = len("ㄱㄴ"), bc = len("ㄴㄷ"), all = /둘레가 (\d+)cm/.exec(m[1])?.[1], ca = len("ㄷㄱ");
+    const ask = ["ㄹㅁ", "ㅁㅂ", "ㅂㄹ"].findIndex((s) => m[1].includes(`변 ${s}은 몇`));
+    if (ab && bc) return congruent(+ab, +bc, ca ? +ca : +all! - +ab - +bc, { sides: [`${ab}cm`, `${bc}cm`, ca && `${ca}cm`], ask });
+    const deg = /각 ㄴㄱㄷ이 (\d+)°, 각 ㄱㄴㄷ이 (\d+)°/.exec(m[1]);
+    if (!deg) return congruent(4, 5, 3.6, {});
+    const s = (d: number) => Math.sin(rad(d)), [a, b] = [+deg[1], +deg[2]];
+    return congruent(s(a + b), s(a), s(b), { angles: [`${a}°`, `${b}°`], askAngle: 2 });
+  }],
+  [/^(정[삼사오육팔]각형)의 대칭축은/, (m) => polygon(m[1], regular(SIDES[m[1][1]] ?? 3), { h: 180 })],
+  [/^직선 가를 대칭축으로 하는 선대칭도형이 .+거리는 (\d+)cm입니다/, (m) => axial("선대칭도형", 214, [[160, 30], [66, 150], [254, 150]], " ㄴㄷ", [8, 172], [
+    text([176, 14], "가", 15), { t: "line", p: [[160, 140], [150, 140], [150, 150]], tone: "brand", w: 1.5 }, mark([113, 167], `${m[1]}cm`, 15),
+    { t: "line", p: [[66, 186], [254, 186]], w: 1.5 }, ...[66, 254].map((x): Shape => ({ t: "line", p: [[x, 180], [x, 192]], w: 1.5 })), mark([160, 202], "?"),
+  ])],
+  [/^직선 ㄱㄹ을 대칭축으로 하는 선대칭도형인 삼각형 ㄱㄴㄷ이 있습니다\. 각 ㄱㄴㄷ이 (\d+)°/, (m) => {
+    const [b, c, a] = fit(triangle(+m[1], +m[1]), 210, 34);
+    return axial("선대칭도형", 214, [a, b, c], "ㄱㄴㄷ", [12, b[1] + 18], [text([174, b[1] + 13], "ㄹ", 15), ...angle(b, a, c, `${m[1]}°`)]);
+  }],
+  [/^직선 ㄱㄷ을 대칭축으로 하는 선대칭도형인 사각형 .+변 ㄱㄴ이 (\d+)cm, 변 ㄴㄷ이 (\d+)cm/, (m) => {
+    const [s, l] = [+m[1], +m[2]], w = s * 0.86, t = Math.sqrt(s * s - w * w), d = Math.sqrt(l * l - w * w), k = 150 / (t + d);
+    const p: Pt[] = [[160, 28], [160 - w * k, 28 + t * k], [160, 178], [160 + w * k, 28 + t * k]];
+    return axial("선대칭도형", 206, p, "ㄱㄴㄷㄹ", [6, 200], [mark([(p[0][0] + p[1][0]) / 2 - 20, (p[0][1] + p[1][1]) / 2 - 12], `${s}cm`, 15), mark([(p[1][0] + p[2][0]) / 2 - 26, (p[1][1] + p[2][1]) / 2 + 10], `${l}cm`, 15)]);
+  }],
+  [/^점 ㅇ을 대칭의 중심으로 하는 점대칭도형(이|인 사각형)/, (m) => {
+    const src = m.input, quad = m[1] !== "이", side = /변 ㄱㄴ이 (\d+)cm, 변 ㄴㄷ이 (\d+)cm/.exec(src), whole = /선분 ㄱㄷ은 (\d+)cm/.exec(src)?.[1], half = /선분 ㄱㅇ은 (\d+)cm/.exec(src)?.[1];
+    const [B, C, D, A] = fit(quad && side ? slanted(+side[2], +side[1], 65) : slanted(1.7, 1, 65), 190, 34, 60), O: Pt = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2];
+    const shapes: Shape[] = [{ t: "poly", p: [A, B, C, D], fill: "soft" }];
+    if (!quad) shapes.push({ t: "line", p: [A, C], tone: "brand", w: 2.5 });
+    shapes.push({ t: "circle", c: O, r: 4, fill: "ink" }, text(add(O, [8, -14]), "ㅇ", 15), ...[A, B, C, D].map((v, i) => text(add(v, unit(O, v), 14), "ㄱㄴㄷㄹ"[i], 15)));
+    if (side) shapes.push(mark([(A[0] + B[0]) / 2 - 26, (A[1] + B[1]) / 2], `${side[1]}cm`, 15), mark([(B[0] + C[0]) / 2, B[1] + 16], `${side[2]}cm`, 15));
+    if (half) shapes.push(mark([(A[0] + O[0]) / 2 - 8, (A[1] + O[1]) / 2 + 20], `${half}cm`, 15));
+    if (whole) shapes.push(mark([(A[0] + O[0]) / 2 - 8, (A[1] + O[1]) / 2 + 20], "?", 16));
+    return draw("점대칭도형", 190, shapes);
+  }],
+  // 직육면체
+  [/^가로가 (\d+)cm, 세로가 (\d+)cm, 높이가 (\d+)cm인 직육면체/, (m) => box(+m[1], +m[2], +m[3], [1, 2, 3].map((i) => `${m[i]}cm`))],
+  [/^모든 모서리의 길이의 합이 (\d+)cm인 직육면체가 있습니다\. 가로가 (\d+)cm, 세로가 (\d+)cm/, (m) => box(+m[2], +m[3], (+m[2] + +m[3]) / 2, [`${m[2]}cm`, `${m[3]}cm`, "?"])], // 높이는 짐작할 수 없게 정해진 모양으로
+  [/^한 모서리의 길이가 (\d+)cm인 정육면체가/, (m) => box(1, 1, 1, [`${m[1]}cm`], "정육면체")],
+  [/^모든 모서리의 길이의 합이 \d+cm인 정육면체가/, () => box(1, 1, 1, ["?"], "정육면체")],
+  [/^정육면체의 전개도에 면 가, 나, 다, 라를 .+면 (.)의 위쪽에 면 마를, 면 (.)의 아래쪽에 면 바를/, (m) => net("가나다라".indexOf(m[1]), "가나다라".indexOf(m[2]), [..."가나다라마바"])],
+  [/^한 모서리의 길이가 (\d+)cm인 정육면체의 전개도를/, (m) => net(1, 1, null, `${m[1]}cm`)],
+  // 평균과 가능성
+  [/기록을 나타낸 표입니다\.\n\n(.+)\n\n/, (m) => {
+    const cells = m[1].split(", ").map((s) => /^(\S+) (\d+|□)(개|번)$/.exec(s));
+    return cells.every(Boolean) ? { kind: "table", name: "기록 표", rows: [["이름", ...cells.map((c) => c![1])], [`기록(${cells[0]![3]})`, ...cells.map((c) => c![2])]] } : null;
+  }],
+  [/^주머니에 노란 공 (\d+)개와 파란 공 (\d+)개가/, (m) => balls(+m[1], +m[2])],
+  [/^주머니에 (노란|파란) 공만 (\d+)개/, (m) => (m[1] === "노란" ? balls(+m[2], 0) : balls(0, +m[2]))],
+  [/^회전판을 똑같이 (\d+)칸으로 나누어 (\d+)칸은 노란색/, (m) => spinner(+m[1], +m[2])],
   // 삼각형과 각
   [/^삼각형의 두 각이 (\d+)°, (\d+)°/, (m) => byAngles([[+m[1], `${m[1]}°`], [+m[2], `${m[2]}°`], [180 - +m[1] - +m[2], "?"]])],
   [/^세 각이 (?:각각 )?(\d+)°, (\d+)°, (\d+)°인 삼각형/, (m) => byAngles([1, 2, 3].map((i) => [+m[i], `${m[i]}°`]))],
