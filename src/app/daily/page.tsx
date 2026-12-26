@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import SiteFooter from "@/components/SiteFooter";
 import { DAILY_GRADES, dailySet } from "@/lib/daily";
-import { kstDay } from "@/lib/kst";
+import { DAILY_BACK } from "@/lib/daily-records";
+import { kstDays } from "@/lib/kst";
 import { pageMeta } from "@/lib/page-meta";
 import DailyPlayer from "./DailyPlayer";
 
@@ -15,11 +16,11 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default function DailyPage() {
-  const day = kstDay();
+  const days = kstDays(DAILY_BACK + 1); // 지난 7일과 오늘
   return (
     <>
       <main className="mx-auto max-w-2xl px-4 pb-10 pt-5 md:pt-10">
-        <DailyPlayer day={day} sets={Object.fromEntries(DAILY_GRADES.map((g) => [g, dailySet(g, day)]))} />
+        <DailyPlayer day={days[DAILY_BACK]} sets={Object.fromEntries(days.map((d) => [d, Object.fromEntries(DAILY_GRADES.map((g) => [g, dailySet(g, d)]))]))} />
       </main>
       <SiteFooter />
     </>

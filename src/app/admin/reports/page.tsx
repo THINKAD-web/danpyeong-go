@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FigureStem } from "@/components/QuestionFigure";
 import { getAdmin } from "@/lib/auth";
 import { kstDay } from "@/lib/kst";
 import { findPracticeItem } from "@/lib/practice-bank";
@@ -43,7 +44,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
               {found ? (
                 <>
                   <p className="mt-3 text-sm text-ink/70"><Link href={`/practice/${found.unitKey}`} className="font-bold text-brand underline">{found.label}</Link> · {itemId}</p>
-                  <p className="mt-1 whitespace-pre-line font-bold leading-relaxed">{found.item.stem}</p>
+                  <FigureStem small id={itemId} stem={found.item.stem} className="mt-1 whitespace-pre-line font-bold leading-relaxed" />
                   <p className="mt-2 text-sm"><b className="text-green-700">정답: {found.item.answer}</b><span className="text-ink/70"> · 오답: {found.item.distractors.join(" / ")}</span></p>
                   <p className="mt-1 whitespace-pre-line text-sm text-ink/80">해설: {found.item.explanation}</p>
                 </>

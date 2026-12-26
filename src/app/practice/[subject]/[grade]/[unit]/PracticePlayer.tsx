@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AppIcon } from "@/components/AppIcons";
+import { FigureStem } from "@/components/QuestionFigure";
 import { ReportQuestion } from "@/components/ReportQuestion";
 import { LEVEL_LABEL, type Level, type PracticeItem } from "@/lib/practice-types";
 import { drawPracticeResultCard } from "@/lib/result-card";
@@ -273,10 +274,9 @@ export default function PracticePlayer({
             <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-bold ${LEVEL_TONE[card.item.level]}`}>
               {LEVEL_LABEL[card.item.level]}
             </span>
-            <p className="mt-2 whitespace-pre-line text-xl font-bold leading-relaxed md:text-base md:leading-relaxed">
+            <FigureStem id={card.item.id} stem={card.item.stem} className="mt-2 whitespace-pre-line text-xl font-bold leading-relaxed md:text-base md:leading-relaxed">
               <span className="mr-1 hidden font-display text-xl text-brand md:inline">{idx + 1}.</span>
-              {card.item.stem}
-            </p>
+            </FigureStem>
             <ul className="mt-6 space-y-3 md:mt-4 md:space-y-2">
               {card.choices.map((c, i) => {
                 const isAnswer = c === card.item.answer;
@@ -436,10 +436,9 @@ export default function PracticePlayer({
                   className={`card p-4 ${ok ? "border-green-600" : "border-coral"}`}
                   style={{ borderLeftWidth: 4 }}
                 >
-                  <p className="whitespace-pre-line text-sm font-bold leading-relaxed">
+                  <FigureStem small id={c.item.id} stem={c.item.stem} className="whitespace-pre-line text-sm font-bold leading-relaxed">
                     <span className="mr-1 text-brand">{i + 1}.</span>
-                    {c.item.stem}
-                  </p>
+                  </FigureStem>
                   <p className={`mt-2 text-sm font-bold ${ok ? "text-green-700" : "text-coral"}`}>
                     {ok ? "⭕ 맞았어요" : `❌ 내 답: ${picked[c.item.id] ?? "-"}`}
                     {!ok && <span className="ml-2 text-green-700">정답: {c.item.answer}</span>}

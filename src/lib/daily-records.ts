@@ -3,6 +3,8 @@ export type DailyDone = { c: number; n: number; at: string };
 export type DailyData = { grade: number | null; days: Record<string, DailyDone> };
 
 export const DAILY_KEY = "dpg-daily-v1";
+/** 못 푼 문제를 며칠 전 것까지 풀 수 있나 */
+export const DAILY_BACK = 7;
 export const dailyId = (grade: number, day: string) => `${grade}:${day}`;
 
 export function readDaily(): DailyData {
@@ -26,7 +28,7 @@ function write(data: DailyData): DailyData {
 
 export const saveDailyGrade = (grade: number) => write({ ...readDaily(), grade });
 
-/** 하루 첫 결과만 남긴다 (다시 풀어도 바뀌지 않음) */
+/** day 는 문제의 날짜, at 은 실제로 푼 시각 — 이어서 공부한 날은 at 으로 센다. 하루 첫 결과만 남긴다 (다시 풀어도 바뀌지 않음) */
 export function saveDailyDone(grade: number, day: string, c: number, n: number): DailyData {
   const data = readDaily();
   const id = dailyId(grade, day);
