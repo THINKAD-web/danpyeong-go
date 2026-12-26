@@ -12,6 +12,7 @@ import {
   type PracticeRecord,
 } from "../practice-records";
 import { readDaily } from "@/lib/daily-records";
+import { readReview } from "@/lib/review-records";
 import { dayKey, STAMP_CLEAR, streakDays } from "@/lib/practice-stamps";
 import StampBoard from "./StampBoard";
 
@@ -33,7 +34,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
   const [loaded, setLoaded] = useState(false);
   const [records, setRecords] = useState<Record<string, PracticeRecord>>({});
   const [history, setHistory] = useState<PracticeHistoryEntry[]>([]);
-  const [daily, setDaily] = useState<string[]>([]); // 오늘의 5문제를 푼 시각
+  const [daily, setDaily] = useState<string[]>([]); // 오늘의 5문제와 총정리를 푼 시각
   const [wrong, setWrong] = useState<Record<string, string[]>>({});
   const [confirmClear, setConfirmClear] = useState(false);
   const [shareMsg, setShareMsg] = useState("");
@@ -42,7 +43,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
     setRecords(readPracticeRecords());
     setHistory(readPracticeHistory());
     setWrong(readPracticeWrong());
-    setDaily(Object.values(readDaily().days).map((d) => d.at));
+    setDaily([...Object.values(readDaily().days), ...Object.values(readReview().done)].map((d) => d.at));
     setLoaded(true);
   }, []);
 

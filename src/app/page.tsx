@@ -205,6 +205,16 @@ export default async function Home() {
           <span className="shrink-0 font-bold text-brand">오늘 문제 풀기 →</span>
         </Link>
         <Link
+          href="/review"
+          className="card mx-auto mt-4 flex max-w-xl flex-col items-center gap-1 bg-mint/20 px-6 py-4 text-center transition hover:-translate-y-1 sm:flex-row sm:justify-between sm:text-left"
+        >
+          <span>
+            <span className="block text-lg font-bold"><Emoji3D e="🎒" className="mr-1 h-9 w-9" /> 지난 학년 총정리</span>
+            <span className="block text-sm text-ink/70">새 학년 전에 20문제로 약한 단원을 찾아요</span>
+          </span>
+          <span className="shrink-0 font-bold text-brand">총정리 하기 →</span>
+        </Link>
+        <Link
           href="/escape"
           className="card mx-auto mt-4 flex max-w-xl flex-col items-center gap-1 bg-indigo-900 px-6 py-4 text-center text-white transition hover:-translate-y-1 sm:flex-row sm:justify-between sm:text-left"
         >
