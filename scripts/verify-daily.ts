@@ -39,7 +39,7 @@ const nums = (s: string) => (s.match(/\d+/g) ?? []).map(Number);
 const bad = (f: (x: (typeof figs)[number]) => boolean) => figs.filter(f).map((x) => x.q.id);
 const none = (name: string, ids: string[]) => check(name, ids.length === 0, ids);
 
-check(`그림이 있는 문제 ${figs.length}개`, figs.length >= 225);
+check(`그림이 있는 문제 ${figs.length}개`, figs.length >= 330);
 none("그림의 단위 붙은 숫자는 모두 문제 글에 있음", bad((x) => labels(x).some((s) => /(cm|°)$/.test(s) && !x.q.stem.includes(s))));
 none("그림에 정답이 적혀 있지 않음", bad((x) => /\d/.test(x.q.answer) && labels(x).includes(x.q.answer) && !x.q.stem.includes(x.q.answer)));
 none("좌표가 모두 그림 칸 안", bad((x) => x.figure!.kind === "draw" && x.figure!.shapes.some((s) => (s.t === "line" || s.t === "poly" ? s.p : [s.t === "circle" ? s.c : s.at]).some(([a, b]) => !(a >= 0 && a <= 320 && b >= 0 && b <= (x.figure as { h: number }).h)))));

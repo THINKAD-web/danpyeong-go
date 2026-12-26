@@ -23,6 +23,7 @@ import demoEn6 from "../../prisma/demo-samples/영어-6.json";
 import pMa3 from "../data/practice/수학-3.json";
 import pMa4 from "../data/practice/수학-4.json";
 import pMa5 from "../data/practice/수학-5.json";
+import pMa6 from "../data/practice/수학-6.json";
 import pKo3 from "../data/practice/국어-3.json";
 import pKo4 from "../data/practice/국어-4.json";
 import pKo5 from "../data/practice/국어-5.json";
@@ -47,14 +48,19 @@ export { LEVEL_LABEL, type Level, type PracticeItem, type UnitSummary } from "./
 export type RawPracticeItem = { s: string; a: string; d: string[]; e: string; l?: string };
 type RawFile = Record<string, RawPracticeItem[]>;
 
-// 5학년 수학은 공개 문제에만 있다. CURRICULUM 에 넣으면 선생님의 AI 출제·DB 단원까지 열리므로 여기서만 더한다.
+// 5·6학년 수학은 공개 문제에만 있다. CURRICULUM 에 넣으면 선생님의 AI 출제·DB 단원까지 열리므로 여기서만 더한다.
 const MATH5_UNITS = [
   ["자연수의 혼합 계산", "약수와 배수", "대응 관계", "약분과 통분", "분수의 덧셈과 뺄셈", "다각형의 둘레와 넓이"],
   ["수의 범위와 올림, 버림, 반올림", "분수의 곱셈", "합동과 대칭", "소수의 곱셈", "직육면체와 정육면체", "평균과 가능성"],
 ];
+const MATH6_UNITS = [
+  ["분수의 나눗셈", "각기둥과 각뿔", "소수의 나눗셈", "비와 비율", "여러 가지 그래프", "직육면체의 겉넓이와 부피"],
+  ["분수의 나눗셈", "공간과 입체", "소수의 나눗셈", "비례식과 비례배분", "원의 둘레와 넓이", "원기둥, 원뿔, 구"],
+];
+const unitList = (terms: string[][]) => terms.flatMap((names, t) => names.map((name, i) => ({ term: t + 1, order: i + 1, name })));
 export const PRACTICE_UNITS: Record<SubjectName, Record<number, Pick<CurriculumUnit, "term" | "order" | "name">[]>> = {
   ...CURRICULUM,
-  수학: { ...CURRICULUM["수학"], 5: MATH5_UNITS.flatMap((names, t) => names.map((name, i) => ({ term: t + 1, order: i + 1, name }))) },
+  수학: { ...CURRICULUM["수학"], 5: unitList(MATH5_UNITS), 6: unitList(MATH6_UNITS) },
 };
 
 export const SUBJECT_SLUG: Record<SubjectName, string> = { 수학: "math", 국어: "korean", 영어: "english" };
@@ -64,7 +70,7 @@ export function subjectFromSlug(slug: string): SubjectName | null {
 
 /** 과목·학년 → [출처, 파일] (출처 접두어는 문항 id 에 들어가 중복 없이 고정된다) */
 export const PRACTICE_SOURCES: Record<SubjectName, Record<number, [string, RawFile][]>> = {
-  수학: { 3: [["p", pMa3]], 4: [["p", pMa4]], 5: [["p", pMa5]] },
+  수학: { 3: [["p", pMa3]], 4: [["p", pMa4]], 5: [["p", pMa5]], 6: [["p", pMa6]] },
   국어: {
     3: [["s", demoKo3], ["p", pKo3], ["x", xKo3]],
     4: [["s", demoKo4], ["p", pKo4], ["x", xKo4]],

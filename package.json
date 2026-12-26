@@ -30,6 +30,7 @@
     "verify:grading": "tsx scripts/verify-grading.ts",
     "verify:subjects": "tsx scripts/verify-subjects.ts",
     "verify:math5": "tsx scripts/verify-math5.ts",
+    "verify:math6": "tsx scripts/verify-math6.ts",
     "verify:practice-bank": "tsx scripts/verify-practice-bank.ts",
     "practice:generate-math": "tsx scripts/generate-practice-math.ts",
     "audit:mixed-number-grading": "tsx scripts/audit-mixed-number-grading.ts",

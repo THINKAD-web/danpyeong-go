@@ -80,7 +80,7 @@ function checkMath(where: string, grade: number, q: RawPracticeItem) {
     const [qq, rr] = (q.a.replace(/,/g, "").match(/\d+/g) ?? []).map(Number);
     if (qq !== Math.floor(a / b) || rr !== a % b) errors.push(`${where}: 몫·나머지 불일치 ${dm[0]} → ${Math.floor(a / b)}…${a % b}, 정답 ${q.a}`);
   }
-  if (dm && !/나머지/.test(q.s) && /몫/.test(q.s)) {
+  if (dm && !/나머지/.test(q.s) && /몫/.test(q.s) && !/몫을 (분수로|대분수로|소수로|반올림하여)/.test(q.s)) {
     const a = Number(dm[1]), b = Number(dm[2]);
     if (a % b !== 0) errors.push(`${where}: 나누어떨어지지 않는데 몫만 물음 (${dm[0]})`);
   }

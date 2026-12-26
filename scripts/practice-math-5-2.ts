@@ -1,12 +1,7 @@
 /** 5학년 2학기 수학 6단원의 문항 틀 — generate-practice-math-5.ts 가 불러 쓴다. 단원 이름·순서는 교육청 성취기준·단원 연결표와 같다. */
-import { gcd, int, type Item, type Level, low, NAMES, nameNeun, nameUi, pick, q, type Rng, shuffled, type UnitDef, until } from "./practice-math-kit";
+import { D, gcd, int, type Item, type Level, low, NAMES, nameNeun, nameUi, pick, proper, q, type Rng, shuffled, step, turns, type UnitDef, until } from "./practice-math-kit";
 
 type Tpls = Record<Level, ((r: Rng) => Item)[]>;
-/** 같은 틀이 다시 쓰일 때 다른 상황이 나오도록 차례로 돌려 준다 */
-const turns = <T,>(...list: T[]) => { let i = 0; return () => list[i++ % list.length]; };
-/** n ÷ 10^s 를 소수로 (끝의 0 은 쓰지 않는다) */
-const D = (n: number, s: number) => (s ? (n / 10 ** s).toFixed(s).replace(/\.?0+$/, "") : String(n));
-
 const boatFirst = turns(true, false), ballKind = turns("half", "zero", "one"), record = turns(["제기차기", "개", 8, 30], ["윗몸 말아 올리기", "번", 15, 45]) as () => [string, string, number, number];
 
 // ── 1. 수의 범위와 올림, 버림, 반올림 ─────────────────────────
@@ -91,10 +86,6 @@ const u1: Tpls = {
 };
 
 // ── 2. 분수의 곱셈 ───────────────────────────────────────
-/** 기약인 진분수 */
-const proper = (r: Rng, lo: number, hi: number) => until(r, (r) => { const d = int(r, lo, hi); return [int(r, 1, d - 1), d]; }, ([n, d]) => gcd(n, d) === 1);
-/** 약분하기 전 분수가 기약분수와 다르면 약분 과정을 덧붙인다 */
-const step = (n: number, d: number) => (low(n, d) === `${n}/${d}` ? "" : ` = ${low(n, d)}`);
 const u2: Tpls = {
   E: [
     (r) => {
