@@ -8,6 +8,7 @@ const TABS = [
   ["/admin", "현황"],
   ["/admin/teachers", "교사"],
   ["/admin/events", "이벤트"],
+  ["/admin/reports", "문제 신고"],
   ["/teacher/admin/units", "단원"],
 ] as const;
 
@@ -22,7 +23,7 @@ export default function AdminNav() {
           <Link href="/teacher" className="flex min-h-[44px] items-center text-sm text-ink/70 hover:text-ink">교사 화면</Link>
           <TeacherUserMenu />
         </div>
-        <nav aria-label="관리자 메뉴" className="flex w-full gap-1">
+        <nav aria-label="관리자 메뉴" className="no-scrollbar flex w-full gap-1 overflow-x-auto">
           {TABS.map(([href, label]) => {
             const here = pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`));
             return (
@@ -30,7 +31,7 @@ export default function AdminNav() {
               key={href}
               href={href}
               aria-current={here ? "page" : undefined}
-              className={`flex min-h-[44px] items-center border-b-[3px] px-3 text-sm ${here ? "border-brand font-bold text-brand" : "border-transparent font-medium text-ink/70 hover:text-ink"}`}
+              className={`flex min-h-[44px] shrink-0 items-center border-b-[3px] px-3 text-sm ${here ? "border-brand font-bold text-brand" : "border-transparent font-medium text-ink/70 hover:text-ink"}`}
             >
               {label}
             </Link>

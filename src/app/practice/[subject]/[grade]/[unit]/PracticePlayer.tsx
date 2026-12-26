@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AppIcon } from "@/components/AppIcons";
+import { ReportQuestion } from "@/components/ReportQuestion";
 import { LEVEL_LABEL, type Level, type PracticeItem } from "@/lib/practice-types";
 import { drawPracticeResultCard } from "@/lib/result-card";
+import { resultTier } from "@/lib/result-tier";
 import { shareImage } from "@/lib/share-image";
 import { readPracticeWrong, savePracticeRecord, savePracticeWrong } from "../../../practice-records";
 
@@ -15,13 +17,6 @@ type Phase = "setup" | "solve" | "result";
 
 const CHOICE_MARK = ["①", "②", "③", "④"];
 const LEVEL_TONE: Record<Level, string> = { E: "bg-mint/40", M: "bg-sun/40", H: "bg-coral/20" };
-
-// 결과 화면 일러스트 — 젠스파크 생성(2026-12-23). 점수대별로 다른 그림과 응원 문구를 보여 준다.
-function resultTier(score: number) {
-  if (score === 100) return { img: "/images/result/perfect.jpg", alt: "트로피와 축하 꽃가루 일러스트", title: "만점이에요! 🏆", msg: "모두 맞혔어요. 더 어려운 난이도나 다른 단원에 도전해 보세요." };
-  if (score >= 70) return { img: "/images/result/good.jpg", alt: "엄지를 든 연필과 별 메달 일러스트", title: "아주 잘했어요! ⭐", msg: "조금만 더 하면 만점이에요. 틀린 문제의 해설을 읽고 다시 풀어 보세요." };
-  return { img: "/images/result/retry.jpg", alt: "연필과 공책, 응원하는 일러스트", title: "좋은 연습이었어요! 🌱", msg: "틀린 문제는 실력이 자라는 자리예요. 해설을 읽고 틀린 문제만 다시 풀어 봐요." };
-}
 
 const CHEERS = ["정답이에요!", "좋아요, 맞았어요!", "딩동댕! 정답!", "멋져요, 정답이에요!"];
 
@@ -327,6 +322,7 @@ export default function PracticePlayer({
                     : `❌ 아쉬워요. 정답은 「${card.item.answer}」예요.`}
                 </p>
                 <p className="mt-1 whitespace-pre-line leading-relaxed text-ink/80">{card.item.explanation}</p>
+                <ReportQuestion itemId={card.item.id} />
               </div>
             )}
           </article>
@@ -357,6 +353,7 @@ export default function PracticePlayer({
                     </p>
                     {!isRight && <p className="mt-0.5 font-bold">정답: {card.item.answer}</p>}
                     <p className="mt-1 whitespace-pre-line leading-relaxed text-ink/80">{card.item.explanation}</p>
+                    <ReportQuestion itemId={card.item.id} />
                   </div>
                   <button type="button" onClick={next} className="card mt-4 min-h-[56px] w-full bg-brand text-lg font-bold text-white">
                     {idx + 1 < cards.length ? "다음 문제" : "결과 보기"}
@@ -450,6 +447,7 @@ export default function PracticePlayer({
                   <p data-explanation className="mt-1 whitespace-pre-line text-sm text-ink/70">
                     {c.item.explanation}
                   </p>
+                  <ReportQuestion itemId={c.item.id} />
                 </li>
               );
             })}

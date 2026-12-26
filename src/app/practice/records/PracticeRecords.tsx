@@ -11,6 +11,7 @@ import {
   type PracticeHistoryEntry,
   type PracticeRecord,
 } from "../practice-records";
+import { readDaily } from "@/lib/daily-records";
 import { dayKey, STAMP_CLEAR, streakDays } from "@/lib/practice-stamps";
 import StampBoard from "./StampBoard";
 
@@ -32,6 +33,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
   const [loaded, setLoaded] = useState(false);
   const [records, setRecords] = useState<Record<string, PracticeRecord>>({});
   const [history, setHistory] = useState<PracticeHistoryEntry[]>([]);
+  const [daily, setDaily] = useState<string[]>([]); // 오늘의 5문제를 푼 시각
   const [wrong, setWrong] = useState<Record<string, string[]>>({});
   const [confirmClear, setConfirmClear] = useState(false);
   const [shareMsg, setShareMsg] = useState("");
@@ -40,6 +42,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
     setRecords(readPracticeRecords());
     setHistory(readPracticeHistory());
     setWrong(readPracticeWrong());
+    setDaily(Object.values(readDaily().days).map((d) => d.at));
     setLoaded(true);
   }, []);
 
@@ -60,12 +63,13 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
     for (const h of history) studied.set(dayKey(new Date(h.at)), (studied.get(dayKey(new Date(h.at))) ?? 0) + 1);
     // 기록만 있고 히스토리가 없는 옛 기록도 마지막 날짜는 반영
     for (const d of done) if (!history.some((h) => h.k === d.key)) studied.set(dayKey(new Date(d.rec.at)), (studied.get(dayKey(new Date(d.rec.at))) ?? 0) + 1);
+    for (const at of daily) studied.set(dayKey(new Date(at)), (studied.get(dayKey(new Date(at))) ?? 0) + 1);
     const today = new Date();
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (6 - i));
       return { label: WEEKDAY[d.getDay()], date: d.getDate(), count: studied.get(dayKey(d)) ?? 0, today: i === 6 };
     });
-  }, [history, done]);
+  }, [history, done, daily]);
   const studyDays = week.filter((d) => d.count > 0).length;
 
   const progress = groups
@@ -81,7 +85,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
     .sort((a, b) => a.rec.best - b.rec.best)
     .slice(0, 5);
 
-  const streak = streakDays([...history.map((h) => h.at), ...done.map((d) => d.rec.at)]);
+  const streak = streakDays([...daily, ...history.map((h) => h.at), ...done.map((d) => d.rec.at)]);
   const latest = [...done].sort((a, b) => b.rec.at.localeCompare(a.rec.at))[0]?.key ?? "";
 
   const recent = [...history].reverse().filter((h) => units[h.k]).slice(0, 10);
@@ -114,6 +118,7 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
     setRecords({});
     setHistory([]);
     setWrong({});
+    setDaily([]);
     setConfirmClear(false);
     setShareMsg("");
   }
@@ -286,30 +291,32 @@ export default function PracticeRecords({ units, groups }: { units: Record<strin
             )}
           </section>
 
-          <div className="mt-8 text-center">
-            {confirmClear ? (
-              <div className="card inline-flex flex-col items-center gap-3 p-4 sm:flex-row">
-                <span className="text-sm font-bold">이 기기의 공부 기록을 모두 지울까요? 되돌릴 수 없어요.</span>
-                <span className="flex gap-2">
-                  <button type="button" onClick={clearAll} className="card min-h-[44px] bg-coral px-4 text-sm font-bold text-white">
-                    기록 지우기
-                  </button>
-                  <button type="button" onClick={() => setConfirmClear(false)} className="card min-h-[44px] bg-white px-4 text-sm font-bold">
-                    그대로 두기
-                  </button>
-                </span>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setConfirmClear(true)}
-                className="text-xs font-bold text-ink/40 underline underline-offset-4 hover:text-coral"
-              >
-                이 기기의 기록 지우기
-              </button>
-            )}
-          </div>
         </>
+      )}
+      {(done.length > 0 || daily.length > 0) && (
+        <div className="mt-8 text-center">
+          {confirmClear ? (
+            <div className="card inline-flex flex-col items-center gap-3 p-4 sm:flex-row">
+              <span className="text-sm font-bold">이 기기의 공부 기록을 모두 지울까요? 되돌릴 수 없어요.</span>
+              <span className="flex gap-2">
+                <button type="button" onClick={clearAll} className="card min-h-[44px] bg-coral px-4 text-sm font-bold text-white">
+                  기록 지우기
+                </button>
+                <button type="button" onClick={() => setConfirmClear(false)} className="card min-h-[44px] bg-white px-4 text-sm font-bold">
+                  그대로 두기
+                </button>
+              </span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmClear(true)}
+              className="text-xs font-bold text-ink/40 underline underline-offset-4 hover:text-coral"
+            >
+              이 기기의 기록 지우기
+            </button>
+          )}
+        </div>
       )}
     </main>
     <div className="hidden md:block">

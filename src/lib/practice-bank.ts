@@ -98,6 +98,17 @@ export function getUnitItems(subject: SubjectName, grade: number, term: number, 
   return out;
 }
 
+/** 문항 id(예: math-3-1-2-p5)로 문항과 단원을 찾는다 */
+export function findPracticeItem(id: string): { item: PracticeItem; unitKey: string; label: string } | null {
+  const [, slug, g, t, o] = /^([a-z]+)-(\d)-(\d)-(\d+)-[a-z]\d+$/.exec(id) ?? [];
+  const subject = slug && subjectFromSlug(slug);
+  if (!subject) return null;
+  const item = getUnitItems(subject, +g, +t, +o).find((i) => i.id === id);
+  const unit = CURRICULUM[subject][+g]?.find((u) => u.term === +t && u.order === +o);
+  if (!item || !unit) return null;
+  return { item, unitKey: `${slug}/${g}/${t}-${o}`, label: `${subject} ${g}학년 ${t}학기 ${o}. ${unit.name}` };
+}
+
 export type PracticeIndex = Record<SubjectName, Record<number, UnitSummary[]>>;
 
 /** 과목·학년·단원별 문항 수 (목록 화면용, 정답 데이터 없음) */

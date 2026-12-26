@@ -1,4 +1,6 @@
 // 공개 문제 풀이 기록 — 브라우저 localStorage 에만 저장 (서버·DB 미사용, 이름 등 개인정보 없음)
+import { DAILY_KEY } from "@/lib/daily-records";
+
 export type PracticeRecord = { best: number; last: number; tries: number; at: string };
 /** 한 번 푼 기록 (최근 기록·공부한 날 표시용). r = 틀린 문제만 다시 푼 회차 */
 export type PracticeHistoryEntry = { k: string; s: number; c: number; n: number; at: string; r?: true };
@@ -83,6 +85,7 @@ export function clearPracticeRecords(): void {
     window.localStorage.removeItem(KEY);
     window.localStorage.removeItem(HISTORY_KEY);
     window.localStorage.removeItem(WRONG_KEY);
+    window.localStorage.removeItem(DAILY_KEY);
   } catch {
     // 저장소를 쓸 수 없으면 지울 것도 없다
   }

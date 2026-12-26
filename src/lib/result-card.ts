@@ -1,4 +1,4 @@
-export type ResultCardInput = { label: string; title: string; score: number; correct: number; count: number; image: string };
+export type ResultCardInput = { label: string; title: string; score: number; correct: number; count: number; image: string; link?: string };
 
 /** 공개 문제 결과 카드 그림 — 이름을 넣는 곳이 없어 그대로 보내도 된다. 브라우저에서만 만들고 서버로 보내지 않는다 */
 export async function drawPracticeResultCard(input: ResultCardInput): Promise<File> {
@@ -43,7 +43,7 @@ export async function drawPracticeResultCard(input: ResultCardInput): Promise<Fi
   line(`${input.count}문항 중 ${input.correct}문항 정답`, 1055, 46, "#1a1a2e");
   const d = new Date();
   line(`${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`, 1150, 36, "#5f5f6d");
-  line("danpyeonggo.kr/practice", 1290, 42, "#fff");
+  line(input.link ?? "danpyeonggo.kr/practice", 1290, 42, "#fff");
 
   const blob = await new Promise<Blob>((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("blob"))), "image/png"));
   return new File([blob], "단평GO_결과카드.png", { type: "image/png" });

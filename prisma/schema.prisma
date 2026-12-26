@@ -397,3 +397,16 @@ model EventEntry {
   @@unique([eventId, phone])
   @@index([eventId, prize])
 }
+
+// 공개 문제 오류 신고 — 문항·이유별 합계만 저장한다 (신고한 사람, 자유 입력 글 없음)
+model QuestionReport {
+  itemId  String // 예: math-3-1-2-p5 (src/lib/practice-bank.ts)
+  reason  String // src/lib/question-report.ts 의 REPORT_REASONS
+  count   Int       @default(1)
+  firstAt DateTime  @default(now())
+  lastAt  DateTime  @default(now())
+  doneAt  DateTime? // 관리자가 처리한 시각. 다시 신고되면 비운다
+
+  @@id([itemId, reason])
+  @@index([doneAt])
+}
