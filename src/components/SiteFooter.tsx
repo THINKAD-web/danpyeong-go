@@ -39,6 +39,9 @@ export default function SiteFooter() {
             <Link href="/privacy" className="text-ink/80 hover:text-brand">
               개인정보처리방침
             </Link>
+            <Link href="/account-deletion" className="hover:text-brand">
+              계정 삭제 안내
+            </Link>
           </nav>
         </div>
 
