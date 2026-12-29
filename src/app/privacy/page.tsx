@@ -230,7 +230,17 @@ export default function PrivacyPolicyPage() {
                   mannote@tkad.co.kr
                 </a>
               </>,
-              "교사 회원은 서비스 내에서 본인이 생성한 평가 및 응시 기록을 직접 삭제할 수 있습니다.",
+              <>
+                교사 회원은 서비스 내에서 본인이 생성한 평가 및 응시 기록을 직접 삭제할 수 있으며,{" "}
+                <Link href="/teacher/settings" className="font-bold text-brand underline">
+                  계정 설정
+                </Link>
+                에서 회원 탈퇴(계정 삭제)를 할 수 있습니다. 삭제 방법은{" "}
+                <Link href="/account-deletion" className="font-bold text-brand underline">
+                  계정 삭제 안내
+                </Link>
+                페이지에서 확인할 수 있습니다.
+              </>,
             ]}
           />
         </Section>

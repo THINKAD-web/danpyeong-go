@@ -117,6 +117,9 @@ export default async function TeacherDashboard() {
           <Link href="/teacher/help" className="text-sm text-ink/50 hover:text-ink transition">
             도움말
           </Link>
+          <Link href="/teacher/settings" className="text-sm text-ink/50 hover:text-ink transition">
+            계정 설정
+          </Link>
           <span className="text-sm text-ink/60">{teacher.name} 선생님</span>
           <TeacherUserMenu />
         </div>
