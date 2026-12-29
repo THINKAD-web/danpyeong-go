@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRoutePath } from "@/lib/use-route-path";
 import { AppIcon, type AppIconName } from "./AppIcons";
+import { BrandLogo } from "@/components/BrandLogo";
 
 /**
  * 폰 폭(md 미만)에서만 보이는 앱 틀 — 상단 앱 바와 아래에 떠 있는 퀵메뉴(싱커드 플랫폼과 같은 알약 모양).
@@ -54,9 +55,7 @@ export function MobileAppBar() {
         )}
         {pathname === "/" ? (
           <>
-            <span className="font-display text-[1.7rem] font-bold text-brandink">
-              단평<span className="text-coral">GO</span>
-            </span>
+            <BrandLogo className="h-[1.6rem]" />
             <Link href="/pricing" className="app-press ml-auto flex min-h-[44px] items-center">
               <span className="rounded-full bg-mint/20 px-3 py-1.5 text-xs font-bold text-green-800">오픈 베타 · 무료</span>
             </Link>

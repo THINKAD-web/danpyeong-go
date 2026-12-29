@@ -1,6 +1,7 @@
 import { SignIn } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export const metadata: Metadata = {
   title: "교사 로그인 — 단평GO",
@@ -10,8 +11,8 @@ export const metadata: Metadata = {
 export default function SignInPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-lg flex-col items-center px-4 py-10 safe-bottom">
-      <Link href="/" className="font-display text-3xl font-bold text-brandink">
-        단평<span className="text-coral">GO</span>
+      <Link href="/">
+        <BrandLogo className="h-9" />
       </Link>
       <h1 className="sr-only">교사 로그인</h1>
       <div className="mb-6" />

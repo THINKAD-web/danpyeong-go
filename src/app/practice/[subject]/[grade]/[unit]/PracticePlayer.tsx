@@ -11,6 +11,7 @@ import { drawPracticeResultCard } from "@/lib/result-card";
 import { resultTier } from "@/lib/result-tier";
 import { shareImage } from "@/lib/share-image";
 import { readPracticeWrong, savePracticeRecord, savePracticeWrong } from "../../../practice-records";
+import { BrandLogo } from "@/components/BrandLogo";
 
 type LevelFilter = "ALL" | Level;
 type Card = { item: PracticeItem; choices: string[] };
@@ -169,8 +170,8 @@ export default function PracticePlayer({
         <Link href={backHref} className="text-sm font-bold text-ink/60 hover:text-brand">
           ← 단원 목록
         </Link>
-        <Link href="/" className="font-display text-xl font-bold text-brandink">
-          단평<span className="text-coral">GO</span>
+        <Link href="/">
+          <BrandLogo className="h-5" />
         </Link>
       </nav>
 

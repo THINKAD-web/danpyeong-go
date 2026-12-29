@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TeacherUserMenu } from "@/components/TeacherUserMenu";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const TABS = [
   ["/admin", "현황"],
@@ -17,7 +18,7 @@ export default function AdminNav() {
   return (
     <header className="safe-top border-b border-ink/10 bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 px-4 pt-3 sm:px-6">
-        <Link href="/" className="font-display text-2xl font-bold text-brandink">단평<span className="text-coral">GO</span></Link>
+        <Link href="/"><BrandLogo className="h-6" /></Link>
         <span className="rounded-full bg-brand/10 px-3 py-0.5 text-xs font-bold text-brand">관리자</span>
         <div className="ml-auto flex items-center gap-3">
           <Link href="/teacher" className="flex min-h-[44px] items-center text-sm text-ink/70 hover:text-ink">교사 화면</Link>
