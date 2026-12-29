@@ -30,7 +30,7 @@ export default clerkMiddleware(async (auth, req) => {
   }
 }, { signInUrl: "/sign-in", signUpUrl: "/sign-up" });
 
-// 로그인 정보가 필요한 경로에서만 실행한다. 공개 페이지(/, /privacy, /account-deletion, /.well-known …)와
+// 로그인 정보가 필요한 경로에서만 실행한다. 공개 페이지(/, /pricing, /checkout, /privacy, /account-deletion, /.well-known …)와
 // 실행하면 Clerk 개발 환경이 쿠키 없는 방문자를 로그인 서버로 한 번 돌려보내, 검색 로봇과 공유 미리보기가 내용을 읽지 못한다.
 // 없는 주소도 여기를 거치지 않고 not-found 화면이 뜬다.
 export const config = {
