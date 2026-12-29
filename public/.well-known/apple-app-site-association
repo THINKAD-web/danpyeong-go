@@ -3,9 +3,12 @@
     "apps": [],
     "details": [
       {
-        "appID": "TEAMID.kr.danpyeonggo.app",
+        "appID": "93G5JQ6932.kr.danpyeonggo.app",
         "paths": ["*"]
       }
     ]
+  },
+  "webcredentials": {
+    "apps": ["93G5JQ6932.kr.danpyeonggo.app"]
   }
 }

@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "kr.danpyeonggo.app",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_GOOGLE_PLAY_APP_SIGNING_SHA256_FINGERPRINT"
+        "12:3E:34:83:8F:07:55:D3:A4:CC:3D:9F:DD:30:8A:9A:E5:3A:AE:63:0D:57:27:6C:95:9D:7B:93:04:DA:29:DE",
+        "28:87:7C:9E:25:5F:94:96:73:41:D3:9B:3C:71:DC:0D:D5:A8:B2:0C:40:49:0E:5E:5B:5A:0E:6F:81:75:7D:FD"
       ]
     }
   }
