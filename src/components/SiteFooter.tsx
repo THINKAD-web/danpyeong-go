@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 
 // 공통 하단 — 운영사(주식회사 싱커드) 사업자 정보. 결제대행사 심사·전자상거래법 표시 의무 항목.
 // 값 출처: 싱커드 홈페이지 푸터(tkad.co.kr)와 같은 표기
@@ -21,9 +22,7 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="font-display text-lg font-bold text-brandink">
-              단평<span className="text-coral">GO</span>
-            </p>
+            <BrandLogo className="mb-2 h-6" />
             <p className="mt-1">초등 교사를 위한 AI 단원평가 도구</p>
           </div>
           <nav aria-label="정책 및 안내" className="flex flex-wrap gap-x-4 gap-y-2 font-bold text-ink/60">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { STUDENT_NUMBER_REQUIRED } from "@/lib/student-id";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export default function PlayEntryPage() {
   const router = useRouter();
@@ -47,8 +48,8 @@ export default function PlayEntryPage() {
   return (
     // 폰에서는 상단 앱 바·하단 탭 사이에 놓이므로 위에서부터 채운다 (safe-area 는 탭이 처리)
     <main className="flex flex-col items-center px-4 pb-8 pt-5 md:min-h-[100dvh] md:justify-center md:py-0">
-      <Link href="/" className="font-display mb-8 hidden text-3xl font-bold text-brandink md:block">
-        단평<span className="text-coral">GO</span>
+      <Link href="/" className="mb-8 hidden md:block">
+        <BrandLogo className="h-8" />
       </Link>
 
       <div className="card w-full max-w-md overflow-hidden">

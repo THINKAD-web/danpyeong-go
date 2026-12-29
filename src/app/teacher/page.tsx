@@ -6,6 +6,7 @@ import { TestActions } from "./TestActions";
 import { OnboardingChecklist } from "@/components/OnboardingChecklist";
 import { NextStepBanner } from "@/components/NextStepBanner";
 import { allocateUniqueShortCode } from "@/lib/short-code";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export const dynamic = "force-dynamic";
 
@@ -109,8 +110,8 @@ export default async function TeacherDashboard() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-5 sm:px-6 md:py-12">
       <nav className="mb-6 flex items-center justify-between md:justify-end">
-        <Link href="/" className="font-display text-2xl font-bold text-brandink md:hidden">
-          단평<span className="text-coral">GO</span>
+        <Link href="/" className="md:hidden">
+          <BrandLogo className="h-6" />
         </Link>
         <div className="flex items-center gap-3">
           <Link href="/teacher/help" className="text-sm text-ink/50 hover:text-ink transition">

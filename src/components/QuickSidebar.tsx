@@ -6,6 +6,7 @@ import { useRoutePath } from "@/lib/use-route-path";
 import { AppIcon, type AppIconName } from "./AppIcons";
 import { hasQuickMenu } from "./MobileShell";
 import { COMPANY } from "./SiteFooter";
+import { BrandLogo } from "@/components/BrandLogo";
 
 /**
  * 태블릿·PC(md 이상) 왼쪽 퀵메뉴 — 싱커드 플랫폼 사이드바와 같은 구성(묶음 메뉴 + 하단 바로가기 + 접기).
@@ -86,9 +87,9 @@ export function QuickSidebar() {
         onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
         onPointerLeave={() => setHover(false)}
       >
-        <Link href="/" title="홈" aria-current={pathname === "/" ? "page" : undefined} className={`flex h-16 shrink-0 items-center font-display text-2xl font-bold text-brandink ${row} !px-4`}>
+        <Link href="/" title="홈" aria-current={pathname === "/" ? "page" : undefined} className={`flex h-16 shrink-0 items-center ${row} !px-4`}>
           <span className={label}>
-            단평<span className="text-coral">GO</span>
+            <BrandLogo className="h-6" />
           </span>
           <span aria-hidden className={wide ? "hidden" : open === null ? "lg:hidden" : ""}>
             <AppIcon name="home" />
