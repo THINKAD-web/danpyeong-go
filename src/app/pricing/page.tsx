@@ -95,12 +95,12 @@ export default function PricingPage() {
               <li className="text-ink/50">· 동학년 평가 공유 (출시 예정)</li>
               <li className="text-ink/50">· 학교 로고 넣은 내보내기 (출시 예정)</li>
             </ul>
-            <span
-              aria-disabled="true"
-              className="mt-6 block rounded-[14px] border-2 border-ink/30 bg-ink/5 px-4 py-3 text-center font-bold text-ink/50"
+            <Link
+              href="/checkout?plan=pro-monthly"
+              className="mt-6 block rounded-[14px] border-2 border-ink bg-brand px-4 py-3 text-center text-base font-bold text-white transition hover:-translate-y-0.5"
             >
-              정식 전환 때 결제 시작
-            </span>
+              월 멤버십 선택
+            </Link>
           </article>
 
           {/* 학교 */}
